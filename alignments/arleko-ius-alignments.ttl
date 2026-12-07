@@ -1,0 +1,102 @@
+@prefix ius:       <https://w3id.org/arleko/ius#> .
+@prefix iusv:      <https://w3id.org/arleko/ius/vocab#> .
+@prefix terr:      <https://w3id.org/arleko/ius/territory#> .
+@prefix arleko:    <https://w3id.org/arleko#> .
+@prefix arlekov:   <https://w3id.org/arleko/vocab#> .
+@prefix arlekojur: <https://w3id.org/arleko-jur#> .
+@prefix arper:     <https://w3id.org/arleko/per#> .
+@prefix fiscal:    <https://w3id.org/arleko/per/fiscal#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:   <http://purl.org/dc/terms/> .
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+
+# Alineaciones de AR-LEKO-IUS 0.5.0.
+# Cargar este archivo junto con la ontología activa la compatibilidad.
+# No declara owl:imports. No copia el texto de una sentencia ni de una norma.
+
+<https://w3id.org/arleko/ius/alignments> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/arleko/ius/alignments/0.5.0> ;
+    owl:versionInfo "0.5.0" ;
+    rdfs:label "Alineaciones de AR-LEKO-IUS 0.5.0"@es ,
+        "AR-LEKO-IUS 0.5.0 alignments"@en ,
+        "Alinhamentos de AR-LEKO-IUS 0.5.0"@pt ;
+    dcterms:title "Alineaciones de AR-LEKO-IUS con AR-LEKO, AR-LEKO-PER y AR-LEKO-JUR"@es ,
+        "AR-LEKO-IUS alignments with AR-LEKO, AR-LEKO-PER and AR-LEKO-JUR"@en ,
+        "Alinhamentos de AR-LEKO-IUS com AR-LEKO, AR-LEKO-PER e AR-LEKO-JUR"@pt ;
+    dcterms:description "El órgano que resuelve se lee como organización de AR-LEKO-PER. La persona humana y la persona jurídica son las de AR-LEKO-PER. La participación y el rol no lo son. El territorio se lee como unidad territorial de AR-LEKO. El caso y la causa siguen la misma distinción que AR-LEKO-JUR y no son la misma clase."@es ,
+        "The resolving body is read as an AR-LEKO-PER organization. The natural person and the legal person are the AR-LEKO-PER persons. Participation and role are not. Territory is read as an AR-LEKO territorial unit. Prosecution case and court case follow the same distinction as AR-LEKO-JUR and are not the same class."@en ,
+        "O órgão que decide lê-se como organização de AR-LEKO-PER. A pessoa natural e a pessoa jurídica são as de AR-LEKO-PER. A participação e o papel não o são. O território lê-se como unidade territorial de AR-LEKO. O caso e a causa seguem a mesma distinção de AR-LEKO-JUR e não são a mesma classe."@pt ;
+    dcterms:created "2026-12-07"^^xsd:date ;
+    dcterms:modified "2026-12-07"^^xsd:date ;
+    dcterms:issued "2026-12-07"^^xsd:date ;
+    dcterms:creator <https://github.com/ar-leko> ;
+    dcterms:publisher <https://github.com/ar-leko> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:rights "Este recurso se publica bajo Creative Commons Atribución 4.0 Internacional. Se puede compartir y adaptar citando a ar-leko."@es ;
+    dcterms:identifier <https://w3id.org/arleko/ius/alignments> ;
+    dcterms:hasVersion <https://w3id.org/arleko/ius/alignments/0.5.0> ;
+    dcterms:requires <https://w3id.org/arleko/ius> ;
+    dcterms:relation <https://w3id.org/arleko> , <https://w3id.org/arleko/per> , <https://w3id.org/arleko-jur> ;
+    rdfs:seeAlso <https://w3id.org/arleko> , <https://w3id.org/arleko/per> , <https://w3id.org/arleko-jur> ;
+    rdfs:comment "El órgano es subclase de la organización de AR-LEKO-PER. La persona humana es subclase de arper:NaturalPerson y la persona jurídica de arper:LegalPerson. La participación y los roles en desuso no lo son. El territorio es subclase de la unidad territorial de AR-LEKO. Caso y causa se ven con las clases homónimas de AR-LEKO-JUR, sin equivalencia. Cargar este archivo junto con arleko-ius.ttl activa esos axiomas. No importa las ontologías ajenas."@es .
+
+# --- Personas y órganos: AR-LEKO-PER ---------------------------------------
+# La persona es la de AR-LEKO-PER. Participar en un expediente no crea otra ficha
+# y no asigna el rol. Juez, fiscal, abogado, perito y mediador no son subclases de persona.
+
+ius:NaturalPerson rdfs:subClassOf arper:NaturalPerson .
+ius:LegalEntity rdfs:subClassOf arper:LegalPerson .
+ius:ResolvingBody rdfs:subClassOf arper:Organization .
+
+ius:taxId rdfs:seeAlso fiscal:hasTaxIdentifier .
+# El atajo literal no afirma un identificador fiscal de AR-LEKO-PER.
+
+# --- Territorio y normas: AR-LEKO ------------------------------------------
+
+ius:TerritorialUnit rdfs:subClassOf arleko:UnidadTerritorial .
+
+ius:ResolvingBody rdfs:seeAlso arleko:OrganoEmisor .
+# Un tribunal no es, por ser tribunal, el órgano que dicta una norma.
+# Una acordada puede ser arleko:Norma y su emisor puede ser, además, ius:ResolvingBody.
+
+ius:JurisdictionalOrder rdfs:seeAlso arleko:Jurisdiccion .
+# ius:Province no es arleko:Jurisdiccion. La provincia es el territorio.
+# La jurisdicción es el orden jurídico. Una misma provincia puede llevar los dos tipos
+# cuando el grafo lo afirma. Esta alineación no los funde.
+
+# Los niveles nacional, provincial, de la Ciudad Autónoma y municipal ya tienen
+# skos:exactMatch en la ontología hacia arlekov:NivelJurisdiccion.
+# iusv:level_Supranational no: AR-LEKO 1.3.0 no define ese nivel.
+
+# --- Estadística judicial: AR-LEKO-JUR -------------------------------------
+# La distinción es la del protocolo: caso del ministerio público, causa judicial.
+# No hay owl:equivalentClass ni subclase. La estadística es anónima;
+# la jurisprudencia puede nombrar el expediente.
+
+ius:Caso rdfs:seeAlso arlekojur:Caso .
+ius:ProsecutionCase rdfs:seeAlso arlekojur:Caso .
+ius:Causa rdfs:seeAlso arlekojur:Causa .
+ius:CourtCase rdfs:seeAlso arlekojur:Causa .
+ius:casoOrigen rdfs:seeAlso arlekojur:casoOrigen .
+ius:originatingProsecutionCase rdfs:seeAlso arlekojur:casoOrigen .
+ius:Case rdfs:seeAlso arlekojur:Expediente .
+ius:CaseFile rdfs:seeAlso arlekojur:Expediente .
+ius:JudicialBody rdfs:seeAlso arlekojur:UnidadOperativaJusticia .
+ius:PublicProsecutionOffice rdfs:seeAlso arlekojur:UnidadMinisterioPublico .
+ius:JudicialDistrict rdfs:seeAlso arlekojur:Circunscripcion .
+ius:Province rdfs:seeAlso arlekojur:Jurisdiccion .
+ius:AutonomousCity rdfs:seeAlso arlekojur:Jurisdiccion .
+
+# --- Interoperabilidad internacional ---------------------------------------
+# Dublin Core, SKOS, ORG, PROV-O, FOAF y ADMS se usan por su IRI.
+# No hay conformidad con ECLI, con la ontología ELI, con Akoma Ntoso
+# ni con LegalRuleML.
+# ius:ecliIdentifier es una convención local de forma ECLI y es
+# subpropiedad de dcterms:identifier. AR no es un código de país ECLI.
+# ius:expressedIn es subpropiedad de dcterms:language.
+# ius:citedNorm y ius:interpretsNorm apuntan a arleko:Norma.
+# ius:citedProvision y ius:chargeBasis apuntan a arleko:UnidadNormativa.
+# ius:citesELI e ius:interpretsProvision toman clases ELI como rango
+# cuando la norma ya tiene IRI ELI. El código territorial es ISO 3166-2:AR.

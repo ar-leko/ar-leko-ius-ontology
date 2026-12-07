@@ -1,0 +1,38 @@
+# AR-LEKO-IUS
+
+> Ontología OWL 2 de la jurisprudencia argentina, versión 0.5.0. Esquema para causas, expedientes y resoluciones de cualquier jurisdicción argentina. IRI permanente: https://w3id.org/arleko/ius
+>
+> OWL 2 ontology of Argentine case law, version 0.5.0. Schema for cases, case files and decisions of any Argentine jurisdiction. Permanent IRI: https://w3id.org/arleko/ius
+>
+> Ontologia OWL 2 da jurisprudência argentina, versão 0.5.0. Esquema para causas, autos e decisões de qualquer jurisdição argentina. IRI permanente: https://w3id.org/arleko/ius
+
+El castellano es el idioma principal. Los nombres locales de clases y propiedades están en inglés. Las etiquetas están en castellano, inglés y portugués. Licencia CC BY 4.0. Citación: ar-leko. AR-LEKO-IUS 0.5.0. Ontología de la jurisprudencia argentina. https://w3id.org/arleko/ius/0.5.0
+
+Es un esquema, no un corpus de sentencias. La persona es la de AR-LEKO-PER; la participación no es esa ficha. Caso del ministerio público y causa judicial no se equivalen con AR-LEKO-JUR. Dos propiedades toman clases ELI como rango. El identificador de forma ECLI es una convención local: AR no es un código de país ECLI. No hay conformidad con Akoma Ntoso ni con LegalRuleML.
+
+## Leer esto primero
+
+- [Resumen extendido](https://ar-leko.github.io/ar-leko-ius-ontology/llms-full.txt): clases, prefijos, compatibilidad, política de URI y qué no afirmar.
+- [Documentación HTML](https://ar-leko.github.io/ar-leko-ius-ontology/): página que indexan los buscadores, con identificadores y descargas.
+- [README](https://github.com/ar-leko/ar-leko-ius-ontology/blob/main/README.md): modelo, vocabularios, límites y resúmenes en inglés y en portugués.
+- [Citación](https://github.com/ar-leko/ar-leko-ius-ontology/blob/main/CITATION.cff): Citation File Format 1.2.0.
+
+## Grafo
+
+- [Turtle vigente](https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.ttl): serialización canónica para agentes.
+- [JSON-LD vigente](https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.jsonld): misma ontología en JSON-LD.
+- [RDF/XML vigente](https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.rdf): misma ontología en RDF/XML.
+- [N-Triples vigente](https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.nt): misma ontología en N-Triples.
+- [Turtle 0.5.0](https://ar-leko.github.io/ar-leko-ius-ontology/0.5.0/arleko-ius.ttl): copia fija de esta versión.
+- [Formas SHACL](https://github.com/ar-leko/ar-leko-ius-ontology/blob/main/shapes/arleko-ius-shapes.ttl): validan datos de jurisprudencia, no el archivo de la ontología.
+- [Alineaciones](https://github.com/ar-leko/ar-leko-ius-ontology/blob/main/alignments/arleko-ius-alignments.ttl): AR-LEKO, AR-LEKO-PER y AR-LEKO-JUR, en un archivo aparte, sin owl:imports.
+
+## Identificadores
+
+- IRI de la ontología: https://w3id.org/arleko/ius
+- IRI de la versión 0.5.0: https://w3id.org/arleko/ius/0.5.0
+- Prefijo ius: https://w3id.org/arleko/ius#
+- Prefijo iusv: https://w3id.org/arleko/ius/vocab#
+- Prefijo terr: https://w3id.org/arleko/ius/territory#
+- Pedir el IRI con Accept text/turtle, application/ld+json, application/rdf+xml o application/n-triples. La respuesta es 303 See Other. Un navegador recibe la documentación HTML.
+- Mapa del sitio: https://ar-leko.github.io/ar-leko-ius-ontology/sitemap.xml

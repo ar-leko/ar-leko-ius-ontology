@@ -1,0 +1,161 @@
+@prefix ex:   <https://example.org/arleko-ius/id/> .
+@prefix ius:  <https://w3id.org/arleko/ius#> .
+@prefix iusv: <https://w3id.org/arleko/ius/vocab#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Cinco causas de fuero distinto. Nombres de capa pública.
+# En un grafo publicado el patrón es
+# https://w3id.org/arleko/ius/id/{recurso}/{ISO-3166-2}/{año}/{clave}
+# Aquí el host es example.org para no acuñar un IRI w3id que esta versión no aloja.
+# El nombre local usa guiones: un nombre prefijado de Turtle no admite barras.
+
+ex:organ-AR-B-civil a ius:SingleJudgeCourt , ius:ResolvingBody ;
+    ius:bodyName "Juzgado Civil de ejemplo" ;
+    ius:governmentLevel iusv:level_Provincial ;
+    ius:belongsToOrder iusv:order_Provincial ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Civil .
+
+ex:case-AR-B-2024-civil a ius:CourtCase ;
+    ius:caseCaption "A. c/ B. s/ daños" ;
+    ius:hasNature iusv:nature_CivilLitigation ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Civil ;
+    ius:hasFile ex:file-AR-B-2024-civil .
+ex:file-AR-B-2024-civil a ius:CaseFile ;
+    ius:inCase ex:case-AR-B-2024-civil ;
+    ius:handledBy ex:organ-AR-B-civil ;
+    ius:atInstance iusv:inst_First ;
+    ius:caseYear "2024"^^xsd:gYear ;
+    ius:hasIdentifier ex:id-AR-B-2024-civil .
+ex:id-AR-B-2024-civil a ius:Identifier ;
+    ius:identifierValue "C-100/2024" ;
+    ius:identifierScheme iusv:scheme_Expediente .
+ex:decision-AR-B-2024-civil a ius:Decision ;
+    ius:inFile ex:file-AR-B-2024-civil ;
+    ius:issuedBy ex:organ-AR-B-civil ;
+    ius:decisionDate "2024-05-10"^^xsd:date ;
+    ius:hasLegalBasis ex:citation-AR-B-2024-civil .
+ex:citation-AR-B-2024-civil a ius:LegalBasisCitation ;
+    ius:citingDecision ex:decision-AR-B-2024-civil ;
+    ius:citationFunction iusv:cite_Applies ;
+    ius:citedNorm <https://example.org/arleko/norma/codigo-civil-y-comercial> .
+
+ex:organ-AR-penal a ius:SingleJudgeCourt , ius:ResolvingBody ;
+    ius:bodyName "Juzgado Federal de ejemplo" ;
+    ius:governmentLevel iusv:level_National ;
+    ius:belongsToOrder iusv:order_Federal ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Criminal .
+ex:case-AR-2024-penal a ius:CourtCase ;
+    ius:caseCaption "Causa penal de ejemplo" ;
+    ius:hasNature iusv:nature_CriminalProsecution ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Criminal ;
+    ius:hasFile ex:file-AR-2024-penal .
+ex:file-AR-2024-penal a ius:CaseFile ;
+    ius:inCase ex:case-AR-2024-penal ;
+    ius:handledBy ex:organ-AR-penal ;
+    ius:atInstance iusv:inst_First ;
+    ius:hasIdentifier ex:id-AR-2024-penal .
+ex:id-AR-2024-penal a ius:Identifier ;
+    ius:identifierValue "CFP 20/2024" ;
+    ius:identifierScheme iusv:scheme_Expediente .
+ex:decision-AR-2024-penal a ius:Decision ;
+    ius:inFile ex:file-AR-2024-penal ;
+    ius:issuedBy ex:organ-AR-penal ;
+    ius:decisionDate "2024-06-01"^^xsd:date .
+
+ex:organ-AR-X-laboral a ius:SingleJudgeCourt , ius:ResolvingBody ;
+    ius:bodyName "Juzgado Laboral de ejemplo" ;
+    ius:governmentLevel iusv:level_Provincial ;
+    ius:belongsToOrder iusv:order_Provincial ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Labor .
+ex:case-AR-X-2024-laboral a ius:CourtCase ;
+    ius:caseCaption "Trabajador c/ empleador s/ despido" ;
+    ius:hasNature iusv:nature_CivilLitigation ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Labor ;
+    ius:hasFile ex:file-AR-X-2024-laboral .
+ex:file-AR-X-2024-laboral a ius:CaseFile ;
+    ius:inCase ex:case-AR-X-2024-laboral ;
+    ius:handledBy ex:organ-AR-X-laboral ;
+    ius:atInstance iusv:inst_First ;
+    ius:hasIdentifier ex:id-AR-X-2024-laboral .
+ex:id-AR-X-2024-laboral a ius:Identifier ;
+    ius:identifierValue "L-40/2024" ;
+    ius:identifierScheme iusv:scheme_Expediente .
+ex:decision-AR-X-2024-laboral a ius:Decision ;
+    ius:inFile ex:file-AR-X-2024-laboral ;
+    ius:issuedBy ex:organ-AR-X-laboral ;
+    ius:decisionDate "2024-07-12"^^xsd:date .
+
+ex:organ-AR-C-contencioso a ius:SingleJudgeCourt , ius:ResolvingBody ;
+    ius:bodyName "Juzgado Contencioso Administrativo de ejemplo" ;
+    ius:governmentLevel iusv:level_AutonomousCity ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_AdministrativeLitigation .
+ex:case-AR-C-2024-contencioso a ius:CourtCase ;
+    ius:caseCaption "Administrado c/ GCBA s/ impugnación" ;
+    ius:hasNature iusv:nature_AdministrativeReview ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_AdministrativeLitigation ;
+    ius:hasFile ex:file-AR-C-2024-contencioso .
+ex:file-AR-C-2024-contencioso a ius:CaseFile ;
+    ius:inCase ex:case-AR-C-2024-contencioso ;
+    ius:handledBy ex:organ-AR-C-contencioso ;
+    ius:atInstance iusv:inst_First ;
+    ius:hasIdentifier ex:id-AR-C-2024-contencioso .
+ex:id-AR-C-2024-contencioso a ius:Identifier ;
+    ius:identifierValue "CA-7/2024" ;
+    ius:identifierScheme iusv:scheme_CUIJ .
+ex:decision-AR-C-2024-contencioso a ius:Decision ;
+    ius:inFile ex:file-AR-C-2024-contencioso ;
+    ius:issuedBy ex:organ-AR-C-contencioso ;
+    ius:decisionDate "2024-08-20"^^xsd:date .
+
+ex:organ-AR-B-familia a ius:SingleJudgeCourt , ius:ResolvingBody ;
+    ius:bodyName "Juzgado de Familia de ejemplo" ;
+    ius:governmentLevel iusv:level_Provincial ;
+    ius:belongsToOrder iusv:order_Provincial ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Family .
+ex:case-AR-B-2024-familia a ius:CourtCase ;
+    ius:caseCaption "S. s/ cuidado personal" ;
+    ius:hasNature iusv:nature_CivilLitigation ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Family ;
+    ius:hasFile ex:file-AR-B-2024-familia ;
+    ius:hasProtection iusv:prot_Minor ;
+    ius:hasParticipation ex:part-AR-B-2024-familia .
+ex:file-AR-B-2024-familia a ius:CaseFile ;
+    ius:inCase ex:case-AR-B-2024-familia ;
+    ius:handledBy ex:organ-AR-B-familia ;
+    ius:atInstance iusv:inst_First ;
+    ius:hasIdentifier ex:id-AR-B-2024-familia .
+ex:id-AR-B-2024-familia a ius:Identifier ;
+    ius:identifierValue "F-3/2024" ;
+    ius:identifierScheme iusv:scheme_Expediente .
+ex:part-AR-B-2024-familia a ius:Participation ;
+    ius:participationIn ex:case-AR-B-2024-familia ;
+    ius:participantRole iusv:role_Plaintiff ;
+    ius:hasProtection iusv:prot_Minor ;
+    ius:isAnonymized true ;
+    ius:anonymizedLabel "la parte actora" .
+ex:decision-AR-B-2024-familia a ius:Decision ;
+    ius:inFile ex:file-AR-B-2024-familia ;
+    ius:issuedBy ex:organ-AR-B-familia ;
+    ius:decisionDate "2024-09-02"^^xsd:date ;
+    ius:hasText ex:text-AR-B-2024-familia-original , ex:text-AR-B-2024-familia-publica .
+ex:text-AR-B-2024-familia-original a ius:DecisionText ;
+    ius:isTextOf ex:decision-AR-B-2024-familia ;
+    ius:fullText "Texto reservado a la capa personal." ;
+    ius:isAnonymized false ;
+    ius:textVersion "original" .
+ex:text-AR-B-2024-familia-publica a ius:DecisionText ;
+    ius:isTextOf ex:decision-AR-B-2024-familia ;
+    ius:fullText "Texto de la capa pública, sin el nombre." ;
+    ius:isAnonymized true ;
+    ius:textVersion "publica" ;
+    ius:decisionLanguage "es"^^xsd:language .

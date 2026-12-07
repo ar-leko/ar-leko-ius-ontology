@@ -1,0 +1,3012 @@
+@prefix ius:     <https://w3id.org/arleko/ius#> .
+@prefix iusv:    <https://w3id.org/arleko/ius/vocab#> .
+@prefix terr:    <https://w3id.org/arleko/ius/territory#> .
+@prefix arleko:  <https://w3id.org/arleko#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix org:     <http://www.w3.org/ns/org#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix adms:    <http://www.w3.org/ns/adms#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix eli:     <http://data.europa.eu/eli/ontology#> .
+
+# =====================================================================
+# 0. ENCABEZADO DE LA ONTOLOGÍA
+# IRI de la ontología:     https://w3id.org/arleko/ius
+# IRI de esta versión:     https://w3id.org/arleko/ius/0.5.0
+# Namespace de términos:   https://w3id.org/arleko/ius#
+# Namespace de vocabularios: https://w3id.org/arleko/ius/vocab#
+#
+# w3id.org no aloja este archivo: redirige esos IRI a las representaciones
+# publicadas con este repositorio. La redirección está en
+# publication/w3id/ids/arleko/ius/.htaccess.
+#
+# Las normas y las disposiciones citadas se identifican con AR-LEKO
+# (https://w3id.org/arleko): arleko:Norma y arleko:UnidadNormativa.
+# Esta versión no redefine esas clases ni importa la ontología completa.
+# =====================================================================
+
+<https://w3id.org/arleko/ius> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/arleko/ius/0.5.0> ;
+    owl:versionInfo "0.5.0" ;
+    dcterms:title "AR-LEKO-IUS - Ontología de la jurisprudencia argentina"@es ;
+    dcterms:title "AR-LEKO-IUS - Ontology of Argentine Case Law"@en ;
+    dcterms:title "AR-LEKO-IUS - Ontologia da jurisprudência argentina"@pt ;
+    dcterms:description "Ontología OWL 2 de la jurisprudencia argentina. Esquema común para la jurisprudencia de cualquier jurisdicción (nacional, federal, provincial, CABA, justicia municipal de faltas y de paz, contencioso administrativo, mediación, ministerio público, defensoría y fisco), que abarca materias civil, penal, contravencional y constitucional. Reutiliza W3C ORG, PROV-O, FOAF, SKOS, ADMS y Dublin Core Terms, y enlaza las normas citadas con AR-LEKO. Dos propiedades toman como rango clases de la ontología ELI. El identificador con forma ECLI es una convención local: AR no es un código de país del European Case Law Identifier. No hay serialización Akoma Ntoso ni reglas LegalRuleML."@es ;
+    dcterms:description "OWL 2 ontology of Argentine case law. Common schema for case law of any Argentine jurisdiction (national, federal, provincial, CABA, municipal misdemeanor and peace courts, administrative adjudication, mediation, public prosecution, public defense and tax authorities), covering civil, criminal, contraventional and constitutional matters. Reuses W3C ORG, PROV-O, FOAF, SKOS, ADMS and Dublin Core Terms, and links cited norms to AR-LEKO. Two properties take ELI ontology classes as their range. The ECLI-shaped identifier is a local convention: AR is not a registered European Case Law Identifier country code. There is no Akoma Ntoso serialization and no LegalRuleML."@en ;
+    dcterms:description "Ontologia OWL 2 da jurisprudência argentina. Esquema comum para a jurisprudência de qualquer jurisdição argentina (nacional, federal, provincial, CABA, justiça municipal de contravenções e de paz, contencioso administrativo, mediação, ministério público, defensoria e fisco), abrangendo matérias cível, penal, contravencional e constitucional. Reutiliza W3C ORG, PROV-O, FOAF, SKOS, ADMS e Dublin Core Terms, e liga as normas citadas à AR-LEKO. Duas propriedades usam classes da ontologia ELI como alcance. O identificador em forma de ECLI é uma convenção local: AR não é um código de país do European Case Law Identifier. Não há serialização Akoma Ntoso nem regras LegalRuleML."@pt ;
+    dcterms:created "2026-12-06"^^xsd:date ;
+    dcterms:modified "2026-12-07"^^xsd:date ;
+    rdfs:label "AR-LEKO-IUS"@es , "AR-LEKO-IUS"@en , "AR-LEKO-IUS"@pt ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator <https://github.com/ar-leko> ;
+    dcterms:publisher <https://github.com/ar-leko> ;
+    dcterms:issued "2026-12-06"^^xsd:date ;
+    dcterms:identifier <https://w3id.org/arleko/ius> ;
+    dcterms:hasVersion <https://w3id.org/arleko/ius/0.5.0> ;
+    dcterms:rights "Este recurso se publica bajo Creative Commons Atribución 4.0 Internacional. Se puede compartir y adaptar citando a ar-leko."@es ,
+        "This resource is published under Creative Commons Attribution 4.0 International. You may share and adapt it with attribution to ar-leko."@en ,
+        "Este recurso é publicado sob Creative Commons Atribuição 4.0 Internacional. Pode ser compartilhado e adaptado com atribuição a ar-leko."@pt ;
+    dcterms:bibliographicCitation "ar-leko. AR-LEKO-IUS 0.5.0. Ontología de la jurisprudencia argentina."@es ,
+        "ar-leko. AR-LEKO-IUS 0.5.0. Ontology of Argentine Case Law."@en ,
+        "ar-leko. AR-LEKO-IUS 0.5.0. Ontologia da jurisprudência argentina."@pt ;
+    dcterms:relation <https://w3id.org/arleko> ,
+        <https://w3id.org/arleko/per> ,
+        <https://w3id.org/arleko-jur> ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/es> ,
+                    <http://id.loc.gov/vocabulary/iso639-1/en> ,
+                    <http://id.loc.gov/vocabulary/iso639-1/pt> ,
+                    <http://lexvo.org/id/iso639-3/spa> ,
+                    <http://lexvo.org/id/iso639-3/eng> ,
+                    <http://lexvo.org/id/iso639-3/por> ;
+    dcterms:subject "jurisprudencia argentina"@es , "causas judiciales"@es , "sentencias"@es , "ontología"@es , "web semántica"@es ;
+    dcterms:subject "Argentine case law"@en , "judicial decisions"@en , "ontology"@en , "semantic web"@en ;
+    dcterms:subject "jurisprudência argentina"@pt , "decisões judiciais"@pt , "ontologia"@pt , "web semântica"@pt ;
+    dcterms:conformsTo <https://www.w3.org/TR/prov-o/> ,
+        <https://www.w3.org/TR/vocab-org/> ,
+        <http://xmlns.com/foaf/spec/> ,
+        <https://www.w3.org/TR/skos-reference/> ,
+        <http://www.w3.org/TR/vocab-adms/> ,
+        <http://purl.org/dc/terms/> ,
+        <https://www.w3.org/TR/owl2-overview/> ,
+        <https://w3id.org/arleko> ;
+    vann:preferredNamespacePrefix "ius" ;
+    vann:preferredNamespaceUri "https://w3id.org/arleko/ius#" ;
+    rdfs:seeAlso <https://ar-leko.github.io/ar-leko-ius-ontology/> ,
+                 <https://ar-leko.github.io/ar-leko-ius-ontology/llms.txt> ,
+                 <https://ar-leko.github.io/ar-leko-ius-ontology/llms-full.txt> ,
+                 <https://github.com/ar-leko/ar-leko-ius-ontology> ,
+                 <https://w3id.org/arleko> ,
+                 <http://www.w3.org/ns/org> , <http://www.w3.org/ns/prov-o-20130430> ,
+                 <http://xmlns.com/foaf/spec/> , <http://www.w3.org/2004/02/skos/core> ,
+                 <http://www.w3.org/ns/adms> , <http://purl.org/dc/terms/> ,
+                 <http://data.europa.eu/eli/ontology> ;
+    skos:note "Política de idiomas: etiquetas y comentarios en @es, @en y @pt. El castellano es el idioma principal. Los nombres locales de clases y propiedades están en inglés. Dublin Core describe la ontología y, donde el rango coincide, las propiedades de la resolución. dcterms:conformsTo nombra solo vocabularios que esta ontología usa: OWL 2, Dublin Core, SKOS, ORG, PROV-O, FOAF, ADMS y AR-LEKO. citesELI e interpretsProvision toman clases ELI como rango y eso no es conformidad con la ontología ELI. El identificador de forma ECLI es una convención local. ius:aknElement solo guarda un nombre de elemento que existe en Akoma Ntoso 3.0. No hay LegalRuleML. Las alineaciones con AR-LEKO, AR-LEKO-PER y AR-LEKO-JUR están en alignments/arleko-ius-alignments.ttl."@es ;
+    rdfs:comment """AR-LEKO-IUS es una ontología OWL 2 de la jurisprudencia argentina.
+Describe el caso del ministerio público, la causa judicial, el expediente, la resolución
+y su anatomía, los órganos, las dependencias, los fueros y el territorio.
+Es un esquema para grafos de jurisprudencia. Las normas citadas son de AR-LEKO.
+La persona humana y la persona jurídica son las de AR-LEKO-PER. La participación no es esa ficha.
+El órgano puede leerse como organización de AR-LEKO-PER en las alineaciones.
+La capa que circula entre organismos no lleva identificación tributaria ni matrícula: eso queda en la capa personal, con la Ley 25.326 y las Reglas de Heredia.
+dcterms:relation usa el IRI que publica cada proyecto: https://w3id.org/arleko, https://w3id.org/arleko/per y https://w3id.org/arleko-jur.
+AR-LEKO-JUR usa la misma distinción entre caso y causa para la estadística;
+no son la misma clase.
+
+CAMBIOS v0.5.0:
+- Metadatos Dublin Core completos y propiedades de la resolución alineadas con DC cuando el rango lo permite.
+- Plantilla territorial: 23 provincias y la Ciudad Autónoma, con ISO 3166-2. Clases de municipio, departamento, partido y comuna.
+- El código de una localidad, un municipio o un departamento es ius:geographicCode: un indicador del nomenclador del INDEC o de otro estándar geográfico argentino. No se carga el padrón.
+- Caso del ministerio público y causa judicial, disjuntos, con el caso de origen en la causa.
+- Niveles de gobierno y poderes, alineados con los niveles de jurisdicción de AR-LEKO.
+- Dependencia interna del órgano. La secretaría es dependencia y órgano del sistema de justicia.
+- El fuero puede afirmarse en el órgano, en el caso, en la causa o en el expediente. La lista es nacional.
+- Los vocabularios de rol, resultado, tipo de resolución, voto, cita, materia, sanción, infracción, protección, confidencialidad, recurso, revisión, efecto, doctrina, estado del identificador, costas, concurso y designación traen la lista nacional. Un valor local se cuelga con skos:broader.
+- Se retira el identificador CNJ: era un resto del borrador, no un esquema argentino.
+- dcterms:conformsTo ya no incluye ELI, ECLI, Akoma Ntoso ni LegalRuleML.
+- ius:aknElement solo usa nombres del esquema Akoma Ntoso 3.0. interlocutoryJudgment, administrativeRule, order, administrativeAct, prosecutorialAct, award, consideration, summary y holding no son elementos de ese esquema.
+- El nivel de gobierno, la función adjudicativa y el orden jurisdiccional son ejes distintos. El nivel incluye el supranacional. El ministerio público no es un poder.
+- Los fueros fusionados del núcleo cuelgan con skos:broader. El fuero, el órgano y el trámite de una provincia viven en modules/ y apuntan al núcleo con skos:broadMatch.
+- Partido y comuna dejan de ser clases. Hay una sola división local y un vocabulario de tipo.
+- El acto de la resolución no es su texto. El texto es ius:DecisionText: idioma, versión, formato y anonimización.
+- Juez, fiscal, abogado, perito y mediador no son clases de persona. El rol está en la participación o en la designación. La persona es la de AR-LEKO-PER; la participación no.
+- El órgano tiene vigencia, nombre histórico y sucesión.
+- Caso, Causa, Fuero, Considerando, Sumario y casoOrigen quedan como IRI en desuso, equivalentes a los nombres en inglés.
+- La cita puede señalar la versión de AR-LEKO vigente a la fecha de los hechos o de la sentencia.
+- La persona humana, la persona jurídica y el ente sin personería son disjuntos. La provincia y la Ciudad Autónoma también. El caso no es el expediente, y el acto no es su texto.
+- partOfBody es transitiva. Las uniones anónimas de dominio y de rango salen de OWL: clasificaban al individuo sin decir cuál de las clases era. Eso lo comprueba SHACL.
+- La moneda de una pretensión o de una sanción es un código ISO 4217.
+- Las materias se ven con el tesauro SAIJ, el CUIJ con la resolución de la Ciudad que lo define, el territorio con Wikidata y con el INDEC, y el portugués jurídico con URN:LEX, LexML y las tablas del CNJ. Ninguno de esos enlaces es un exactMatch inventado.
+- La matrícula es un identificador emitido por el colegio. taxId, la ocupación y el nombre quedan en la capa personal.
+- Los individuos de un grafo usan https://w3id.org/arleko/ius/id/{recurso}/{ISO-3166-2}/{año}/{clave}. Esta versión no los aloja.
+"""@es .
+
+# Anotaciones de marcado
+#################################################################
+
+ius:aknElement a owl:AnnotationProperty ;
+    rdfs:label "Akoma Ntoso element"@en , "Elemento Akoma Ntoso"@es , "Elemento Akoma Ntoso"@pt ;
+    rdfs:comment "Nombre de un elemento que existe en Akoma Ntoso 3.0, el esquema de OASIS Akoma Ntoso Version 1.0 (namespace http://docs.oasis-open.org/legaldocml/ns/akn/3.0). Es una pista de marcado, no una serialización, y no declara conformidad. Si el esquema no tiene un elemento para la clase, no se inventa el nombre: el documento abierto es doc y la motivación de una sentencia es motivation."@es ,
+        "Name of an element that exists in Akoma Ntoso 3.0, the OASIS Akoma Ntoso Version 1.0 schema. It is a markup hint, not a serialization, and it does not state conformance. A name the schema does not define is not invented: the open document is doc and the reasoning section of a judgment is motivation."@en ;
+    rdfs:range xsd:string ;
+    rdfs:seeAlso <http://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/schemas/akomantoso30.xsd> .
+ius:disclosureLayer a owl:AnnotationProperty ;
+    rdfs:label "disclosure layer"@en , "capa de circulación"@es , "camada de circulação"@pt ;
+    rdfs:comment "Dice si el dato viaja en la capa pública, la que circula entre organismos, o en la capa personal. La capa pública se anonimiza según la Ley 25.326 y las Reglas de Heredia. No es una declaración de conformidad con esa ley."@es ;
+    rdfs:range ius:DisclosureLayer ;
+    rdfs:seeAlso <https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790> , <https://www.iijusticia.edu.ar/Reglas_de_Heredia.htm> .
+
+#################################################################
+# Judicial structure and territory
+#################################################################
+
+ius:ResolvingBody a owl:Class ;
+    rdfs:label "Resolving body"@en , "Órgano que resuelve"@es , "Órgão resolutor"@pt ;
+    rdfs:subClassOf org:Organization ;
+    rdfs:comment "Órgano que dicta resoluciones sobre un caso o una materia, en cualquier instancia: tribunal, fiscalía, defensoría, mediación, arbitraje o autoridad administrativa."@es .
+ius:JusticeBody a owl:Class ;
+    rdfs:label "Justice body"@en , "Órgano del sistema de justicia"@es , "Órgão do sistema de justiça"@pt ;
+    rdfs:subClassOf ius:ResolvingBody ;
+    rdfs:comment "Órgano del sistema de justicia: tribunal, ministerio público fiscal, defensa o secretaría."@es .
+ius:JudicialBody a owl:Class ;
+    rdfs:label "Judicial body"@en , "Órgano jurisdiccional"@es , "Órgão judicial"@pt ;
+    rdfs:subClassOf ius:JusticeBody ;
+    rdfs:comment "Órgano que dicta una decisión vinculante en una causa."@es .
+ius:SingleJudgeCourt a owl:Class ;
+    rdfs:label "Single-judge court"@en , "Juzgado unipersonal"@es , "Juízo singular"@pt ;
+    rdfs:subClassOf ius:JudicialBody .
+ius:CollegiateCourt a owl:Class ;
+    rdfs:label "Collegiate court"@en , "Tribunal colegiado"@es , "Tribunal colegiado"@pt ;
+    rdfs:subClassOf ius:JudicialBody .
+ius:AppellateChamber a owl:Class ;
+    rdfs:label "Appellate chamber"@en , "Cámara de apelaciones"@es , "Câmara de apelação"@pt ;
+    rdfs:subClassOf ius:CollegiateCourt .
+ius:ChamberDivision a owl:Class ;
+    rdfs:label "Chamber division"@en , "Sala"@es , "Turma ou seção da câmara"@pt ;
+    rdfs:subClassOf ius:CollegiateCourt ;
+    rdfs:subClassOf org:OrganizationalUnit .
+ius:OralCriminalTribunal a owl:Class ;
+    rdfs:label "Oral criminal tribunal"@en , "Tribunal oral en lo criminal"@es , "Tribunal criminal oral"@pt ;
+    rdfs:subClassOf ius:CollegiateCourt .
+ius:CassationCourt a owl:Class ;
+    rdfs:label "Cassation court"@en , "Tribunal de casación"@es , "Tribunal de cassação"@pt ;
+    rdfs:subClassOf ius:CollegiateCourt .
+ius:SupremeCourt a owl:Class ;
+    rdfs:label "Supreme or superior court"@en , "Corte suprema o tribunal superior"@es , "Corte suprema ou tribunal superior"@pt ;
+    rdfs:subClassOf ius:CollegiateCourt ;
+    rdfs:comment "Corte suprema o tribunal superior de una jurisdicción argentina. Un tribunal supranacional, como la Corte Interamericana o el Tribunal Permanente de Revisión del Mercosur, es ius:CollegiateCourt con nivel supranacional, no esta clase."@es .
+ius:MisdemeanorCourt a owl:Class ;
+    rdfs:label "Misdemeanor / minor-offenses court"@en , "Juzgado de faltas o contravencional"@es , "Juízo de contravenções e infrações menores"@pt ;
+    rdfs:subClassOf ius:JudicialBody ;
+    rdfs:comment "Juzgado de faltas o contravencional, municipal o provincial."@es .
+ius:PeaceCourt a owl:Class ;
+    rdfs:label "Justice of the peace court"@en , "Justicia de paz"@es , "Juizado de paz"@pt ;
+    rdfs:subClassOf ius:JudicialBody .
+ius:AdministrativeTribunal a owl:Class ;
+    rdfs:label "Administrative adjudicative tribunal"@en , "Tribunal administrativo"@es , "Tribunal administrativo"@pt ;
+    rdfs:subClassOf ius:JudicialBody ;
+    rdfs:comment "Tribunal que adjudica en sede administrativa, por ejemplo un tribunal fiscal. El fuero contencioso administrativo de un poder judicial sigue siendo función judicial."@es .
+ius:PublicProsecutionOffice a owl:Class ;
+    rdfs:label "Public prosecution office"@en , "Ministerio Público Fiscal"@es , "Ministério Público (acusação)"@pt ;
+    rdfs:subClassOf ius:JusticeBody .
+ius:PublicDefenseOffice a owl:Class ;
+    rdfs:label "Public defense office"@en , "Ministerio Público de la Defensa"@es , "Defensoria pública"@pt ;
+    rdfs:subClassOf ius:JusticeBody .
+ius:CourtDependency a owl:Class ;
+    rdfs:label "Court dependency"@en , "Dependencia"@es , "Dependência"@pt ;
+    rdfs:subClassOf org:OrganizationalUnit ;
+    rdfs:comment "Unidad interna de un órgano: secretaría, mesa, oficina o fiscalía de turno. No dicta la resolución por el solo hecho de ser dependencia. Se enlaza con ius:dependencyOf."@es .
+ius:CourtRegistry a owl:Class ;
+    rdfs:label "Court registry (secretariat)"@en , "Secretaría"@es , "Secretaria ou cartório"@pt ;
+    rdfs:subClassOf ius:CourtDependency ;
+    rdfs:subClassOf ius:JusticeBody ;
+    rdfs:subClassOf org:OrganizationalUnit ;
+    rdfs:comment "Secretaría del juzgado o del tribunal. También es dependencia. Que además sea órgano del sistema de justicia no la convierte por sí sola en el tribunal que sentencia."@es .
+ius:AdministrativeAuthority a owl:Class ;
+    rdfs:label "Administrative authority"@en , "Autoridad administrativa"@es , "Autoridade administrativa"@pt ;
+    rdfs:subClassOf ius:ResolvingBody ;
+    rdfs:comment "Autoridad del poder administrador que dicta actos y sanciones, en el nivel nacional, provincial o municipal."@es .
+ius:TaxAuthority a owl:Class ;
+    rdfs:label "Tax authority (fisco)"@en , "Fisco (organismo recaudador)"@es , "Autoridade tributária (fisco)"@pt ;
+    rdfs:subClassOf ius:AdministrativeAuthority .
+ius:RegulatoryAgency a owl:Class ;
+    rdfs:label "Regulatory agency"@en , "Ente regulador"@es , "Agência reguladora"@pt ;
+    rdfs:subClassOf ius:AdministrativeAuthority .
+ius:OmbudsmanOffice a owl:Class ;
+    rdfs:label "Ombudsman office (Defensoría del Pueblo)"@en , "Defensoría del Pueblo"@es , "Ouvidoria ou Defensoria do Povo"@pt ;
+    rdfs:subClassOf ius:ResolvingBody .
+ius:MediationCenter a owl:Class ;
+    rdfs:label "Mediation center or mediator office"@en , "Centro de mediación"@es , "Centro de mediação"@pt ;
+    rdfs:subClassOf ius:ResolvingBody .
+ius:ArbitralTribunal a owl:Class ;
+    rdfs:label "Arbitral tribunal"@en , "Tribunal arbitral"@es , "Tribunal arbitral"@pt ;
+    rdfs:subClassOf ius:ResolvingBody .
+ius:TerritorialUnit a owl:Class ;
+    rdfs:label "Territorial unit"@en , "Unidad territorial"@es , "Unidade territorial"@pt ;
+    rdfs:comment "Territorio. La provincia y la Ciudad Autónoma llevan ISO 3166-2 y un enlace a Wikidata. El código INDEC de una localidad, un gobierno local o un departamento va en ius:geographicCode. Esta ontología no carga el padrón."@es ;
+    rdfs:seeAlso <https://www.indec.gob.ar/> , <https://www.datos.gob.ar/dataset/codigos-geograficos-del-indec-20221> , <https://www.iso.org/iso-3166-country-codes.html> .
+ius:Province a owl:Class ;
+    rdfs:label "Province"@en , "Provincia"@es , "Província"@pt ;
+    rdfs:subClassOf ius:TerritorialUnit ;
+    rdfs:comment "Provincia. La Ciudad Autónoma es ius:AutonomousCity."@es ;
+    owl:disjointWith ius:AutonomousCity .
+ius:JudicialDistrict a owl:Class ;
+    rdfs:label "Judicial district"@en , "Departamento judicial o circunscripción"@es , "Comarca ou distrito judicial"@pt ;
+    rdfs:subClassOf ius:TerritorialUnit .
+ius:Locality a owl:Class ;
+    rdfs:label "Locality"@en , "Localidad"@es , "Localidade"@pt ;
+    rdfs:subClassOf ius:TerritorialUnit .
+ius:Municipality a owl:Class ;
+    rdfs:label "Municipality"@en , "Municipio"@es , "Município"@pt ;
+    rdfs:subClassOf ius:Locality ;
+    rdfs:comment "Gobierno local. No es la división territorial: esa es ius:LocalDivision. El padrón de municipios no está cerrado. El individuo se crea en el grafo de datos, o en el módulo de su jurisdicción, y se enlaza con ius:inProvince."@es .
+ius:LocalDivision a owl:Class ;
+    rdfs:label "Local division"@en , "División local"@es , "Divisão local"@pt ;
+    rdfs:subClassOf ius:TerritorialUnit ;
+    rdfs:comment "Una sola clase para la división territorial de segundo orden. El nombre local no es una clase: va en ius:divisionType. Departamento, partido y comuna son valores de ese vocabulario."@es .
+ius:LocalDivisionType a owl:Class ;
+    rdfs:label "Local division type"@en , "Tipo de división local"@es , "Tipo de divisão local"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:AutonomousCity a owl:Class ;
+    rdfs:label "Autonomous city"@en , "Ciudad autónoma"@es , "Cidade autônoma"@pt ;
+    rdfs:subClassOf ius:TerritorialUnit ;
+    rdfs:comment "Ciudad Autónoma de Buenos Aires. Tiene el mismo nivel de primer orden que una provincia (art. 129 de la Constitución) y no es una provincia."@es .
+ius:GovernmentBranch a owl:Class ;
+    rdfs:label "Branch of government"@en , "Poder"@es , "Poder"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Poder ejecutivo, legislativo o judicial. No es la función adjudicativa y no incluye al ministerio público."@es .
+ius:GovernmentLevel a owl:Class ;
+    rdfs:label "Government level"@en , "Nivel de gobierno"@es , "Nível de governo"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Piso del órgano en la organización del Estado: supranacional, nacional, provincial, Ciudad Autónoma o municipal. No dice el orden jurisdiccional ni la función con la que adjudica."@es .
+ius:AdjudicativeFunction a owl:Class ;
+    rdfs:label "Adjudicative function"@en , "Función adjudicativa"@es , "Função adjudicatória"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Cómo el órgano adjudica: función judicial, administrativa, alternativa o del ministerio público. No es el poder ni el orden."@es .
+
+#################################################################
+# Case, case file and identifiers
+#################################################################
+
+ius:Case a owl:Class ;
+    rdfs:label "Case"@en , "Caso o causa"@es , "Caso ou causa"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Superclase de la investigación del ministerio público y del proceso judicial, en el mismo sentido que el protocolo de datos abiertos de justicia. No es el expediente de un órgano: ese es ius:CaseFile."@es ;
+    owl:disjointWith ius:CaseFile .
+ius:ProsecutionCase a owl:Class ;
+    rdfs:label "Prosecution case"@en , "Caso"@es , "Caso"@pt ;
+    rdfs:subClassOf ius:Case ;
+    rdfs:comment "Investigación del ministerio público, incluida la investigación penal preparatoria. No es el proceso judicial."@es ;
+    owl:disjointWith ius:CourtCase .
+ius:CourtCase a owl:Class ;
+    rdfs:label "Court case"@en , "Causa"@es , "Causa"@pt ;
+    rdfs:subClassOf ius:Case ;
+    rdfs:comment "Proceso judicial, en cualquier fuero e instancia. Puede señalar el caso de origen del ministerio público con ius:originatingProsecutionCase."@es ;
+    owl:disjointWith ius:ProsecutionCase .
+ius:Caso a owl:Class ;
+    owl:equivalentClass ius:ProsecutionCase ;
+    owl:disjointWith ius:Causa ;
+    owl:deprecated true ;
+    rdfs:label "Prosecution case"@en , "Caso"@es , "Caso"@pt ;
+    rdfs:subClassOf ius:Case ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:ProsecutionCase. Sigue siendo la misma clase."@es .
+ius:Causa a owl:Class ;
+    owl:equivalentClass ius:CourtCase ;
+    owl:deprecated true ;
+    rdfs:label "Court case"@en , "Causa"@es , "Causa"@pt ;
+    rdfs:subClassOf ius:Case ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:CourtCase. Sigue siendo la misma clase."@es .
+ius:CaseFile a owl:Class ;
+    rdfs:label "Case file"@en , "Expediente"@es , "Autos ou expediente"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Expediente de un caso o de una causa en un órgano y una instancia. Suele tener número propio."@es .
+ius:Identifier a owl:Class ;
+    rdfs:label "Identifier"@en , "Identificador"@es , "Identificador"@pt ;
+    rdfs:subClassOf adms:Identifier ;
+    rdfs:comment "Número o código de un caso, un expediente, una resolución, un órgano o una publicación. Pueden convivir varios."@es .
+ius:IdentifierScheme a owl:Class ;
+    rdfs:label "Identifier scheme"@en , "Esquema de identificador"@es , "Esquema de identificador"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:IdentifierStatus a owl:Class ;
+    rdfs:label "Identifier status"@en , "Estado del identificador"@es , "Situação do identificador"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:CaseNature a owl:Class ;
+    rdfs:label "Case nature"@en , "Naturaleza de la causa"@es , "Natureza do processo"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:ProceedingType a owl:Class ;
+    rdfs:label "Proceeding type (trámite)"@en , "Tipo de trámite"@es , "Tipo de procedimento (trâmite)"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:CompetenceBasis a owl:Class ;
+    rdfs:label "Competence basis"@en , "Fundamento de competencia"@es , "Fundamento de competência"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:JurisdictionalOrder a owl:Class ;
+    rdfs:label "Jurisdictional order"@en , "Orden jurisdiccional"@es , "Ordem de jurisdição"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Sistema de tribunales: federal, nacional ordinario, provincial, interamericano o del Mercosur. No repite el nivel de gobierno ni la función adjudicativa. La justicia de la Ciudad y la justicia municipal no son un orden: se dicen con el nivel."@es .
+ius:SubjectMatterJurisdiction a owl:Class ;
+    rdfs:label "Subject-matter jurisdiction"@en , "Fuero"@es , "Competência material"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Fuero nacional. El nombre local de una provincia no es otra clase: es un concepto del módulo, mapeado con skos:broadMatch."@es .
+ius:Fuero a owl:Class ;
+    owl:equivalentClass ius:SubjectMatterJurisdiction ;
+    owl:deprecated true ;
+    rdfs:label "Subject-matter jurisdiction"@en , "Fuero"@es , "Competência material"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:SubjectMatterJurisdiction."@es .
+ius:InstanceLevel a owl:Class ;
+    rdfs:label "Instance level"@en , "Nivel de instancia"@es , "Nível de instância"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:ConfidentialityLevel a owl:Class ;
+    rdfs:label "Confidentiality level"@en , "Nivel de confidencialidad"@es , "Nível de sigilo"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:CostsAllocation a owl:Class ;
+    rdfs:label "Costs allocation"@en , "Imposición de costas"@es , "Distribuição das custas"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:ProtectionCategory a owl:Class ;
+    rdfs:label "Protection category"@en , "Categoría de protección"@es , "Categoria de proteção"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Motivo por el que un dato no entra en la capa pública. La Regla 5 de Heredia cubre menores, familia, salud, sexualidad y violencia. La Ley 25.326 llama datos sensibles a una parte de esa lista."@es ;
+    rdfs:seeAlso <https://www.iijusticia.edu.ar/Reglas_de_Heredia.htm> , <https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790> .
+ius:SubjectMatter a owl:Class ;
+    rdfs:label "Subject matter"@en , "Materia o temática"@es , "Assunto ou matéria"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Materia de la lista nacional. Un valor más fino se cuelga con skos:broader. El tesauro SAIJ se alinea desde el esquema, y un descriptor concreto se acerca con skos:closeMatch en el grafo de datos."@es .
+
+#################################################################
+# Initiating acts, claims, charges and sanctions
+#################################################################
+
+ius:InitiatingAct a owl:Class ;
+    rdfs:label "Initiating act"@en , "Acto inicial"@es , "Ato inicial"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent .
+ius:Lawsuit a owl:Class ;
+    rdfs:label "Lawsuit (demanda)"@en , "Demanda"@es , "Petição inicial (ação)"@pt ;
+    rdfs:subClassOf ius:InitiatingAct .
+ius:CriminalComplaint a owl:Class ;
+    rdfs:label "Criminal complaint (denuncia)"@en , "Denuncia"@es , "Denúncia ou notícia-crime"@pt ;
+    rdfs:subClassOf ius:InitiatingAct .
+ius:PrivateProsecution a owl:Class ;
+    rdfs:label "Private prosecution (querella)"@en , "Querella"@es , "Queixa-crime ou querela"@pt ;
+    rdfs:subClassOf ius:InitiatingAct .
+ius:InfractionReport a owl:Class ;
+    rdfs:label "Infraction report (acta de infracción)"@en , "Acta de infracción o contravención"@es , "Auto de infração"@pt ;
+    rdfs:subClassOf ius:InitiatingAct .
+ius:ConstitutionalPetition a owl:Class ;
+    rdfs:label "Constitutional guarantee petition"@en , "Acción de garantía constitucional (amparo, hábeas corpus)"@es , "Ação de garantia constitucional"@pt ;
+    rdfs:subClassOf ius:InitiatingAct .
+ius:OfficeInitiation a owl:Class ;
+    rdfs:label "Ex officio initiation"@en , "Inicio de oficio"@es , "Instauração de ofício"@pt ;
+    rdfs:subClassOf ius:InitiatingAct .
+ius:MediationRequest a owl:Class ;
+    rdfs:label "Mediation request"@en , "Solicitud de mediación"@es , "Pedido de mediação"@pt ;
+    rdfs:subClassOf ius:InitiatingAct .
+ius:AdministrativeClaim a owl:Class ;
+    rdfs:label "Administrative claim or complaint"@en , "Reclamo o denuncia administrativa"@es , "Reclamação ou denúncia administrativa"@pt ;
+    rdfs:subClassOf ius:InitiatingAct .
+ius:Claim a owl:Class ;
+    rdfs:label "Claim (pretensión)"@en , "Pretensión"@es , "Pedido ou pretensão"@pt .
+ius:Charge a owl:Class ;
+    rdfs:label "Charge (imputación)"@en , "Imputación"@es , "Imputação"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Imputación contra una persona: infracción, categoría, fundamento, grado de participación, forma de consumación y agravantes. Abarca delitos, contravenciones y faltas."@es .
+ius:Sanction a owl:Class ;
+    rdfs:label "Sanction"@en , "Sanción"@es , "Sanção"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Pena o consecuencia que impone una resolución: prisión, multa, daño, cese o clausura."@es .
+ius:OffenseCategory a owl:Class ;
+    rdfs:label "Offense category"@en , "Categoría de la infracción"@es , "Categoria da infração"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:ParticipationDegree a owl:Class ;
+    rdfs:label "Degree of participation"@en , "Grado de participación"@es , "Grau de participação"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Autor, partícipe o instigador de la imputación. No es el rol procesal de ius:Participation."@es .
+ius:OffenseForm a owl:Class ;
+    rdfs:label "Offense form"@en , "Forma de consumación"@es , "Forma de consumação"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Consumación o tentativa de la imputación. La tentativa es la del artículo 42 del Código Penal."@es .
+ius:AggravatingFactor a owl:Class ;
+    rdfs:label "Aggravating factor"@en , "Agravante"@es , "Agravante"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Circunstancia agravante de la imputación. No es el catálogo de cada tipo penal."@es .
+ius:SanctionType a owl:Class ;
+    rdfs:label "Sanction type"@en , "Tipo de sanción"@es , "Tipo de sanção"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:ConcurrenceType a owl:Class ;
+    rdfs:label "Concurrence type"@en , "Tipo de concurso"@es , "Tipo de concurso"@pt ;
+    rdfs:subClassOf skos:Concept .
+
+#################################################################
+# Procedural events, decisions and decision anatomy
+#################################################################
+
+ius:ProceduralEvent a owl:Class ;
+    rdfs:label "Procedural event"@en , "Acto procesal"@es , "Ato processual"@pt ;
+    rdfs:subClassOf prov:Activity .
+ius:Decision a owl:Class ;
+    rdfs:label "Decision (resolution)"@en , "Resolución"@es , "Decisão (resolução)"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent ;
+    ius:aknElement "judgment" ;
+    rdfs:comment "Acto de resolver: quién decide, cuándo y con qué resultado. No es el texto. El original, el anonimizado y cada idioma o formato son ius:DecisionText. El identificador de forma ECLI identifica el acto, no cada texto."@es ;
+    owl:disjointWith ius:DecisionText .
+ius:DecisionText a owl:Class ;
+    rdfs:label "Decision text"@en , "Texto de la resolución"@es , "Texto da decisão"@pt ;
+    rdfs:comment "Expresión del acto, en la lógica FRBR que usan Akoma Ntoso para la expresión y ELI para LegalExpression. Una resolución puede tener el texto original y el anonimizado, en más de un idioma, versión o formato. No es una descripción ELI ni una serialización AKN."@es ;
+    rdfs:seeAlso eli:LegalExpression .
+ius:FinalJudgment a owl:Class ;
+    rdfs:label "Final judgment"@en , "Sentencia definitiva"@es , "Sentença ou acórdão definitivo"@pt ;
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "judgment" .
+ius:InterlocutoryDecision a owl:Class ;
+    rdfs:label "Interlocutory decision"@en , "Resolución interlocutoria"@es , "Decisão interlocutória"@pt ;
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "judgment" ;
+    rdfs:comment "Akoma Ntoso 3 no tiene un elemento interlocutoryJudgment. Una resolución interlocutoria, si se marca como documento AKN, sigue siendo judgment."@es .
+ius:PlenaryDecision a owl:Class ;
+    rdfs:label "Plenary decision (binding doctrine)"@en , "Fallo plenario"@es , "Decisão plenária (uniformização de jurisprudência)"@pt ;
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "judgment" .
+ius:CourtAdministrativeRule a owl:Class ;
+    rdfs:label "Administrative resolution of a court (acordada)"@en , "Acordada"@es , "Resolução administrativa do tribunal"@pt ;
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "doc" ;
+    rdfs:comment "Akoma Ntoso 3 no tiene un elemento para la acordada. El documento que no es act, bill ni judgment es doc."@es .
+ius:ProceduralOrder a owl:Class ;
+    rdfs:label "Procedural order (proveído, decreto)"@en , "Providencia o proveído simple"@es , "Despacho de mero expediente"@pt ;
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "doc" ;
+    rdfs:comment "Akoma Ntoso 3 no tiene un elemento order. El proveído, si se marca, es un doc."@es .
+ius:AdministrativeResolution a owl:Class ;
+    rdfs:label "Administrative resolution or act"@en , "Resolución, disposición o acto administrativo"@es , "Ato administrativo (resolução, portaria)"@pt ;
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "doc" ;
+    rdfs:comment "Akoma Ntoso 3 no tiene un elemento administrativeAct. El acto que no es una sentencia es doc, no act: act está reservado a la ley."@es .
+ius:TaxDetermination a owl:Class ;
+    rdfs:label "Tax determination or tax sanction"@en , "Determinación de oficio o sanción tributaria"@es , "Lançamento ou sanção tributária"@pt ;
+    rdfs:subClassOf ius:AdministrativeResolution .
+ius:ProsecutorialResolution a owl:Class ;
+    rdfs:label "Prosecutorial resolution (disposición fiscal)"@en , "Resolución o disposición fiscal"@es , "Decisão do Ministério Público"@pt ;
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "doc" ;
+    rdfs:comment "Akoma Ntoso 3 no tiene un elemento prosecutorialAct. La disposición fiscal, si se marca, es un doc."@es .
+ius:DefenseOfficeResolution a owl:Class ;
+    rdfs:label "Public defense office resolution"@en , "Resolución de la defensoría"@es , "Resolução da defensoria pública"@pt ;
+    rdfs:subClassOf ius:Decision .
+ius:OmbudsmanResolution a owl:Class ;
+    rdfs:label "Ombudsman resolution or recommendation"@en , "Resolución o recomendación de la Defensoría del Pueblo"@es , "Resolução ou recomendação da ouvidoria"@pt ;
+    rdfs:subClassOf ius:Decision .
+ius:HomologationDecision a owl:Class ;
+    rdfs:label "Homologation decision"@en , "Resolución homologatoria"@es , "Decisão de homologação"@pt ;
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "judgment" .
+ius:ArbitralAward a owl:Class ;
+    rdfs:label "Arbitral award"@en , "Laudo arbitral"@es , "Sentença arbitral"@pt ;
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "doc" ;
+    rdfs:comment "Akoma Ntoso 3 no tiene un elemento award. El laudo no se anota como judgment: ese elemento es la sentencia. El documento abierto es doc."@es .
+ius:Appeal a owl:Class ;
+    rdfs:label "Appeal or remedy"@en , "Recurso"@es , "Recurso"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent .
+ius:Motion a owl:Class ;
+    rdfs:label "Motion or incident"@en , "Planteo o incidente"@es , "Requerimento ou incidente"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent .
+ius:Hearing a owl:Class ;
+    rdfs:label "Hearing"@en , "Audiencia"@es , "Audiência"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent .
+ius:Testimony a owl:Class ;
+    rdfs:label "Witness testimony"@en , "Declaración testimonial"@es , "Depoimento testemunhal"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent .
+ius:ExpertReport a owl:Class ;
+    rdfs:label "Expert report"@en , "Pericia o informe pericial"@es , "Laudo pericial"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent .
+ius:ProsecutorialOpinion a owl:Class ;
+    rdfs:label "Prosecutor opinion"@en , "Dictamen del Ministerio Público"@es , "Parecer do Ministério Público"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent ;
+    rdfs:comment "Dictamen del ministerio público, por ejemplo el del Procurador General. No es una resolución."@es .
+ius:MediationSession a owl:Class ;
+    rdfs:label "Mediation session"@en , "Audiencia de mediación"@es , "Sessão de mediação"@pt ;
+    rdfs:subClassOf ius:Hearing .
+ius:MediationAgreement a owl:Class ;
+    rdfs:label "Mediation agreement"@en , "Acuerdo de mediación"@es , "Acordo de mediação"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent ;
+    rdfs:comment "Acuerdo de las partes en una mediación. Puede requerir homologación judicial."@es .
+ius:ShowCauseNotice a owl:Class ;
+    rdfs:label "Show-cause notice (vista or traslado)"@en , "Vista o traslado"@es , "Intimação para defesa (vista)"@pt ;
+    rdfs:subClassOf ius:ProceduralEvent .
+ius:Evidence a owl:Class ;
+    rdfs:label "Evidence"@en , "Prueba"@es , "Prova"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Elemento de prueba del expediente. La declaración y la pericia, como actos, siguen siendo ius:Testimony e ius:ExpertReport."@es .
+ius:EvidenceType a owl:Class ;
+    rdfs:label "Evidence type"@en , "Tipo de prueba"@es , "Tipo de prova"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:ProceduralDeadline a owl:Class ;
+    rdfs:label "Procedural deadline"@en , "Plazo procesal"@es , "Prazo processual"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Plazo del expediente: contestación, recurso, prueba o prescripción. No calcula los días hábiles."@es .
+ius:DeadlineType a owl:Class ;
+    rdfs:label "Deadline type"@en , "Tipo de plazo"@es , "Tipo de prazo"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:Outcome a owl:Class ;
+    rdfs:label "Outcome"@en , "Resultado"@es , "Resultado"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:JudicialOpinion a owl:Class ;
+    rdfs:label "Opinion (vote)"@en , "Voto"@es , "Voto"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    ius:aknElement "opinion" ;
+    rdfs:comment "opinion existe en Akoma Ntoso 3, pero es un elemento en línea, con tipo dissenting o agreeing. Nombra una opinión dentro del texto. No es el contenedor del voto. La anotación no serializa el voto."@es .
+ius:OpinionType a owl:Class ;
+    rdfs:label "Opinion type"@en , "Tipo de voto"@es , "Tipo de voto"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:DecisionParticipation a owl:Class ;
+    rdfs:label "Participation in a decision"@en , "Participación en la resolución"@es , "Participação na decisão"@pt ;
+    rdfs:subClassOf ius:Participation ;
+    rdfs:comment "Participación limitada a una resolución. No es otro mecanismo distinto de ius:Participation: es esa misma intervención, con el rol del acuerdo en ius:decisionRole. La persona no se tipa como juez."@es .
+ius:DecisionRole a owl:Class ;
+    rdfs:label "Role in a decision"@en , "Rol en la resolución"@es , "Papel na decisão"@pt ;
+    rdfs:subClassOf skos:Concept .
+
+# Anatomía de la resolución
+ius:ReasoningParagraph a owl:Class ;
+    rdfs:label "Reasoning paragraph"@en , "Considerando"@es , "Considerando"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    ius:aknElement "motivation" ;
+    rdfs:comment "Párrafo de motivación de una sentencia. Akoma Ntoso 3 no tiene un elemento consideration. motivation es el contenedor de esa parte, y el considerando es un párrafo adentro. La anotación señala el contenedor, no un elemento propio del párrafo."@es .
+ius:Considerando a owl:Class ;
+    owl:equivalentClass ius:ReasoningParagraph ;
+    owl:deprecated true ;
+    rdfs:label "Reasoning paragraph"@en , "Considerando"@es , "Considerando"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:ReasoningParagraph."@es .
+ius:Headnote a owl:Class ;
+    rdfs:label "Headnote"@en , "Sumario"@es , "Sumário"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    ius:aknElement "judgmentSummary" ;
+    rdfs:comment "Sumario o extracto de doctrina. Akoma Ntoso 3 no tiene un elemento summary. judgmentSummary es un documento aparte, para un resumen cuyo autor no es el juez. La pista sirve cuando el sumario es editorial. No serializa el sumario."@es .
+ius:Sumario a owl:Class ;
+    owl:equivalentClass ius:Headnote ;
+    owl:deprecated true ;
+    rdfs:label "Headnote"@en , "Sumario"@es , "Sumário"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:Headnote."@es .
+ius:DecisionType a owl:Class ;
+    rdfs:label "Decision type"@en , "Tipo de resolución"@es , "Tipo de decisão"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:RemedyType a owl:Class ;
+    rdfs:label "Remedy type"@en , "Tipo de recurso"@es , "Tipo de recurso"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:ReviewStandard a owl:Class ;
+    rdfs:label "Review standard"@en , "Estándar de revisión"@es , "Padrão de revisão"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:BindingEffect a owl:Class ;
+    rdfs:label "Binding effect"@en , "Efecto vinculante"@es , "Efeito vinculante"@pt ;
+    rdfs:subClassOf skos:Concept .
+
+#################################################################
+# Agents, officers and participation
+#################################################################
+
+ius:Agent a owl:Class ;
+    rdfs:label "Agent"@en , "Agente"@es , "Agente"@pt ;
+    rdfs:subClassOf prov:Agent ;
+    rdfs:subClassOf foaf:Agent .
+ius:NaturalPerson a owl:Class ;
+    rdfs:label "Natural person"@en , "Persona humana"@es , "Pessoa natural"@pt ;
+    rdfs:subClassOf ius:Agent ;
+    rdfs:subClassOf foaf:Person ;
+    rdfs:comment "La persona humana es la de AR-LEKO-PER. En las alineaciones, esta clase es subclase de arper:NaturalPerson. El rol en el expediente no forma parte de esa ficha: va en ius:Participation o en ius:Appointment. Ser abogada en una causa y parte en otra, o pasar de abogada a jueza, no cambia la clase de la persona."@es ;
+    rdfs:seeAlso <https://w3id.org/arleko/per#NaturalPerson> ;
+    owl:disjointWith ius:LegalEntity , ius:UnincorporatedEntity .
+ius:LegalEntity a owl:Class ;
+    rdfs:label "Legal entity"@en , "Persona jurídica"@es , "Pessoa jurídica"@pt ;
+    rdfs:subClassOf ius:Agent ;
+    rdfs:subClassOf org:FormalOrganization ;
+    rdfs:comment "La persona jurídica es la de AR-LEKO-PER. En las alineaciones, esta clase es subclase de arper:LegalPerson. La participación en el expediente no es esa ficha."@es ;
+    rdfs:seeAlso <https://w3id.org/arleko/per#LegalPerson> ;
+    owl:disjointWith ius:UnincorporatedEntity .
+ius:PublicEntity a owl:Class ;
+    rdfs:label "Public entity"@en , "Ente público"@es , "Ente público"@pt ;
+    rdfs:subClassOf ius:LegalEntity ;
+    rdfs:comment "Estado, provincias, municipios y organismos. No es una persona jurídica privada."@es ;
+    owl:disjointWith ius:PrivateLegalEntity .
+ius:PrivateLegalEntity a owl:Class ;
+    rdfs:label "Private legal entity"@en , "Persona jurídica privada"@es , "Pessoa jurídica de direito privado"@pt ;
+    rdfs:subClassOf ius:LegalEntity ;
+    rdfs:comment "Sociedad, asociación, fundación, sindicato u organización no estatal. El colegio profesional que emite matrículas es ius:ProfessionalCollege."@es .
+ius:ProfessionalCollege a owl:Class ;
+    rdfs:label "Professional college"@en , "Colegio profesional"@es , "Conselho profissional"@pt ;
+    rdfs:subClassOf ius:LegalEntity ;
+    rdfs:comment "Colegio o consejo que emite la matrícula. No es un órgano que sentencia."@es .
+ius:ProfessionalRegistration a owl:Class ;
+    rdfs:label "Professional registration"@en , "Matrícula profesional"@es , "Registro profissional"@pt ;
+    rdfs:subClassOf ius:Identifier ;
+    rdfs:comment "Matrícula emitida por un colegio. El valor es ius:identifierValue y el emisor es ius:issuedByCollege. Pertenece a la capa personal."@es ;
+    ius:disclosureLayer iusv:layer_Personal .
+ius:DisclosureLayer a owl:Class ;
+    rdfs:label "Disclosure layer"@en , "Capa de circulación"@es , "Camada de circulação"@pt ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "Capa pública, la que puede circular entre organismos, o capa personal, la que queda reservada."@es .
+ius:UnincorporatedEntity a owl:Class ;
+    rdfs:label "Unincorporated entity"@en , "Ente sin personería (sucesión, consorcio, comunidad)"@es , "Ente sem personalidade jurídica"@pt ;
+    rdfs:subClassOf ius:Agent .
+ius:JudicialOfficer a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Judicial officer"@en , "Funcionario o magistrado"@es , "Agente do sistema de justiça"@pt ;
+    rdfs:subClassOf ius:NaturalPerson ;
+    rdfs:comment "IRI en desuso. La persona es ius:NaturalPerson. El cargo es ius:OfficeRole en una ius:Appointment."@es .
+ius:Judge a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Judge"@en , "Juez/a"@es , "Juiz"@pt ;
+    rdfs:subClassOf ius:NaturalPerson ;
+    rdfs:comment "IRI en desuso. No tipar a la persona como jueza. El cargo es iusv:office_Judge y el rol en la resolución es ius:DecisionRole."@es .
+ius:Prosecutor a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Prosecutor"@en , "Fiscal"@es , "Promotor ou procurador (acusação)"@pt ;
+    rdfs:subClassOf ius:NaturalPerson ;
+    rdfs:comment "IRI en desuso. El cargo es iusv:office_Prosecutor. En el expediente, el rol es iusv:role_PublicProsecutor."@es .
+ius:PublicDefender a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Public defender"@en , "Defensor/a oficial"@es , "Defensor público"@pt ;
+    rdfs:subClassOf ius:NaturalPerson ;
+    rdfs:comment "IRI en desuso. El cargo es iusv:office_PublicDefender. En el expediente, el rol es iusv:role_PublicDefender."@es .
+ius:CourtClerk a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Court clerk (secretary)"@en , "Secretario/a"@es , "Escrivão ou secretário"@pt ;
+    rdfs:subClassOf ius:NaturalPerson ;
+    rdfs:comment "IRI en desuso. El cargo es iusv:office_CourtClerk."@es .
+ius:Attorney a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Attorney"@en , "Abogado/a"@es , "Advogado"@pt ;
+    rdfs:subClassOf ius:NaturalPerson ;
+    rdfs:comment "IRI en desuso. En el expediente, el rol es iusv:role_Counsel. La misma persona puede ser parte en otra causa."@es .
+ius:Expert a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Expert"@en , "Perito/a"@es , "Perito"@pt ;
+    rdfs:subClassOf ius:NaturalPerson ;
+    rdfs:comment "IRI en desuso. En el expediente, el rol es iusv:role_Expert o iusv:role_PartyExpert."@es .
+ius:Mediator a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Mediator"@en , "Mediador/a"@es , "Mediador"@pt ;
+    rdfs:subClassOf ius:NaturalPerson ;
+    rdfs:comment "IRI en desuso. En el expediente, el rol es iusv:role_Mediator. El cargo, si lo hay, es iusv:office_Mediator."@es .
+ius:AdministrativeOfficial a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Administrative official"@en , "Funcionario/a administrativo/a"@es , "Agente administrativo"@pt ;
+    rdfs:subClassOf ius:NaturalPerson ;
+    rdfs:comment "IRI en desuso. El cargo es iusv:office_AdministrativeOfficial."@es .
+ius:OfficeRole a owl:Class ;
+    rdfs:label "Office role"@en , "Cargo"@es , "Cargo"@pt ;
+    rdfs:subClassOf org:Role , skos:Concept ;
+    rdfs:comment "Cargo que una persona tiene en un órgano durante una designación. No es una clase de persona ni el rol de una causa."@es .
+ius:Appointment a owl:Class ;
+    rdfs:label "Appointment to an office"@en , "Designación en un cargo"@es , "Investidura em cargo"@pt ;
+    rdfs:subClassOf org:Membership ;
+    rdfs:comment "Designación de una persona, la de AR-LEKO-PER, en un cargo de un órgano, con vigencia. No es la intervención en un expediente: esa es ius:Participation."@es .
+ius:Participation a owl:Class ;
+    rdfs:label "Case participation"@en , "Participación en la causa"@es , "Participação no processo"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Intervención en un caso o en una causa. El rol está en ius:participantRole. La persona es ius:NaturalPerson o ius:LegalEntity, la misma de AR-LEKO-PER. Esta intervención no es esa ficha y no la crea."@es .
+ius:OrganDesignation a owl:Class ;
+    rdfs:label "Organ name in force"@en , "Denominación del órgano"@es , "Denominação do órgão"@pt ;
+    rdfs:comment "Nombre con el que un órgano se conoció durante un período. El cambio de nombre no crea otro órgano."@es .
+ius:OrganChange a owl:Class ;
+    rdfs:label "Organ change"@en , "Cambio de órgano"@es , "Mudança de órgão"@pt ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:comment "Fusión, escisión, cambio de nombre o transferencia de un órgano. La transferencia de la justicia nacional a la Ciudad Autónoma se anota con este acto, no con una clase nueva."@es .
+ius:OrganChangeType a owl:Class ;
+    rdfs:label "Organ change type"@en , "Tipo de cambio de órgano"@es , "Tipo de mudança de órgão"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:ParticipantRole a owl:Class ;
+    rdfs:label "Participant role"@en , "Rol procesal"@es , "Papel processual"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:AppointmentMode a owl:Class ;
+    rdfs:label "Appointment mode"@en , "Modo de designación"@es , "Modo de nomeação"@pt ;
+    rdfs:subClassOf skos:Concept .
+
+#################################################################
+# Legal basis, doctrine and publication
+#################################################################
+
+ius:LegalBasisCitation a owl:Class ;
+    rdfs:label "Legal basis citation"@en , "Cita de fundamento legal"@es , "Citação de fundamento legal"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Norma o disposición citada en una resolución, con la función de esa cita y, si importa, la versión vigente a los hechos o a la sentencia."@es .
+ius:CitationFunction a owl:Class ;
+    rdfs:label "Citation function"@en , "Función de la cita"@es , "Função da citação"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:Holding a owl:Class ;
+    rdfs:label "Holding (legal doctrine)"@en , "Doctrina legal (sumario)"@es , "Tese jurídica (ratio)"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Akoma Ntoso 3 no tiene un elemento holding. La motivación de la sentencia es motivation, ya anotada en ius:ReasoningParagraph. Esta clase no declara ius:aknElement."@es .
+ius:HoldingType a owl:Class ;
+    rdfs:label "Holding type"@en , "Tipo de doctrina"@es , "Tipo de tese"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:Publication a owl:Class ;
+    rdfs:label "Publication of a decision"@en , "Publicación de la resolución"@es , "Publicação da decisão"@pt ;
+    rdfs:subClassOf prov:Entity .
+
+#################################################################
+# Properties: structure and territory
+#################################################################
+
+ius:belongsToOrder a owl:ObjectProperty ;
+    rdfs:label "belongs to order"@en , "pertenece al orden"@es , "pertence à ordem"@pt ;
+    rdfs:comment "Orden jurisdiccional del órgano. No sustituye a ius:governmentLevel ni a ius:adjudicativeFunction. Un juzgado de la Ciudad no lleva orden: lleva nivel de Ciudad Autónoma."@es ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:JurisdictionalOrder .
+ius:hasSubjectMatterJurisdiction a owl:ObjectProperty ;
+    rdfs:label "has subject-matter jurisdiction"@en , "tiene fuero"@es , "tem competência material"@pt ;
+    rdfs:comment "Fuero de un órgano, de un caso, de una causa o de un expediente. Un mismo juzgado puede tramitar una causa de otro fuero, por ejemplo un amparo. El sujeto no se cierra con una unión OWL."@es ;
+    rdfs:range ius:SubjectMatterJurisdiction .
+ius:hasFuero a owl:ObjectProperty ;
+    owl:equivalentProperty ius:hasSubjectMatterJurisdiction ;
+    owl:deprecated true ;
+    rdfs:label "has subject-matter jurisdiction"@en , "tiene fuero"@es , "tem competência material"@pt ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:hasSubjectMatterJurisdiction."@es .
+ius:instanceLevel a owl:ObjectProperty ;
+    rdfs:label "instance level"@en , "nivel de instancia"@es , "nível de instância"@pt ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:InstanceLevel .
+ius:partOfBody a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "part of body"@en , "parte del órgano"@es , "parte do órgão"@pt ;
+    rdfs:comment "Una secretaría de una sala, y esa sala de una cámara, es parte de la cámara. Especializa org:subOrganizationOf, que también es transitiva."@es ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:ResolvingBody ;
+    rdfs:subPropertyOf org:subOrganizationOf .
+ius:dependencyOf a owl:ObjectProperty ;
+    rdfs:label "dependency of"@en , "dependencia de"@es , "dependência de"@pt ;
+    rdfs:comment "La secretaría, la mesa o la oficina pertenecen a un órgano. No afirma que la dependencia dicte la resolución."@es ;
+    rdfs:domain ius:CourtDependency ;
+    rdfs:range ius:ResolvingBody ;
+    rdfs:subPropertyOf org:unitOf .
+ius:reviewsBody a owl:ObjectProperty ;
+    rdfs:label "reviews decisions of body"@en , "revisa decisiones del órgano"@es , "revisa decisões do órgão"@pt ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:ResolvingBody .
+ius:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located in"@en , "ubicado en"@es , "localizado em"@pt ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:Locality .
+ius:judicialDistrict a owl:ObjectProperty ;
+    rdfs:label "judicial district"@en , "departamento judicial"@es , "distrito judicial"@pt ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:JudicialDistrict .
+ius:inProvince a owl:ObjectProperty ;
+    rdfs:label "in province or autonomous city"@en , "en la provincia o ciudad autónoma"@es , "na província ou cidade autônoma"@pt ;
+    rdfs:comment "La localidad, el departamento judicial, la división local o el municipio señalan su provincia o la Ciudad Autónoma. El objeto es ius:Province o ius:AutonomousCity. Esas clases no se imponen con una unión OWL."@es .
+ius:divisionType a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "division type"@en , "tipo de división"@es , "tipo de divisão"@pt ;
+    rdfs:comment "Nombre local de la división: departamento, partido o comuna. El partido es una especie de departamento, no otra clase."@es ;
+    rdfs:domain ius:LocalDivision ;
+    rdfs:range ius:LocalDivisionType .
+ius:inDistrict a owl:ObjectProperty ;
+    rdfs:label "in judicial district"@en , "en el departamento judicial"@es , "no distrito judicial"@pt ;
+    rdfs:domain ius:Locality ;
+    rdfs:range ius:JudicialDistrict .
+ius:bodyName a owl:DatatypeProperty ;
+    rdfs:label "body name"@en , "nombre del órgano"@es , "nome do órgão"@pt ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:prefLabel .
+ius:bodyNumber a owl:DatatypeProperty ;
+    rdfs:label "body number"@en , "número del órgano"@es , "número do órgão"@pt ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range xsd:string .
+ius:ISO4217Code a rdfs:Datatype ;
+    rdfs:label "ISO 4217 alphabetic code"@en , "código alfabético ISO 4217"@es , "código alfabético ISO 4217"@pt ;
+    rdfs:comment "Código alfabético de tres letras de ISO 4217, por ejemplo ARS. ius:claimCurrency e ius:sanctionCurrency usan este tipo."@es ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:string ;
+        owl:withRestrictions ( [ xsd:pattern "[A-Z]{3}" ] )
+    ] ;
+    rdfs:seeAlso <https://www.iso.org/iso-4217-currency-codes.html> .
+ius:isoCode a owl:DatatypeProperty ;
+    rdfs:label "ISO 3166-2 code"@en , "código ISO 3166-2"@es , "código ISO 3166-2"@pt ;
+    rdfs:comment "Código ISO 3166-2:AR de una provincia o de la Ciudad Autónoma, por ejemplo AR-B o AR-C."@es ;
+    rdfs:range xsd:string ;
+    rdfs:seeAlso <https://www.iso.org/iso-3166-country-codes.html> .
+ius:geographicCode a owl:DatatypeProperty ;
+    rdfs:label "geographic code"@en , "código geográfico"@es , "código geográfico"@pt ;
+    rdfs:comment "Indicador del nomenclador geográfico del INDEC para una localidad censal, un gobierno local o un departamento, o el de otro estándar geográfico argentino cuando esa unidad no tiene código INDEC. En la provincia y en la Ciudad Autónoma el primer orden sigue siendo ISO 3166-2, en ius:isoCode. Esta ontología no carga el padrón de localidades."@es ;
+    rdfs:domain ius:TerritorialUnit ;
+    rdfs:range xsd:string ;
+    rdfs:seeAlso <https://www.indec.gob.ar/> , <https://www.datos.gob.ar/dataset/codigos-geograficos-del-indec-20221> .
+ius:ecliCourtCode a owl:DatatypeProperty ;
+    rdfs:label "court code"@en , "código de tribunal"@es , "código do tribunal"@pt ;
+    rdfs:comment "Código corto del órgano para el identificador de forma ECLI, por ejemplo CSJN o SCBA. No es un código de tribunal del European Case Law Identifier: la Argentina no tiene un código de país ECLI registrado."@es ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range xsd:string ;
+    rdfs:seeAlso <https://e-justice.europa.eu/ecli> .
+
+#################################################################
+# Properties: case and file
+#################################################################
+
+ius:hasFile a owl:ObjectProperty ;
+    rdfs:label "has case file"@en , "tiene expediente"@es , "tem autos"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:CaseFile ;
+    owl:inverseOf ius:inCase .
+ius:inCase a owl:ObjectProperty ;
+    rdfs:label "in case"@en , "en la causa"@es , "no processo"@pt ;
+    rdfs:domain ius:CaseFile ;
+    rdfs:range ius:Case .
+ius:handledBy a owl:ObjectProperty ;
+    rdfs:label "handled by body"@en , "tramitado por"@es , "tramitado por"@pt ;
+    rdfs:domain ius:CaseFile ;
+    rdfs:range ius:ResolvingBody .
+ius:atInstance a owl:ObjectProperty ;
+    rdfs:label "at instance"@en , "en la instancia"@es , "na instância"@pt ;
+    rdfs:domain ius:CaseFile ;
+    rdfs:range ius:InstanceLevel .
+ius:elevatedFrom a owl:ObjectProperty ;
+    rdfs:label "elevated from file"@en , "elevado desde el expediente"@es , "remetido dos autos"@pt ;
+    rdfs:domain ius:CaseFile ;
+    rdfs:range ius:CaseFile .
+ius:hasNature a owl:ObjectProperty ;
+    rdfs:label "has nature"@en , "tiene naturaleza"@es , "tem natureza"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:CaseNature .
+ius:hasProceedingType a owl:ObjectProperty ;
+    rdfs:label "has proceeding type"@en , "tiene tipo de trámite"@es , "tem tipo de procedimento"@pt ;
+    rdfs:domain ius:CaseFile ;
+    rdfs:range ius:ProceedingType .
+ius:hasCompetenceBasis a owl:ObjectProperty ;
+    rdfs:label "has competence basis"@en , "tiene fundamento de competencia"@es , "tem fundamento de competência"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:CompetenceBasis .
+ius:initiatedBy a owl:ObjectProperty ;
+    rdfs:label "initiated by"@en , "iniciada por"@es , "iniciado por"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:InitiatingAct .
+ius:hasClaim a owl:ObjectProperty ;
+    rdfs:label "has claim"@en , "tiene pretensión"@es , "tem pedido"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:Claim .
+ius:hasCharge a owl:ObjectProperty ;
+    rdfs:label "has charge"@en , "tiene imputación"@es , "tem imputação"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:Charge .
+ius:hasParticipation a owl:ObjectProperty ;
+    rdfs:label "has participation"@en , "tiene participación"@es , "tem participação"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:Participation ;
+    owl:inverseOf ius:participationIn .
+ius:participationIn a owl:ObjectProperty ;
+    rdfs:label "participation in case"@en , "participación en la causa"@es , "participação no processo"@pt ;
+    rdfs:domain ius:Participation ;
+    rdfs:range ius:Case .
+ius:relatedCase a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "related case"@en , "causa relacionada"@es , "processo relacionado"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:Case .
+ius:accumulatedWith a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "accumulated with"@en , "acumulada con"@es , "apensado a"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:Case ;
+    rdfs:subPropertyOf ius:relatedCase .
+ius:derivesFromCase a owl:ObjectProperty ;
+    rdfs:label "derives from case"@en , "deriva de la causa"@es , "deriva do processo"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:Case .
+ius:originatingProsecutionCase a owl:ObjectProperty ;
+    rdfs:label "originating prosecution case"@en , "caso de origen"@es , "caso de origem"@pt ;
+    rdfs:comment "La causa judicial señala el caso del ministerio público del que proviene. No traslada la tramitación: cada uno sigue en su órgano."@es ;
+    rdfs:domain ius:CourtCase ;
+    rdfs:range ius:ProsecutionCase .
+ius:casoOrigen a owl:ObjectProperty ;
+    owl:equivalentProperty ius:originatingProsecutionCase ;
+    owl:deprecated true ;
+    rdfs:label "originating prosecution case"@en , "caso de origen"@es , "caso de origem"@pt ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:originatingProsecutionCase."@es .
+ius:hasConfidentiality a owl:ObjectProperty ;
+    rdfs:label "confidentiality level"@en , "nivel de confidencialidad"@es , "nível de sigilo"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range ius:ConfidentialityLevel .
+ius:hasProtection a owl:ObjectProperty ;
+    rdfs:label "has protection category"@en , "tiene categoría de protección"@es , "tem categoria de proteção"@pt ;
+    rdfs:comment "Categoría de protección de un caso, una causa o una participación."@es ;
+    rdfs:range ius:ProtectionCategory .
+ius:hasSubject a owl:ObjectProperty ;
+    rdfs:label "has subject matter"@en , "tiene materia"@es , "tem assunto"@pt ;
+    rdfs:comment "Materia de un caso, una causa o una resolución."@es ;
+    rdfs:range ius:SubjectMatter ;
+    rdfs:subPropertyOf dcterms:subject .
+ius:caseCaption a owl:DatatypeProperty ;
+    rdfs:label "case caption"@en , "carátula"@es , "título do processo (carátula)"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:title .
+ius:caseYear a owl:DatatypeProperty ;
+    rdfs:label "case year"@en , "año de la causa"@es , "ano do processo"@pt ;
+    rdfs:domain ius:CaseFile ;
+    rdfs:range xsd:gYear .
+ius:filingDate a owl:DatatypeProperty ;
+    rdfs:label "filing date"@en , "fecha de inicio"@es , "data de ajuizamento"@pt ;
+    rdfs:domain ius:CaseFile ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dcterms:date .
+ius:factsDate a owl:DatatypeProperty ;
+    rdfs:label "date of the facts"@en , "fecha de los hechos"@es , "data dos fatos"@pt ;
+    rdfs:domain ius:Case ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dcterms:date .
+ius:keyword a owl:DatatypeProperty ;
+    rdfs:label "keyword"@en , "voz o palabra clave"@es , "palavra-chave"@pt ;
+    rdfs:comment "Atajo literal de la materia de un caso, una causa o una resolución. La forma Dublin Core con concepto es ius:hasSubject."@es ;
+    rdfs:range xsd:string ;
+    rdfs:seeAlso dcterms:subject .
+
+#################################################################
+# Properties: identifiers (current and previous numbers)
+#################################################################
+
+ius:hasIdentifier a owl:ObjectProperty ;
+    rdfs:label "has identifier"@en , "tiene identificador"@es , "tem identificador"@pt ;
+    rdfs:comment "Identificador de un caso, una causa, un expediente, una resolución, un órgano o una publicación."@es ;
+    rdfs:range ius:Identifier .
+ius:previousIdentifier a owl:ObjectProperty ;
+    rdfs:label "has previous identifier"@en , "tiene identificador previo"@es , "tem identificador anterior"@pt ;
+    rdfs:comment "Identificador anterior de un caso, una causa o un expediente."@es ;
+    rdfs:range ius:Identifier ;
+    rdfs:subPropertyOf ius:hasIdentifier .
+ius:identifierScheme a owl:ObjectProperty ;
+    rdfs:label "identifier scheme"@en , "esquema del identificador"@es , "esquema do identificador"@pt ;
+    rdfs:domain ius:Identifier ;
+    rdfs:range ius:IdentifierScheme .
+ius:identifierStatus a owl:ObjectProperty ;
+    rdfs:label "identifier status"@en , "estado del identificador"@es , "situação do identificador"@pt ;
+    rdfs:domain ius:Identifier ;
+    rdfs:range ius:IdentifierStatus .
+ius:identifierIssuer a owl:ObjectProperty ;
+    rdfs:label "issued by body"@en , "emitido por el órgano"@es , "emitido pelo órgão"@pt ;
+    rdfs:domain ius:Identifier ;
+    rdfs:range ius:ResolvingBody .
+ius:supersedesIdentifier a owl:ObjectProperty ;
+    rdfs:label "supersedes identifier"@en , "reemplaza al identificador"@es , "substitui o identificador"@pt ;
+    rdfs:domain ius:Identifier ;
+    rdfs:range ius:Identifier .
+ius:identifierValue a owl:DatatypeProperty ;
+    rdfs:label "identifier value"@en , "valor del identificador"@es , "valor do identificador"@pt ;
+    rdfs:domain ius:Identifier ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:notation , dcterms:identifier .
+ius:validFrom a owl:DatatypeProperty ;
+    rdfs:label "valid from"@en , "válido desde"@es , "válido desde"@pt ;
+    rdfs:comment "Inicio de vigencia de un identificador, una designación, una participación, un órgano o una denominación del órgano."@es ;
+    rdfs:range xsd:date .
+ius:validTo a owl:DatatypeProperty ;
+    rdfs:label "valid to"@en , "válido hasta"@es , "válido até"@pt ;
+    rdfs:comment "Fin de vigencia de un identificador, una designación, una participación, un órgano o una denominación del órgano. El órgano que se transfiere no se borra: se cierra este período y se anota ius:OrganChange."@es ;
+    rdfs:range xsd:date .
+ius:hasDesignation a owl:ObjectProperty ;
+    rdfs:label "has designation"@en , "tiene denominación"@es , "tem denominação"@pt ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:OrganDesignation .
+ius:designationName a owl:DatatypeProperty ;
+    rdfs:label "designation name"@en , "nombre de la denominación"@es , "nome da denominação"@pt ;
+    rdfs:domain ius:OrganDesignation ;
+    rdfs:range xsd:string .
+ius:designationOf a owl:ObjectProperty ;
+    rdfs:label "designation of"@en , "denominación de"@es , "denominação de"@pt ;
+    rdfs:domain ius:OrganDesignation ;
+    rdfs:range ius:ResolvingBody ;
+    owl:inverseOf ius:hasDesignation .
+ius:changeType a owl:ObjectProperty ;
+    rdfs:label "change type"@en , "tipo de cambio"@es , "tipo de mudança"@pt ;
+    rdfs:domain ius:OrganChange ;
+    rdfs:range ius:OrganChangeType .
+ius:predecessorOrgan a owl:ObjectProperty ;
+    rdfs:label "predecessor organ"@en , "órgano predecesor"@es , "órgão predecessor"@pt ;
+    rdfs:domain ius:OrganChange ;
+    rdfs:range ius:ResolvingBody .
+ius:successorOrgan a owl:ObjectProperty ;
+    rdfs:label "successor organ"@en , "órgano sucesor"@es , "órgão sucessor"@pt ;
+    rdfs:domain ius:OrganChange ;
+    rdfs:range ius:ResolvingBody .
+ius:changeDate a owl:DatatypeProperty ;
+    rdfs:label "change date"@en , "fecha del cambio"@es , "data da mudança"@pt ;
+    rdfs:domain ius:OrganChange ;
+    rdfs:range xsd:date .
+
+#################################################################
+# Properties: events and decisions
+#################################################################
+
+ius:inFile a owl:ObjectProperty ;
+    rdfs:label "in file"@en , "en el expediente"@es , "nos autos"@pt ;
+    rdfs:domain ius:ProceduralEvent ;
+    rdfs:range ius:CaseFile .
+ius:issuedBy a owl:ObjectProperty ;
+    rdfs:label "issued by"@en , "emitido por"@es , "emitido por"@pt ;
+    rdfs:comment "Órgano que emite una resolución o un dictamen del ministerio público. La forma de la resolución lo exige."@es ;
+    rdfs:range ius:ResolvingBody .
+ius:hasOutcome a owl:ObjectProperty ;
+    rdfs:label "has outcome"@en , "tiene resultado"@es , "tem resultado"@pt ;
+    rdfs:comment "Resultado de una resolución o de una audiencia de mediación."@es ;
+    rdfs:range ius:Outcome .
+ius:reviewsDecision a owl:ObjectProperty ;
+    rdfs:label "reviews decision"@en , "revisa la resolución"@es , "revê a decisão"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Decision .
+ius:appealAgainst a owl:ObjectProperty ;
+    rdfs:label "appeal against decision"@en , "recurso contra la resolución"@es , "recurso contra a decisão"@pt ;
+    rdfs:domain ius:Appeal ;
+    rdfs:range ius:Decision .
+ius:resolvedBy a owl:ObjectProperty ;
+    rdfs:label "resolved by decision"@en , "resuelto por la resolución"@es , "resolvido pela decisão"@pt ;
+    rdfs:comment "Resolución que resuelve un recurso o un planteo."@es ;
+    rdfs:range ius:Decision .
+ius:filedBy a owl:ObjectProperty ;
+    rdfs:label "filed by"@en , "presentado por"@es , "apresentado por"@pt ;
+    rdfs:comment "Participación que presenta un recurso, un planteo o un acto de inicio."@es ;
+    rdfs:range ius:Participation .
+ius:hasOpinion a owl:ObjectProperty ;
+    rdfs:label "has opinion (vote)"@en , "tiene voto"@es , "tem voto"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:JudicialOpinion .
+ius:opinionType a owl:ObjectProperty ;
+    rdfs:label "opinion type"@en , "tipo de voto"@es , "tipo de voto"@pt ;
+    rdfs:domain ius:JudicialOpinion ;
+    rdfs:range ius:OpinionType .
+ius:authoredBy a owl:ObjectProperty ;
+    rdfs:label "authored by"@en , "redactado por"@es , "redigido por"@pt ;
+    rdfs:comment "La persona que redacta el voto. No afirma que sea de la clase en desuso ius:Judge."@es ;
+    rdfs:domain ius:JudicialOpinion ;
+    rdfs:range ius:NaturalPerson .
+ius:hasDecisionParticipation a owl:ObjectProperty ;
+    rdfs:label "has participation in the decision"@en , "tiene participación en la resolución"@es , "tem participação na decisão"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:DecisionParticipation .
+ius:judge a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "judge"@en , "juez"@es , "juiz"@pt ;
+    rdfs:comment "IRI en desuso. La persona de la participación es ius:participant. El rol en el acuerdo es ius:decisionRole."@es ;
+    rdfs:domain ius:DecisionParticipation ;
+    rdfs:range ius:NaturalPerson .
+ius:decisionRole a owl:ObjectProperty ;
+    rdfs:label "role in decision"@en , "rol en la resolución"@es , "papel na decisão"@pt ;
+    rdfs:domain ius:DecisionParticipation ;
+    rdfs:range ius:DecisionRole .
+ius:givenBy a owl:ObjectProperty ;
+    rdfs:label "given by"@en , "prestada por"@es , "prestado por"@pt ;
+    rdfs:domain ius:Testimony ;
+    rdfs:range ius:Participation .
+ius:preparedBy a owl:ObjectProperty ;
+    rdfs:label "prepared by"@en , "elaborado por"@es , "elaborado por"@pt ;
+    rdfs:domain ius:ExpertReport ;
+    rdfs:range ius:Participation .
+ius:heldBefore a owl:ObjectProperty ;
+    rdfs:label "held before body"@en , "realizada ante el órgano"@es , "realizada perante o órgão"@pt ;
+    rdfs:domain ius:Hearing ;
+    rdfs:range ius:ResolvingBody .
+ius:imposesSanction a owl:ObjectProperty ;
+    rdfs:label "imposes sanction"@en , "impone sanción"@es , "impõe sanção"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Sanction .
+ius:decisionDate a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "decision date"@en , "fecha de la resolución"@es , "data da decisão"@pt ;
+    rdfs:comment "Fecha del acto de resolver. Especializa ius:eventDate, y por esa propiedad es también dcterms:date."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf ius:eventDate .
+ius:eventDate a owl:DatatypeProperty ;
+    rdfs:label "event date"@en , "fecha del acto"@es , "data do ato"@pt ;
+    rdfs:domain ius:ProceduralEvent ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dcterms:date .
+ius:notificationDate a owl:DatatypeProperty ;
+    rdfs:label "notification date"@en , "fecha de notificación"@es , "data da intimação"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dcterms:date .
+ius:becameFinalDate a owl:DatatypeProperty ;
+    rdfs:label "date became final"@en , "fecha de firmeza"@es , "data do trânsito em julgado"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dcterms:date .
+ius:isUnanimous a owl:DatatypeProperty ;
+    rdfs:label "is unanimous"@en , "es unánime"@es , "é unânime"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:boolean .
+ius:hasText a owl:ObjectProperty ;
+    rdfs:label "has text"@en , "tiene texto"@es , "tem texto"@pt ;
+    rdfs:comment "El acto señala cada una de sus expresiones: original, anonimizada, otro idioma u otro formato."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:DecisionText .
+ius:isTextOf a owl:ObjectProperty ;
+    rdfs:label "is text of"@en , "es texto de"@es , "é texto de"@pt ;
+    rdfs:domain ius:DecisionText ;
+    rdfs:range ius:Decision ;
+    owl:inverseOf ius:hasText .
+ius:fullText a owl:DatatypeProperty ;
+    rdfs:label "full text"@en , "texto completo"@es , "texto integral"@pt ;
+    rdfs:comment "Texto de una expresión de la resolución, no del acto en abstracto."@es ;
+    rdfs:domain ius:DecisionText ;
+    rdfs:range xsd:string .
+ius:textVersion a owl:DatatypeProperty ;
+    rdfs:label "text version"@en , "versión del texto"@es , "versão do texto"@pt ;
+    rdfs:comment "Versión de esta expresión, por ejemplo original, revisada o 2. No es la versión de la norma citada."@es ;
+    rdfs:domain ius:DecisionText ;
+    rdfs:range xsd:string .
+ius:textFormat a owl:DatatypeProperty ;
+    rdfs:label "text format"@en , "formato del texto"@es , "formato do texto"@pt ;
+    rdfs:comment "Tipo de medio de esta expresión, por ejemplo text/plain, text/html o application/pdf."@es ;
+    rdfs:domain ius:DecisionText ;
+    rdfs:range xsd:string .
+ius:motionSubject a owl:DatatypeProperty ;
+    rdfs:label "subject of the motion"@en , "objeto del planteo"@es , "objeto do requerimento"@pt ;
+    rdfs:domain ius:Motion ;
+    rdfs:range xsd:string .
+ius:opinionText a owl:DatatypeProperty ;
+    rdfs:label "opinion text"@en , "texto del voto"@es , "texto do voto"@pt ;
+    rdfs:domain ius:JudicialOpinion ;
+    rdfs:range xsd:string .
+
+# Anatomía de la resolución
+ius:decisionType a owl:ObjectProperty ;
+    rdfs:label "decision type"@en , "tipo de resolución"@es , "tipo de decisão"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:DecisionType .
+ius:remedyType a owl:ObjectProperty ;
+    rdfs:label "remedy type"@en , "tipo de recurso"@es , "tipo de recurso"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:RemedyType .
+ius:reviewStandard a owl:ObjectProperty ;
+    rdfs:label "review standard"@en , "estándar de revisión"@es , "padrão de revisão"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:ReviewStandard .
+ius:bindingEffect a owl:ObjectProperty ;
+    rdfs:label "binding effect"@en , "efecto vinculante"@es , "efeito vinculante"@pt ;
+    rdfs:domain ius:Holding ;
+    rdfs:range ius:BindingEffect .
+ius:holdingIsBinding a owl:DatatypeProperty ;
+    rdfs:label "holding is binding"@en , "doctrina vinculante"@es , "tese vinculante"@pt ;
+    rdfs:domain ius:Holding ;
+    rdfs:range xsd:boolean .
+ius:hasReasoningParagraph a owl:ObjectProperty ;
+    rdfs:label "has reasoning paragraph"@en , "tiene considerando"@es , "tem considerando"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:ReasoningParagraph .
+ius:hasConsiderando a owl:ObjectProperty ;
+    owl:equivalentProperty ius:hasReasoningParagraph ;
+    owl:deprecated true ;
+    rdfs:label "has reasoning paragraph"@en , "tiene considerando"@es , "tem considerando"@pt ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:hasReasoningParagraph."@es .
+ius:reasoningText a owl:DatatypeProperty ;
+    rdfs:label "reasoning text"@en , "texto del considerando"@es , "texto do considerando"@pt ;
+    rdfs:domain ius:ReasoningParagraph ;
+    rdfs:range xsd:string .
+ius:considerandoText a owl:DatatypeProperty ;
+    owl:equivalentProperty ius:reasoningText ;
+    owl:deprecated true ;
+    rdfs:label "reasoning text"@en , "texto del considerando"@es , "texto do considerando"@pt ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:reasoningText."@es .
+ius:reasoningOrder a owl:DatatypeProperty ;
+    rdfs:label "reasoning order"@en , "orden del considerando"@es , "ordem do considerando"@pt ;
+    rdfs:domain ius:ReasoningParagraph ;
+    rdfs:range xsd:integer .
+ius:considerandoOrder a owl:DatatypeProperty ;
+    owl:equivalentProperty ius:reasoningOrder ;
+    owl:deprecated true ;
+    rdfs:label "reasoning order"@en , "orden del considerando"@es , "ordem do considerando"@pt ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:reasoningOrder."@es .
+ius:hasHeadnote a owl:ObjectProperty ;
+    rdfs:label "has headnote"@en , "tiene sumario"@es , "tem sumário"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Headnote .
+ius:hasSumario a owl:ObjectProperty ;
+    owl:equivalentProperty ius:hasHeadnote ;
+    owl:deprecated true ;
+    rdfs:label "has headnote"@en , "tiene sumario"@es , "tem sumário"@pt ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:hasHeadnote."@es .
+ius:headnoteText a owl:DatatypeProperty ;
+    rdfs:label "headnote text"@en , "texto del sumario"@es , "texto do sumário"@pt ;
+    rdfs:domain ius:Headnote ;
+    rdfs:range xsd:string .
+ius:sumarioText a owl:DatatypeProperty ;
+    owl:equivalentProperty ius:headnoteText ;
+    owl:deprecated true ;
+    rdfs:label "headnote text"@en , "texto del sumario"@es , "texto do sumário"@pt ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:headnoteText."@es .
+ius:decisionLanguage a owl:DatatypeProperty ;
+    rdfs:label "text language"@en , "idioma del texto"@es , "idioma do texto"@pt ;
+    rdfs:comment "Atajo literal del idioma de una expresión. El idioma como recurso es ius:expressedIn."@es ;
+    rdfs:domain ius:DecisionText ;
+    rdfs:range xsd:language ;
+    rdfs:seeAlso dcterms:language .
+ius:expressedIn a owl:ObjectProperty ;
+    rdfs:label "expressed in"@en , "expresada en"@es , "expressa em"@pt ;
+    rdfs:comment "Idioma Dublin Core de una expresión de la resolución. El objeto es un recurso de lengua, por ejemplo Lexvo o Library of Congress. ius:decisionLanguage es el atajo literal."@es ;
+    rdfs:domain ius:DecisionText ;
+    rdfs:range dcterms:LinguisticSystem ;
+    rdfs:subPropertyOf dcterms:language .
+ius:preferredCitation a owl:DatatypeProperty ;
+    rdfs:label "preferred citation"@en , "cita preferida"@es , "citação preferida"@pt ;
+    rdfs:comment "Cita legible de la resolución, por ejemplo Fallos 345:1234."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:bibliographicCitation .
+ius:ecliIdentifier a owl:DatatypeProperty ;
+    rdfs:label "ECLI-shaped identifier"@en , "identificador de forma ECLI"@es , "identificador em forma de ECLI"@pt ;
+    rdfs:comment "Convención local que copia la sintaxis del European Case Law Identifier: ECLI:AR:[código de tribunal]:[año]:[id], por ejemplo ECLI:AR:CSJN:2024:12345. Identifica el acto, no cada texto: el original y el anonimizado comparten este literal. ECLI es un esquema de la Unión Europea. AR no es un código de país registrado, así que este literal no es un ECLI. El código de tribunal va en ius:ecliCourtCode."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:identifier ;
+    rdfs:seeAlso <https://e-justice.europa.eu/ecli> .
+
+#################################################################
+# Properties: participation and agents
+#################################################################
+
+ius:participant a owl:ObjectProperty ;
+    rdfs:label "participant"@en , "participante"@es , "participante"@pt ;
+    rdfs:domain ius:Participation ;
+    rdfs:range ius:Agent .
+ius:participantRole a owl:ObjectProperty ;
+    rdfs:label "participant role"@en , "rol procesal"@es , "papel processual"@pt ;
+    rdfs:domain ius:Participation ;
+    rdfs:range ius:ParticipantRole .
+ius:onBehalfOf a owl:ObjectProperty ;
+    rdfs:label "acts on behalf of"@en , "actúa en representación de"@es , "age em nome de"@pt ;
+    rdfs:domain ius:Participation ;
+    rdfs:range ius:Participation .
+ius:appointedBy a owl:ObjectProperty ;
+    rdfs:label "appointed by"@en , "designado por"@es , "nomeado por"@pt ;
+    rdfs:comment "Quien designa es un agente o un órgano."@es ;
+    rdfs:domain ius:Participation .
+ius:appointmentMode a owl:ObjectProperty ;
+    rdfs:label "appointment mode"@en , "modo de designación"@es , "modo de nomeação"@pt ;
+    rdfs:domain ius:Participation ;
+    rdfs:range ius:AppointmentMode .
+ius:scopedToFile a owl:ObjectProperty ;
+    rdfs:label "scoped to file"@en , "limitada al expediente"@es , "restrito aos autos"@pt ;
+    rdfs:domain ius:Participation ;
+    rdfs:range ius:CaseFile .
+ius:appointee a owl:ObjectProperty ;
+    rdfs:label "appointee"@en , "designado"@es , "nomeado"@pt ;
+    rdfs:domain ius:Appointment ;
+    rdfs:range ius:NaturalPerson ;
+    rdfs:subPropertyOf org:member .
+ius:appointedToBody a owl:ObjectProperty ;
+    rdfs:label "appointed to body"@en , "designado en el órgano"@es , "nomeado para o órgão"@pt ;
+    rdfs:domain ius:Appointment ;
+    rdfs:range ius:ResolvingBody ;
+    rdfs:subPropertyOf org:organization .
+ius:appointmentRole a owl:ObjectProperty ;
+    rdfs:label "office role"@en , "cargo"@es , "cargo"@pt ;
+    rdfs:domain ius:Appointment ;
+    rdfs:range ius:OfficeRole ;
+    rdfs:subPropertyOf org:role .
+ius:displayName a owl:DatatypeProperty ;
+    rdfs:label "display name"@en , "nombre"@es , "nome"@pt ;
+    rdfs:comment "Nombre de la persona en la capa personal. En la capa pública se usa ius:anonymizedLabel."@es ;
+    rdfs:domain ius:Agent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:name ;
+    ius:disclosureLayer iusv:layer_Personal .
+ius:anonymizedLabel a owl:DatatypeProperty ;
+    rdfs:label "anonymized label"@en , "etiqueta anonimizada"@es , "rótulo anonimizado"@pt ;
+    rdfs:comment "Rótulo de la capa pública cuando la participación está anonimizada. No reconstruye el nombre."@es ;
+    rdfs:domain ius:Participation ;
+    rdfs:range xsd:string ;
+    ius:disclosureLayer iusv:layer_Public .
+ius:isAnonymized a owl:DatatypeProperty ;
+    rdfs:label "is anonymized"@en , "está anonimizado"@es , "é anonimizado"@pt ;
+    rdfs:comment "En una participación, la etiqueta no muestra el nombre. En un texto de la resolución, esa expresión es la versión anonimizada y no reemplaza al original."@es ;
+    rdfs:range xsd:boolean .
+ius:legalForm a owl:DatatypeProperty ;
+    rdfs:label "legal form"@en , "forma jurídica"@es , "forma jurídica"@pt ;
+    rdfs:domain ius:LegalEntity ;
+    rdfs:range xsd:string .
+ius:taxId a owl:DatatypeProperty ;
+    rdfs:label "tax identifier"@en , "identificación tributaria"@es , "identificação fiscal"@pt ;
+    rdfs:comment "Atajo de la capa personal. El identificador fiscal estructurado es el de AR-LEKO-PER (fiscal:hasTaxIdentifier). No viaja en el grafo público."@es ;
+    rdfs:domain ius:Agent ;
+    rdfs:range xsd:string ;
+    ius:disclosureLayer iusv:layer_Personal .
+ius:registrationNumber a owl:DatatypeProperty ;
+    owl:deprecated true ;
+    rdfs:label "professional registration number"@en , "matrícula profesional"@es , "número de registro profissional"@pt ;
+    rdfs:comment "IRI en desuso. La matrícula es ius:ProfessionalRegistration y la emite ius:ProfessionalCollege."@es ;
+    rdfs:domain ius:NaturalPerson ;
+    rdfs:range xsd:string .
+ius:specialty a owl:DatatypeProperty ;
+    rdfs:label "specialty"@en , "especialidad"@es , "especialidade"@pt ;
+    rdfs:comment "Especialidad de la persona. No la convierte en la clase en desuso ius:Expert."@es ;
+    rdfs:domain ius:NaturalPerson ;
+    rdfs:range xsd:string .
+ius:occupation a owl:DatatypeProperty ;
+    rdfs:label "occupation"@en , "ocupación"@es , "ocupação"@pt ;
+    rdfs:comment "Ocupación de la persona en la capa personal. Las Reglas de Heredia reservan los datos que permiten identificar a quien está protegido."@es ;
+    rdfs:domain ius:NaturalPerson ;
+    rdfs:range xsd:string ;
+    ius:disclosureLayer iusv:layer_Personal .
+ius:issuedByCollege a owl:ObjectProperty ;
+    rdfs:label "issued by college"@en , "emitida por el colegio"@es , "emitida pelo conselho"@pt ;
+    rdfs:comment "Colegio que emite la matrícula. No es ius:identifierIssuer, reservado al órgano que resuelve."@es ;
+    rdfs:domain ius:ProfessionalRegistration ;
+    rdfs:range ius:ProfessionalCollege .
+ius:position a owl:DatatypeProperty ;
+    rdfs:label "position title"@en , "denominación del cargo"@es , "denominação do cargo"@pt ;
+    rdfs:domain ius:Appointment ;
+    rdfs:range xsd:string .
+
+#################################################################
+# Properties: claims, charges and sanctions
+#################################################################
+
+ius:chargedAgainst a owl:ObjectProperty ;
+    rdfs:label "charged against"@en , "imputada a"@es , "imputado a"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range ius:Participation .
+ius:chargeVictim a owl:ObjectProperty ;
+    rdfs:label "victim of charge"@en , "víctima de la imputación"@es , "vítima da imputação"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range ius:Participation .
+ius:participationDegree a owl:ObjectProperty ;
+    rdfs:label "degree of participation"@en , "grado de participación"@es , "grau de participação"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range ius:ParticipationDegree .
+ius:offenseForm a owl:ObjectProperty ;
+    rdfs:label "offense form"@en , "forma de consumación"@es , "forma de consumação"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range ius:OffenseForm .
+ius:aggravatingFactor a owl:ObjectProperty ;
+    rdfs:label "aggravating factor"@en , "agravante"@es , "agravante"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range ius:AggravatingFactor .
+ius:chargeBasis a owl:ObjectProperty ;
+    rdfs:label "charge legal basis"@en , "fundamento legal de la imputación"@es , "fundamento legal da imputação"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range arleko:UnidadNormativa .
+ius:offenseCategory a owl:ObjectProperty ;
+    rdfs:label "offense category"@en , "categoría de la infracción"@es , "categoria da infração"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range ius:OffenseCategory .
+ius:concurrentWith a owl:ObjectProperty ;
+    rdfs:label "concurrent with charge"@en , "en concurso con"@es , "em concurso com"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range ius:Charge .
+ius:concurrenceType a owl:ObjectProperty ;
+    rdfs:label "concurrence type"@en , "tipo de concurso"@es , "tipo de concurso"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range ius:ConcurrenceType .
+ius:sanctionType a owl:ObjectProperty ;
+    rdfs:label "sanction type"@en , "tipo de sanción"@es , "tipo de sanção"@pt ;
+    rdfs:domain ius:Sanction ;
+    rdfs:range ius:SanctionType .
+ius:sanctionedParticipation a owl:ObjectProperty ;
+    rdfs:label "sanctioned participant"@en , "participante sancionado"@es , "participante sancionado"@pt ;
+    rdfs:domain ius:Sanction ;
+    rdfs:range ius:Participation .
+ius:forCharge a owl:ObjectProperty ;
+    rdfs:label "for charge"@en , "por la imputación"@es , "para a imputação"@pt ;
+    rdfs:domain ius:Sanction ;
+    rdfs:range ius:Charge .
+ius:offenseName a owl:DatatypeProperty ;
+    rdfs:label "offense name"@en , "denominación de la infracción"@es , "nome da infração"@pt ;
+    rdfs:domain ius:Charge ;
+    rdfs:range xsd:string .
+ius:sanctionDuration a owl:DatatypeProperty ;
+    rdfs:label "sanction duration"@en , "duración de la sanción"@es , "duração da sanção"@pt ;
+    rdfs:domain ius:Sanction ;
+    rdfs:range xsd:duration .
+ius:sanctionAmount a owl:DatatypeProperty ;
+    rdfs:label "sanction amount"@en , "monto de la sanción"@es , "valor da sanção"@pt ;
+    rdfs:domain ius:Sanction ;
+    rdfs:range xsd:decimal .
+ius:sanctionCurrency a owl:DatatypeProperty ;
+    rdfs:label "sanction currency"@en , "moneda de la sanción"@es , "moeda da sanção"@pt ;
+    rdfs:comment "Código alfabético ISO 4217 de la sanción, por ejemplo ARS."@es ;
+    rdfs:domain ius:Sanction ;
+    rdfs:range ius:ISO4217Code ;
+    rdfs:seeAlso <https://www.iso.org/iso-4217-currency-codes.html> .
+ius:claimObject a owl:DatatypeProperty ;
+    rdfs:label "claim object"@en , "objeto de la pretensión"@es , "objeto do pedido"@pt ;
+    rdfs:domain ius:Claim ;
+    rdfs:range xsd:string .
+ius:claimAmount a owl:DatatypeProperty ;
+    rdfs:label "claim amount"@en , "monto reclamado"@es , "valor do pedido"@pt ;
+    rdfs:domain ius:Claim ;
+    rdfs:range xsd:decimal .
+ius:claimCurrency a owl:DatatypeProperty ;
+    rdfs:label "claim currency"@en , "moneda del reclamo"@es , "moeda do pedido"@pt ;
+    rdfs:comment "Código alfabético ISO 4217 de la pretensión, por ejemplo ARS."@es ;
+    rdfs:domain ius:Claim ;
+    rdfs:range ius:ISO4217Code ;
+    rdfs:seeAlso <https://www.iso.org/iso-4217-currency-codes.html> .
+ius:evidenceInFile a owl:ObjectProperty ;
+    rdfs:label "evidence in file"@en , "prueba en el expediente"@es , "prova nos autos"@pt ;
+    rdfs:domain ius:Evidence ;
+    rdfs:range ius:CaseFile .
+ius:evidenceType a owl:ObjectProperty ;
+    rdfs:label "evidence type"@en , "tipo de prueba"@es , "tipo de prova"@pt ;
+    rdfs:domain ius:Evidence ;
+    rdfs:range ius:EvidenceType .
+ius:evidenceOfParticipation a owl:ObjectProperty ;
+    rdfs:label "evidence of a participation"@en , "prueba de una participación"@es , "prova de uma participação"@pt ;
+    rdfs:domain ius:Evidence ;
+    rdfs:range ius:Participation .
+ius:deadlineOf a owl:ObjectProperty ;
+    rdfs:label "deadline of"@en , "plazo de"@es , "prazo de"@pt ;
+    rdfs:comment "El plazo es de un caso, de una causa o de un expediente."@es ;
+    rdfs:domain ius:ProceduralDeadline .
+ius:deadlineType a owl:ObjectProperty ;
+    rdfs:label "deadline type"@en , "tipo de plazo"@es , "tipo de prazo"@pt ;
+    rdfs:domain ius:ProceduralDeadline ;
+    rdfs:range ius:DeadlineType .
+ius:dueDate a owl:DatatypeProperty ;
+    rdfs:label "due date"@en , "fecha de vencimiento"@es , "data de vencimento"@pt ;
+    rdfs:domain ius:ProceduralDeadline ;
+    rdfs:range xsd:date .
+
+#################################################################
+# Properties: legal basis, precedents, publication and ELI alignment
+#################################################################
+
+ius:hasLegalBasis a owl:ObjectProperty ;
+    rdfs:label "has legal basis"@en , "tiene fundamento legal"@es , "tem fundamento legal"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:LegalBasisCitation .
+ius:citingDecision a owl:ObjectProperty ;
+    rdfs:label "citing decision"@en , "resolución que cita"@es , "decisão que cita"@pt ;
+    rdfs:domain ius:LegalBasisCitation ;
+    rdfs:range ius:Decision ;
+    owl:inverseOf ius:hasLegalBasis .
+ius:citedNorm a owl:ObjectProperty ;
+    rdfs:label "cited norm"@en , "norma citada"@es , "norma citada"@pt ;
+    rdfs:domain ius:LegalBasisCitation ;
+    rdfs:range arleko:Norma .
+ius:citedProvision a owl:ObjectProperty ;
+    rdfs:label "cited provision"@en , "disposición citada"@es , "dispositivo citado"@pt ;
+    rdfs:domain ius:LegalBasisCitation ;
+    rdfs:range arleko:UnidadNormativa .
+ius:citedVersion a owl:ObjectProperty ;
+    rdfs:label "cited version"@en , "versión citada"@es , "versão citada"@pt ;
+    rdfs:comment "Versión de AR-LEKO de la norma o de la unidad normativa que la cita toma como vigente. No es el texto consolidado de hoy si a la fecha de los hechos o de la sentencia regía otra. La versión es arleko:Version."@es ;
+    rdfs:domain ius:LegalBasisCitation ;
+    rdfs:range arleko:Version ;
+    rdfs:seeAlso <https://w3id.org/arleko#Version> .
+ius:citedVersionAt a owl:ObjectProperty ;
+    rdfs:label "version anchored at"@en , "versión a la fecha de"@es , "versão na data de"@pt ;
+    rdfs:comment "Dice si citedVersion es la vigente a la fecha de los hechos o a la fecha de la sentencia."@es ;
+    rdfs:domain ius:LegalBasisCitation ;
+    rdfs:range ius:VersionTimepoint .
+ius:VersionTimepoint a owl:Class ;
+    rdfs:label "Version timepoint"@en , "Fecha de la versión citada"@es , "Data da versão citada"@pt ;
+    rdfs:subClassOf skos:Concept .
+ius:citationFunction a owl:ObjectProperty ;
+    rdfs:label "citation function"@en , "función de la cita"@es , "função da citação"@pt ;
+    rdfs:domain ius:LegalBasisCitation ;
+    rdfs:range ius:CitationFunction .
+ius:citesELI a owl:ObjectProperty ;
+    rdfs:label "cites ELI resource"@en , "cita recurso ELI"@es , "cita recurso ELI"@pt ;
+    rdfs:comment "Rango eli:LegalResource, para una norma que ya tiene IRI ELI. No convierte la cita ni la ontología en una descripción ELI. La norma argentina se identifica con arleko:Norma."@es ;
+    rdfs:domain ius:LegalBasisCitation ;
+    rdfs:range eli:LegalResource ;
+    rdfs:seeAlso <http://data.europa.eu/eli/ontology> .
+ius:interpretsProvision a owl:ObjectProperty ;
+    rdfs:label "interprets provision"@en , "interpreta la disposición"@es , "interpreta o dispositivo"@pt ;
+    rdfs:comment "Rango eli:LegalResourceSubdivision, para una disposición que ya tiene IRI ELI. No es conformidad con la ontología ELI. La disposición argentina se identifica con arleko:UnidadNormativa."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range eli:LegalResourceSubdivision ;
+    rdfs:seeAlso <http://data.europa.eu/eli/ontology> .
+ius:interpretsNorm a owl:ObjectProperty ;
+    rdfs:label "interprets norm"@en , "interpreta la norma"@es , "interpreta a norma"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range arleko:Norma .
+ius:cites a owl:ObjectProperty ;
+    rdfs:label "cites decision"@en , "cita resolución"@es , "cita decisão"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Decision .
+ius:follows a owl:ObjectProperty ;
+    rdfs:label "follows precedent"@en , "sigue precedente"@es , "segue precedente"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Decision ;
+    rdfs:subPropertyOf ius:cites .
+ius:distinguishes a owl:ObjectProperty ;
+    rdfs:label "distinguishes precedent"@en , "distingue precedente"@es , "distingue precedente"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Decision ;
+    rdfs:subPropertyOf ius:cites .
+ius:overrules a owl:ObjectProperty ;
+    rdfs:label "overrules precedent"@en , "revoca precedente"@es , "supera precedente"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Decision ;
+    rdfs:subPropertyOf ius:cites .
+ius:modifiesDoctrineOf a owl:ObjectProperty ;
+    rdfs:label "modifies doctrine of"@en , "modifica la doctrina de"@es , "modifica a doutrina de"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Decision ;
+    rdfs:subPropertyOf ius:cites .
+ius:hasHolding a owl:ObjectProperty ;
+    rdfs:label "has holding"@en , "tiene doctrina"@es , "tem tese"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Holding .
+ius:holdingType a owl:ObjectProperty ;
+    rdfs:label "holding type"@en , "tipo de doctrina"@es , "tipo de tese"@pt ;
+    rdfs:domain ius:Holding ;
+    rdfs:range ius:HoldingType .
+ius:holdingText a owl:DatatypeProperty ;
+    rdfs:label "holding text"@en , "texto de la doctrina"@es , "texto da tese"@pt ;
+    rdfs:domain ius:Holding ;
+    rdfs:range xsd:string .
+ius:publishedAs a owl:ObjectProperty ;
+    rdfs:label "published as"@en , "publicada como"@es , "publicado como"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Publication .
+ius:derivedFromSource a owl:ObjectProperty ;
+    rdfs:label "derived from source"@en , "derivado de la fuente"@es , "derivado da fonte"@pt ;
+    rdfs:comment "Fuente de la que se toma una resolución o un expediente. El objeto es un prov:Entity. Si esa fuente es una publicación de esta ontología, se tipa además ius:Publication."@es ;
+    rdfs:range prov:Entity ;
+    rdfs:subPropertyOf prov:wasDerivedFrom , dcterms:source .
+ius:sourceName a owl:DatatypeProperty ;
+    rdfs:label "source name"@en , "nombre de la fuente"@es , "nome da fonte"@pt ;
+    rdfs:domain ius:Publication ;
+    rdfs:range xsd:string .
+ius:volume a owl:DatatypeProperty ;
+    rdfs:label "volume"@en , "tomo"@es , "volume"@pt ;
+    rdfs:domain ius:Publication ;
+    rdfs:range xsd:string .
+ius:page a owl:DatatypeProperty ;
+    rdfs:label "page"@en , "página"@es , "página"@pt ;
+    rdfs:domain ius:Publication ;
+    rdfs:range xsd:string .
+ius:publicationDate a owl:DatatypeProperty ;
+    rdfs:label "publication date"@en , "fecha de publicación"@es , "data de publicação"@pt ;
+    rdfs:domain ius:Publication ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dcterms:date .
+ius:sourceURL a owl:DatatypeProperty ;
+    rdfs:label "source URL"@en , "URL de la fuente"@es , "URL da fonte"@pt ;
+    rdfs:comment "Atajo literal. La fuente como recurso es ius:derivedFromSource, subpropiedad de dcterms:source."@es ;
+    rdfs:domain ius:Publication ;
+    rdfs:range xsd:anyURI ;
+    rdfs:seeAlso dcterms:source .
+
+#################################################################
+# Properties: branches, mediation and administrative proceedings
+#################################################################
+
+ius:belongsToBranch a owl:ObjectProperty ;
+    rdfs:label "belongs to branch of government"@en , "pertenece al poder"@es , "pertence ao poder"@pt ;
+    rdfs:comment "Poder constitucional del órgano. El ministerio público no se afirma aquí."@es ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:GovernmentBranch .
+ius:governmentLevel a owl:ObjectProperty ;
+    rdfs:label "government level"@en , "nivel de gobierno"@es , "nível de governo"@pt ;
+    rdfs:comment "Nivel del órgano. Un tribunal con asiento en una provincia puede ser de nivel nacional si integra la justicia federal o la nacional."@es ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:GovernmentLevel .
+ius:adjudicativeFunction a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "adjudicative function"@en , "función adjudicativa"@es , "função adjudicatória"@pt ;
+    rdfs:comment "Función con la que el órgano adjudica. El fuero de la causa es ius:hasSubjectMatterJurisdiction y no se deduce de esta propiedad."@es ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:AdjudicativeFunction .
+ius:homologatedBy a owl:ObjectProperty ;
+    rdfs:label "homologated by"@en , "homologado por"@es , "homologado por"@pt ;
+    rdfs:domain ius:MediationAgreement ;
+    rdfs:range ius:HomologationDecision .
+ius:agreedBy a owl:ObjectProperty ;
+    rdfs:label "agreed by"@en , "acordado por"@es , "acordado por"@pt ;
+    rdfs:domain ius:MediationAgreement ;
+    rdfs:range ius:Participation .
+ius:addressedTo a owl:ObjectProperty ;
+    rdfs:label "addressed to"@en , "dirigida a"@es , "dirigido a"@pt ;
+    rdfs:domain ius:ShowCauseNotice ;
+    rdfs:range ius:Participation .
+ius:agreementTerms a owl:DatatypeProperty ;
+    rdfs:label "agreement terms"@en , "términos del acuerdo"@es , "termos do acordo"@pt ;
+    rdfs:domain ius:MediationAgreement ;
+    rdfs:range xsd:string .
+ius:requiresHomologation a owl:DatatypeProperty ;
+    rdfs:label "requires homologation"@en , "requiere homologación"@es , "exige homologação"@pt ;
+    rdfs:domain ius:MediationAgreement ;
+    rdfs:range xsd:boolean .
+ius:responseDueDate a owl:DatatypeProperty ;
+    rdfs:label "response due date"@en , "fecha límite de respuesta"@es , "prazo para resposta"@pt ;
+    rdfs:domain ius:ShowCauseNotice ;
+    rdfs:range xsd:date .
+ius:exhaustsAdministrativeRemedies a owl:DatatypeProperty ;
+    rdfs:label "exhausts administrative remedies"@en , "agota la vía administrativa"@es , "esgota a via administrativa"@pt ;
+    rdfs:domain ius:AdministrativeResolution ;
+    rdfs:range xsd:boolean .
+
+#################################################################
+# Properties: votes by adhesion, remand, costs, partial dates and folios
+#################################################################
+
+ius:adheresTo a owl:ObjectProperty ;
+    rdfs:label "adheres to opinion"@en , "adhiere al voto"@es , "adere ao voto"@pt ;
+    rdfs:domain ius:JudicialOpinion ;
+    rdfs:range ius:JudicialOpinion .
+ius:remandsTo a owl:ObjectProperty ;
+    rdfs:label "remands case to body"@en , "remite la causa al órgano"@es , "remete os autos ao órgão"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:ResolvingBody .
+ius:costsAllocation a owl:ObjectProperty ;
+    rdfs:label "costs allocation"@en , "imposición de costas"@es , "distribuição das custas"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:CostsAllocation .
+ius:decisionYear a owl:DatatypeProperty ;
+    rdfs:label "decision year (when only the year is known)"@en , "año de la resolución (cuando solo se conoce el año)"@es , "ano da decisão (quando só o ano é conhecido)"@pt ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:gYear .
+ius:folios a owl:DatatypeProperty ;
+    rdfs:label "folio range (fs.)"@en , "fojas (fs.)"@es , "folhas dos autos (fls.)"@pt ;
+    rdfs:domain ius:ProceduralEvent ;
+    rdfs:range xsd:string .
+ius:amountReferenceDate a owl:DatatypeProperty ;
+    rdfs:label "amount reference date"@en , "fecha de referencia del monto"@es , "data de referência do valor"@pt ;
+    rdfs:comment "Fecha de referencia del monto de una sanción o de una pretensión."@es ;
+    rdfs:range xsd:date .
+
+#################################################################
+# Controlled vocabularies (SKOS concept schemes)
+#################################################################
+
+iusv:JurisdictionalOrderScheme a skos:ConceptScheme ;
+    skos:prefLabel "Jurisdictional orders"@en , "Órdenes jurisdiccionales"@es , "Ordens de jurisdição"@pt ;
+    skos:note "Solo el sistema de tribunales. La Ciudad Autónoma y el municipio son niveles, no órdenes. La función administrativa y la alternativa son ius:AdjudicativeFunction. El orden federal y el nacional ordinario van con nivel nacional; el provincial, con nivel provincial; el interamericano y el del Mercosur, con nivel supranacional."@es .
+iusv:order_NationalOrdinary a ius:JurisdictionalOrder , skos:Concept ;
+    skos:inScheme iusv:JurisdictionalOrderScheme ;
+    skos:prefLabel "National ordinary justice"@en , "Justicia nacional ordinaria"@es , "Justiça nacional ordinária"@pt ;
+    rdfs:comment "Orden distinto del federal. El nivel del órgano es nacional aunque el juzgado tenga asiento en la Ciudad Autónoma. No describe a los tribunales del Poder Judicial de la Ciudad."@es .
+iusv:order_Federal a ius:JurisdictionalOrder , skos:Concept ;
+    skos:inScheme iusv:JurisdictionalOrderScheme ;
+    skos:prefLabel "Federal justice"@en , "Justicia federal"@es , "Justiça federal"@pt ;
+    rdfs:comment "Va con nivel nacional. No es el nivel de la provincia en la que el juzgado tiene asiento."@es .
+iusv:order_Provincial a ius:JurisdictionalOrder , skos:Concept ;
+    skos:inScheme iusv:JurisdictionalOrderScheme ;
+    skos:prefLabel "Provincial justice"@en , "Justicia provincial"@es , "Justiça provincial"@pt ;
+    rdfs:comment "Va con nivel provincial. La justicia de la Ciudad Autónoma no usa este orden."@es .
+iusv:order_InterAmerican a ius:JurisdictionalOrder , skos:Concept ;
+    skos:inScheme iusv:JurisdictionalOrderScheme ;
+    skos:prefLabel "Inter-American system"@en , "Sistema interamericano"@es , "Sistema interamericano"@pt ;
+    rdfs:comment "Va con nivel supranacional. La Corte Interamericana se instancia en el módulo supranacional, no en el núcleo."@es .
+iusv:order_Mercosur a ius:JurisdictionalOrder , skos:Concept ;
+    skos:inScheme iusv:JurisdictionalOrderScheme ;
+    skos:prefLabel "Mercosur courts"@en , "Tribunales del Mercosur"@es , "Tribunais do Mercosul"@pt ;
+    rdfs:comment "Va con nivel supranacional. El Tribunal Permanente de Revisión se instancia en el módulo supranacional."@es .
+
+iusv:FueroScheme a skos:ConceptScheme ;
+    skos:prefLabel "Fueros (subject-matter jurisdictions)"@en , "Fueros"@es , "Competências materiais (fueros)"@pt ;
+    skos:note "Núcleo nacional. La especialización y el fuero fusionado cuelgan con skos:broader dentro de este esquema. Un fuero con nombre de una provincia no entra aquí: vive en el módulo de esa jurisdicción y se mapea con skos:broadMatch, no con skos:broader."@es .
+iusv:fuero_Civil a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Civil"@en , "Civil"@es , "Cível"@pt .
+iusv:fuero_Commercial a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Commercial"@en , "Comercial"@es , "Empresarial (comercial)"@pt .
+iusv:fuero_CivilCommercial a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:broader iusv:fuero_Civil , iusv:fuero_Commercial ;
+    skos:prefLabel "Civil and commercial"@en , "Civil y comercial"@es , "Cível e empresarial"@pt ;
+    rdfs:comment "Fuero fusionado del núcleo. No es un par de civil y de comercial. El nombre que usa una provincia se mapea desde su módulo."@es .
+iusv:fuero_Family a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Family"@en , "Familia"@es , "Família"@pt .
+iusv:fuero_Criminal a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Criminal and correctional"@en , "Penal (criminal y correccional)"@es , "Penal (criminal e correcional)"@pt .
+iusv:fuero_EconomicCriminal a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:broader iusv:fuero_Criminal ;
+    skos:prefLabel "Economic criminal"@en , "Penal económico"@es , "Penal econômico"@pt .
+iusv:fuero_Juvenile a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:broader iusv:fuero_Criminal ;
+    skos:prefLabel "Juvenile criminal"@en , "Penal juvenil"@es , "Penal juvenil"@pt .
+iusv:fuero_Labor a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Labor"@en , "Laboral"@es , "Trabalhista"@pt .
+iusv:fuero_SocialSecurity a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Social security"@en , "Seguridad social"@es , "Previdenciário"@pt .
+iusv:fuero_AdministrativeLitigation a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Administrative litigation"@en , "Contencioso administrativo"@es , "Contencioso administrativo"@pt .
+iusv:fuero_TaxAdministrative a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:broader iusv:fuero_AdministrativeLitigation , iusv:fuero_Tax ;
+    skos:prefLabel "Administrative and tax litigation"@en , "Contencioso administrativo y tributario"@es , "Contencioso administrativo e tributário"@pt ;
+    rdfs:comment "Fuero fusionado del núcleo. El nombre porteño de ese fuero está en el módulo de la Ciudad y se mapea con skos:broadMatch."@es .
+iusv:fuero_Electoral a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Electoral"@en , "Electoral"@es , "Eleitoral"@pt .
+iusv:fuero_Environmental a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Environmental"@en , "Ambiental"@es , "Ambiental"@pt .
+iusv:fuero_Consumer a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Consumer"@en , "Consumo"@es , "Consumidor"@pt .
+iusv:fuero_Misdemeanor a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Misdemeanors and contraventions (faltas)"@en , "Faltas y contravencional"@es , "Contravenções e infrações menores (faltas)"@pt .
+iusv:fuero_Constitutional a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Constitutional / original jurisdiction"@en , "Constitucional / competencia originaria"@es , "Constitucional / competência originária"@pt .
+iusv:fuero_Tax a ius:SubjectMatterJurisdiction , skos:Concept ;
+    skos:inScheme iusv:FueroScheme ;
+    skos:prefLabel "Tax"@en , "Tributario"@es , "Tributário"@pt .
+
+iusv:InstanceLevelScheme a skos:ConceptScheme ;
+    skos:prefLabel "Instance levels"@en , "Niveles de instancia"@es , "Níveis de instância"@pt .
+iusv:inst_First a ius:InstanceLevel , skos:Concept ;
+    skos:inScheme iusv:InstanceLevelScheme ;
+    skos:prefLabel "First instance"@en , "Primera instancia"@es , "Primeira instância"@pt .
+iusv:inst_Second a ius:InstanceLevel , skos:Concept ;
+    skos:inScheme iusv:InstanceLevelScheme ;
+    skos:prefLabel "Second instance (appeal)"@en , "Segunda instancia (apelación)"@es , "Segunda instância (apelação)"@pt .
+iusv:inst_Cassation a ius:InstanceLevel , skos:Concept ;
+    skos:inScheme iusv:InstanceLevelScheme ;
+    skos:prefLabel "Cassation"@en , "Casación"@es , "Cassação"@pt .
+iusv:inst_Extraordinary a ius:InstanceLevel , skos:Concept ;
+    skos:inScheme iusv:InstanceLevelScheme ;
+    skos:prefLabel "Extraordinary instance (federal or provincial extraordinary appeal)"@en , "Instancia extraordinaria (recurso extraordinario federal o provincial)"@es , "Instância extraordinária (recurso extraordinário federal ou provincial)"@pt .
+iusv:inst_Original a ius:InstanceLevel , skos:Concept ;
+    skos:inScheme iusv:InstanceLevelScheme ;
+    skos:prefLabel "Original jurisdiction"@en , "Competencia originaria"@es , "Competência originária"@pt .
+iusv:inst_Preliminary a ius:InstanceLevel , skos:Concept ;
+    skos:inScheme iusv:InstanceLevelScheme ;
+    skos:prefLabel "Preliminary or investigative stage"@en , "Etapa preliminar o de investigación"@es , "Fase preliminar ou investigativa"@pt .
+iusv:inst_PreJudicial a ius:InstanceLevel , skos:Concept ;
+    skos:inScheme iusv:InstanceLevelScheme ;
+    skos:prefLabel "Pre-judicial (mediation)"@en , "Prejudicial (mediación)"@es , "Pré-judicial (mediação)"@pt .
+iusv:inst_AdministrativeFirst a ius:InstanceLevel , skos:Concept ;
+    skos:inScheme iusv:InstanceLevelScheme ;
+    skos:prefLabel "Administrative first instance"@en , "Primera instancia administrativa"@es , "Primeira instância administrativa"@pt .
+iusv:inst_AdministrativeAppeal a ius:InstanceLevel , skos:Concept ;
+    skos:inScheme iusv:InstanceLevelScheme ;
+    skos:prefLabel "Administrative appeal (reconsideration or hierarchical)"@en , "Recurso administrativo (reconsideración o jerárquico)"@es , "Recurso administrativo (reconsideração ou hierárquico)"@pt .
+
+iusv:CompetenceBasisScheme a skos:ConceptScheme ;
+    skos:prefLabel "Competence bases"@en , "Fundamentos de competencia"@es , "Fundamentos de competência"@pt .
+iusv:comp_FederalSubject a ius:CompetenceBasis , skos:Concept ;
+    skos:inScheme iusv:CompetenceBasisScheme ;
+    skos:prefLabel "Federal competence by subject matter"@en , "Competencia federal en razón de la materia"@es , "Competência federal em razão da matéria"@pt .
+iusv:comp_ProvincialOrdinary a ius:CompetenceBasis , skos:Concept ;
+    skos:inScheme iusv:CompetenceBasisScheme ;
+    skos:prefLabel "Provincial ordinary competence"@en , "Competencia provincial ordinaria"@es , "Competência provincial comum"@pt .
+iusv:comp_ByPerson a ius:CompetenceBasis , skos:Concept ;
+    skos:inScheme iusv:CompetenceBasisScheme ;
+    skos:prefLabel "Competence by person (ratione personae)"@en , "Competencia en razón de la persona"@es , "Competência em razão da pessoa"@pt .
+iusv:comp_ByTerritory a ius:CompetenceBasis , skos:Concept ;
+    skos:inScheme iusv:CompetenceBasisScheme ;
+    skos:prefLabel "Territorial competence (ratione loci)"@en , "Competencia territorial"@es , "Competência territorial"@pt .
+iusv:comp_Original a ius:CompetenceBasis , skos:Concept ;
+    skos:inScheme iusv:CompetenceBasisScheme ;
+    skos:prefLabel "Original competence of a supreme court"@en , "Competencia originaria de corte suprema"@es , "Competência originária de corte suprema"@pt .
+iusv:comp_Concurrent a ius:CompetenceBasis , skos:Concept ;
+    skos:inScheme iusv:CompetenceBasisScheme ;
+    skos:prefLabel "Concurrent competence"@en , "Competencia concurrente"@es , "Competência concorrente"@pt .
+
+iusv:CaseNatureScheme a skos:ConceptScheme ;
+    skos:prefLabel "Case natures"@en , "Naturalezas de la causa"@es , "Naturezas do processo"@pt .
+iusv:nature_CivilLitigation a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Contentious litigation (civil, commercial, labor...)"@en , "Litigio contencioso (civil, comercial, laboral...)"@es , "Litígio contencioso (cível, empresarial, trabalhista...)"@pt .
+iusv:nature_CriminalProsecution a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Criminal prosecution"@en , "Proceso penal"@es , "Persecução penal"@pt .
+iusv:nature_Contravention a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Contravention or faltas proceeding"@en , "Proceso contravencional o de faltas"@es , "Processo de contravenção ou faltas"@pt .
+iusv:nature_ConstitutionalGuarantee a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Constitutional guarantee (amparo, habeas corpus, habeas data)"@en , "Garantía constitucional (amparo, hábeas corpus, hábeas data)"@es , "Garantia constitucional (mandado de segurança, habeas corpus, habeas data)"@pt .
+iusv:nature_VoluntaryJurisdiction a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Voluntary jurisdiction, succession, insolvency"@en , "Jurisdicción voluntaria, sucesorio, concursal"@es , "Jurisdição voluntária, sucessões, insolvência"@pt .
+iusv:nature_AdministrativeReview a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Review of administrative acts"@en , "Revisión de actos administrativos"@es , "Controle de atos administrativos"@pt .
+iusv:nature_Mediation a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Mediation"@en , "Mediación"@es , "Mediação"@pt .
+iusv:nature_AdministrativeProceeding a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Administrative proceeding"@en , "Procedimiento administrativo"@es , "Processo administrativo"@pt .
+iusv:nature_TaxProceeding a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Tax proceeding"@en , "Procedimiento tributario"@es , "Processo tributário"@pt .
+iusv:nature_PreliminaryInquiry a ius:CaseNature , skos:Concept ;
+    skos:inScheme iusv:CaseNatureScheme ;
+    skos:prefLabel "Preliminary prosecutorial inquiry"@en , "Investigación fiscal preliminar"@es , "Investigação preliminar do Ministério Público"@pt .
+
+iusv:ProceedingTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Proceeding types"@en , "Tipos de trámite"@es , "Tipos de procedimento"@pt .
+iusv:proc_Ordinary a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Ordinary proceeding"@en , "Juicio ordinario"@es , "Procedimento ordinário"@pt .
+iusv:proc_Summary a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Summary proceeding"@en , "Juicio sumario o sumarísimo"@es , "Procedimento sumário"@pt .
+iusv:proc_Amparo a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Amparo"@en , "Amparo"@es , "Amparo (mandado de segurança)"@pt .
+iusv:proc_CollectiveAmparo a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Collective amparo or class action"@en , "Amparo colectivo o acción de clase"@es , "Ação coletiva"@pt .
+iusv:proc_HabeasCorpus a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Habeas corpus"@en , "Hábeas corpus"@es , "Habeas corpus"@pt .
+iusv:proc_PreliminaryInjunction a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Preliminary injunction (medida cautelar)"@en , "Medida cautelar"@es , "Medida cautelar"@pt .
+iusv:proc_ProtectionOrder a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Protection order"@en , "Medida de protección"@es , "Medida protetiva"@pt .
+iusv:proc_Execution a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Enforcement proceeding"@en , "Ejecución"@es , "Execução"@pt .
+iusv:proc_Succession a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Succession"@en , "Sucesión"@es , "Inventário e sucessão"@pt .
+iusv:proc_Bankruptcy a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Bankruptcy or insolvency"@en , "Quiebra o concurso"@es , "Falência e recuperação"@pt .
+iusv:proc_CriminalInvestigation a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Criminal investigation (instrucción / IPP)"@en , "Investigación penal preparatoria / instrucción"@es , "Investigação criminal (inquérito)"@pt .
+iusv:proc_OralTrial a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Oral trial"@en , "Juicio oral"@es , "Julgamento oral"@pt .
+iusv:proc_Contravention a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Contravention or faltas procedure"@en , "Procedimiento contravencional o de faltas"@es , "Procedimento de contravenção ou faltas"@pt .
+iusv:proc_OriginalJurisdiction a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Original jurisdiction suit"@en , "Causa de competencia originaria"@es , "Ação de competência originária"@pt .
+iusv:proc_AppealOrdinary a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Ordinary appeal"@en , "Recurso de apelación"@es , "Apelação"@pt .
+iusv:proc_AppealCassation a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Cassation appeal"@en , "Recurso de casación"@es , "Recurso de cassação"@pt .
+iusv:proc_AppealExtraordinary a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Extraordinary appeal (federal or provincial)"@en , "Recurso extraordinario (federal o provincial)"@es , "Recurso extraordinário (federal ou provincial)"@pt .
+iusv:proc_AppealNullity a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Nullity appeal"@en , "Recurso de nulidad"@es , "Recurso de nulidade"@pt .
+iusv:proc_DirectAppeal a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Direct appeal against denial (queja)"@en , "Recurso de queja por denegación"@es , "Agravo contra denegação de recurso (queixa)"@pt .
+iusv:proc_Mediation a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Mediation (pre-judicial or court-annexed)"@en , "Mediación (prejudicial u oficial)"@es , "Mediação (pré-judicial ou incidental)"@pt .
+iusv:proc_Arbitration a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Arbitration"@en , "Arbitraje"@es , "Arbitragem"@pt .
+iusv:proc_AdministrativeAppeal a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Administrative appeal"@en , "Recurso administrativo"@es , "Recurso administrativo"@pt .
+iusv:proc_AdministrativeSanction a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Administrative sanction procedure (sumario)"@en , "Sumario o procedimiento sancionatorio administrativo"@es , "Procedimento administrativo sancionador"@pt .
+iusv:proc_TaxDetermination a ius:ProceedingType , skos:Concept ;
+    skos:inScheme iusv:ProceedingTypeScheme ;
+    skos:prefLabel "Tax determination procedure"@en , "Procedimiento de determinación de oficio"@es , "Procedimento de lançamento tributário"@pt .
+
+iusv:IdentifierSchemeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Identifier schemes"@en , "Esquemas de identificador"@es , "Esquemas de identificador"@pt ;
+    skos:definition "Esquema del número o código que identifica una causa, un expediente, una resolución o una matrícula."@es .
+iusv:scheme_Expediente a ius:IdentifierScheme , skos:Concept ;
+    skos:inScheme iusv:IdentifierSchemeScheme ;
+    skos:notation "EXPEDIENTE" ;
+    skos:prefLabel "Case file number (expediente)"@en , "Número de expediente"@es , "Número dos autos (expediente)"@pt ;
+    skos:definition "Número de expediente de un órgano. No es, por sí solo, una clave única nacional."@es .
+iusv:scheme_CourtDocket a ius:IdentifierScheme , skos:Concept ;
+    skos:inScheme iusv:IdentifierSchemeScheme ;
+    skos:notation "DOCKET" ;
+    skos:prefLabel "Court-specific docket (e.g. SCBA P. 135.287)"@en , "Numeración propia del tribunal (p. ej. SCBA P. 135.287)"@es , "Numeração própria do tribunal (ex.: SCBA P. 135.287)"@pt ;
+    skos:definition "Numeración propia de un tribunal, distinta del número de expediente y de una clave única."@es .
+iusv:scheme_CUIJ a ius:IdentifierScheme , skos:Concept ;
+    skos:inScheme iusv:IdentifierSchemeScheme ;
+    skos:notation "CUIJ" ;
+    skos:prefLabel "CUIJ (Unique Judicial Identification Key)"@en , "CUIJ (Clave Única de Identificación Judicial)"@es , "CUIJ (Chave Única de Identificação Judicial)"@pt ;
+    skos:definition "Clave única de identificación judicial de una causa. La Ciudad Autónoma la regula en la Resolución del Tribunal Superior 37/2017 y en la Resolución del Consejo de la Magistratura 19/2019. No aparece, en las fuentes consultadas, un estándar federal único con su propio IRI: el número de cada jurisdicción sigue en el esquema de expediente."@es ;
+    rdfs:seeAlso <https://boletinoficial.buenosaires.gob.ar/normativaba/norma/457577> .
+iusv:scheme_Fallos a ius:IdentifierScheme , skos:Concept ;
+    skos:inScheme iusv:IdentifierSchemeScheme ;
+    skos:notation "FALLOS" ;
+    skos:prefLabel "CSJN Fallos citation (volume:page)"@en , "Cita Fallos CSJN (tomo:página)"@es , "Citação Fallos CSJN (volume:página)"@pt ;
+    skos:definition "Cita de la colección Fallos de la Corte Suprema, tomo y página."@es .
+iusv:scheme_SAIJ a ius:IdentifierScheme , skos:Concept ;
+    skos:inScheme iusv:IdentifierSchemeScheme ;
+    skos:notation "SAIJ" ;
+    skos:prefLabel "SAIJ identifier"@en , "Identificador SAIJ"@es , "Identificador SAIJ"@pt ;
+    skos:definition "Identificador de un documento en el Sistema Argentino de Información Jurídica. No es un descriptor del tesauro."@es ;
+    rdfs:seeAlso <https://www.saij.gob.ar/> .
+iusv:scheme_ECLI a ius:IdentifierScheme , skos:Concept ;
+    skos:inScheme iusv:IdentifierSchemeScheme ;
+    skos:notation "ECLI-AR" ;
+    skos:prefLabel "ECLI-shaped identifier (local convention)"@en , "Identificador de forma ECLI (convención local)"@es , "Identificador em forma de ECLI (convenção local)"@pt ;
+    skos:note "Copia la sintaxis ECLI:AR:[código de tribunal]:[año]:[id]. ECLI es un esquema de la Unión Europea y AR no es un código de país registrado. El literal no es un ECLI. El código de tribunal va en ius:ecliCourtCode."@es ;
+    rdfs:seeAlso <https://e-justice.europa.eu/ecli> .
+iusv:scheme_NeutralCitation a ius:IdentifierScheme , skos:Concept ;
+    skos:inScheme iusv:IdentifierSchemeScheme ;
+    skos:notation "NEUTRAL" ;
+    skos:prefLabel "Neutral citation (UK/international style)"@en , "Cita neutral (estilo británico)"@es , "Citação neutra (estilo britânico)"@pt ;
+    skos:definition "Cita que no depende de un editor. No es el identificador de forma ECLI de esta ontología."@es .
+iusv:scheme_Matricula a ius:IdentifierScheme , skos:Concept ;
+    skos:inScheme iusv:IdentifierSchemeScheme ;
+    skos:notation "MATRICULA" ;
+    skos:prefLabel "Professional registration"@en , "Matrícula profesional"@es , "Registro profissional"@pt ;
+    skos:definition "Esquema del valor de una matrícula. El emisor es el colegio, no este código."@es .
+
+# Listas nacionales. Un valor de una provincia o de un fuero se agrega en el
+# grafo de datos y se cuelga del concepto nacional con skos:broader.
+# No es el catálogo de cada tipo penal ni de cada juzgado.
+
+iusv:ParticipantRoleScheme a skos:ConceptScheme ;
+    skos:prefLabel "Participant roles"@en , "Roles procesales"@es , "Papéis processuais"@pt ;
+    skos:note "Lista nacional del expediente. Incluye denunciante, denunciado, demandado, testigo, perito y tutor. Un rol local se cuelga con skos:broader. La participación no crea una ficha de AR-LEKO-PER."@es .
+iusv:role_Plaintiff a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Plaintiff"@en , "Demandante o actor"@es , "Autor ou demandante"@pt .
+iusv:role_Defendant a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Defendant"@en , "Demandado"@es , "Réu ou demandado"@pt .
+iusv:role_Complainant a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Complainant"@en , "Denunciante"@es , "Denunciante"@pt .
+iusv:role_Denounced a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Person named in a complaint"@en , "Denunciado"@es , "Denunciado"@pt ;
+    rdfs:comment "Persona señalada en una denuncia antes de la imputación formal. No es iusv:role_Accused."@es .
+iusv:role_PrivateProsecutor a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Private prosecutor"@en , "Querellante"@es , "Querelante"@pt .
+iusv:role_Accused a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Accused"@en , "Imputado"@es , "Imputado ou acusado"@pt ;
+    rdfs:comment "Persona a la que se atribuye un delito. El denunciado, antes de esa atribución, es iusv:role_Denounced."@es .
+iusv:role_Victim a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Victim"@en , "Víctima"@es , "Vítima"@pt .
+iusv:role_InjuredParty a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Injured party"@en , "Particular damnificado"@es , "Ofendido"@pt .
+iusv:role_ThirdParty a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Third party"@en , "Tercero"@es , "Terceiro"@pt .
+iusv:role_Witness a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Witness"@en , "Testigo"@es , "Testemunha"@pt .
+iusv:role_Expert a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Court-appointed expert"@en , "Perito"@es , "Perito"@pt ;
+    rdfs:comment "Perito designado en el expediente. El perito de parte es iusv:role_PartyExpert."@es .
+iusv:role_PartyExpert a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Party-appointed expert"@en , "Perito de parte"@es , "Assistente técnico"@pt .
+iusv:role_Tutor a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Tutor"@en , "Tutor"@es , "Tutor"@pt ;
+    rdfs:comment "Representación de un menor. La curatela es iusv:role_Curator."@es .
+iusv:role_Curator a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Curator"@en , "Curador"@es , "Curador"@pt .
+iusv:role_Counsel a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Counsel"@en , "Abogado patrocinante o apoderado"@es , "Advogado"@pt .
+iusv:role_PublicProsecutor a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Public prosecutor"@en , "Fiscal"@es , "Promotor"@pt .
+iusv:role_PublicDefender a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Public defender"@en , "Defensor oficial"@es , "Defensor público"@pt .
+iusv:role_Mediator a ius:ParticipantRole , skos:Concept ;
+    skos:inScheme iusv:ParticipantRoleScheme ;
+    skos:prefLabel "Mediator"@en , "Mediador"@es , "Mediador"@pt .
+
+iusv:DecisionTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Decision types"@en , "Tipos de resolución"@es , "Tipos de decisão"@pt ;
+    skos:note "Lista nacional del acto, no de su resultado. El resultado va en iusv:OutcomeScheme. Las clases ius:FinalJudgment, ius:InterlocutoryDecision y las demás siguen disponibles cuando el tipo es la clase del recurso."@es .
+iusv:dtype_FinalJudgment a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Final judgment"@en , "Sentencia definitiva"@es , "Sentença definitiva"@pt .
+iusv:dtype_Interlocutory a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Interlocutory judgment"@en , "Sentencia interlocutoria"@es , "Decisão interlocutória"@pt .
+iusv:dtype_ProceduralOrder a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Procedural order"@en , "Providencia o proveído"@es , "Despacho de mero expediente"@pt .
+iusv:dtype_Auto a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Ruling other than a judgment"@en , "Auto"@es , "Auto"@pt ;
+    rdfs:comment "Resolución que no es sentencia. No reemplaza a la sentencia interlocutoria."@es .
+iusv:dtype_Plenary a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Plenary decision"@en , "Fallo plenario"@es , "Decisão plenária"@pt .
+iusv:dtype_Acordada a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Court administrative resolution"@en , "Acordada"@es , "Resolução administrativa do tribunal"@pt .
+iusv:dtype_Homologation a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Homologation"@en , "Resolución homologatoria"@es , "Decisão de homologação"@pt .
+iusv:dtype_Verdict a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Verdict"@en , "Veredicto"@es , "Veredito"@pt .
+iusv:dtype_AdministrativeAct a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Administrative act"@en , "Acto administrativo"@es , "Ato administrativo"@pt .
+iusv:dtype_Prosecutorial a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Prosecutorial resolution"@en , "Disposición o resolución fiscal"@es , "Decisão do Ministério Público"@pt .
+iusv:dtype_Award a ius:DecisionType , skos:Concept ;
+    skos:inScheme iusv:DecisionTypeScheme ;
+    skos:prefLabel "Arbitral award"@en , "Laudo arbitral"@es , "Sentença arbitral"@pt .
+
+iusv:OutcomeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Outcomes"@en , "Resultados"@es , "Resultados"@pt ;
+    skos:note "Lista nacional del resultado del acto. No dice el tipo de resolución."@es .
+iusv:out_Grants a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Grants the claim"@en , "Hace lugar"@es , "Procede o pedido"@pt .
+iusv:out_Rejects a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Rejects the claim"@en , "Rechaza"@es , "Rejeita o pedido"@pt .
+iusv:out_Partial a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Grants in part"@en , "Hace lugar parcialmente"@es , "Procede em parte"@pt .
+iusv:out_Convicts a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Convicts"@en , "Condena"@es , "Condena"@pt .
+iusv:out_Acquits a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Acquits"@en , "Absuelve"@es , "Absolve"@pt .
+iusv:out_DismissesProsecution a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Dismisses the prosecution"@en , "Sobresee"@es , "Extingue a punibilidade ou arquiva"@pt .
+iusv:out_Inadmissible a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Inadmissible"@en , "Declara inadmisible"@es , "Não conhece do pedido"@pt .
+iusv:out_LackOfJurisdiction a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Declines jurisdiction"@en , "Se declara incompetente"@es , "Declara a incompetência"@pt .
+iusv:out_Confirms a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Affirms"@en , "Confirma"@es , "Confirma"@pt .
+iusv:out_Reverses a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Reverses"@en , "Revoca"@es , "Reforma"@pt .
+iusv:out_Annuls a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Annuls"@en , "Anula"@es , "Anula"@pt .
+iusv:out_Cassates a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Quashes on cassation"@en , "Casa"@es , "Cassa"@pt .
+iusv:out_Homologates a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Homologates"@en , "Homologa"@es , "Homologa"@pt .
+iusv:out_Archives a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Closes the file"@en , "Archiva"@es , "Arquiva"@pt .
+iusv:out_Extinguishes a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Declares the action extinguished"@en , "Declara extinguida la acción"@es , "Declara extinta a ação"@pt .
+iusv:out_Agreement a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "Settlement or agreement"@en , "Acuerdo o conciliación"@es , "Acordo ou conciliação"@pt .
+iusv:out_NoAgreement a ius:Outcome , skos:Concept ;
+    skos:inScheme iusv:OutcomeScheme ;
+    skos:prefLabel "No agreement"@en , "Sin acuerdo"@es , "Sem acordo"@pt .
+
+iusv:DecisionRoleScheme a skos:ConceptScheme ;
+    skos:prefLabel "Roles in a decision"@en , "Roles en la resolución"@es , "Papéis na decisão"@pt .
+iusv:drole_Presiding a ius:DecisionRole , skos:Concept ;
+    skos:inScheme iusv:DecisionRoleScheme ;
+    skos:prefLabel "Presiding judge"@en , "Presidente"@es , "Presidente"@pt .
+iusv:drole_Rapporteur a ius:DecisionRole , skos:Concept ;
+    skos:inScheme iusv:DecisionRoleScheme ;
+    skos:prefLabel "Judge who delivers the first opinion"@en , "Preopinante"@es , "Relator"@pt .
+iusv:drole_Member a ius:DecisionRole , skos:Concept ;
+    skos:inScheme iusv:DecisionRoleScheme ;
+    skos:prefLabel "Member of the panel"@en , "Vocal o integrante"@es , "Vogal"@pt .
+iusv:drole_Conjuez a ius:DecisionRole , skos:Concept ;
+    skos:inScheme iusv:DecisionRoleScheme ;
+    skos:prefLabel "Conjuez"@en , "Conjuez"@es , "Juiz convocado"@pt .
+iusv:drole_Substitute a ius:DecisionRole , skos:Concept ;
+    skos:inScheme iusv:DecisionRoleScheme ;
+    skos:prefLabel "Substitute judge"@en , "Juez subrogante"@es , "Juiz substituto"@pt .
+iusv:drole_Single a ius:DecisionRole , skos:Concept ;
+    skos:inScheme iusv:DecisionRoleScheme ;
+    skos:prefLabel "Single judge"@en , "Juez unipersonal"@es , "Juiz singular"@pt .
+
+iusv:OpinionTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Opinion types"@en , "Tipos de voto"@es , "Tipos de voto"@pt ;
+    skos:note "Lista argentina del voto. El atributo type del elemento en línea opinion de Akoma Ntoso 3 solo admite dissenting y agreeing. Esta lista no es esa enumeración."@es .
+iusv:op_Majority a ius:OpinionType , skos:Concept ;
+    skos:inScheme iusv:OpinionTypeScheme ;
+    skos:prefLabel "Majority"@en , "Mayoría"@es , "Maioria"@pt .
+iusv:op_Dissent a ius:OpinionType , skos:Concept ;
+    skos:inScheme iusv:OpinionTypeScheme ;
+    skos:prefLabel "Dissent"@en , "Disidencia"@es , "Divergência"@pt .
+iusv:op_PartialDissent a ius:OpinionType , skos:Concept ;
+    skos:inScheme iusv:OpinionTypeScheme ;
+    skos:prefLabel "Partial dissent"@en , "Disidencia parcial"@es , "Divergência parcial"@pt .
+iusv:op_Concurrence a ius:OpinionType , skos:Concept ;
+    skos:inScheme iusv:OpinionTypeScheme ;
+    skos:prefLabel "Concurrence"@en , "Voto concurrente"@es , "Voto convergente"@pt ;
+    rdfs:comment "Coincide en el resultado y no en los fundamentos."@es .
+iusv:op_Adhesion a ius:OpinionType , skos:Concept ;
+    skos:inScheme iusv:OpinionTypeScheme ;
+    skos:prefLabel "Adhesion to another opinion"@en , "Adhesión"@es , "Adesão"@pt .
+
+iusv:CitationFunctionScheme a skos:ConceptScheme ;
+    skos:prefLabel "Citation functions"@en , "Funciones de la cita"@es , "Funções da citação"@pt ;
+    skos:note "El control de constitucionalidad y de convencionalidad usa cinco funciones: aplica, interpreta, inaplicable, inconstitucional e inconvencional. Inaplicable no es lo mismo que inconstitucional ni que inconvencional. Declarar constitucional es otra función y no forma parte de esas cinco."@es .
+iusv:cite_Applies a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Applies"@en , "Aplica"@es , "Aplica"@pt .
+iusv:cite_Interprets a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Interprets"@en , "Interpreta"@es , "Interpreta"@pt .
+iusv:cite_Precedent a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Cites as precedent"@en , "Cita como antecedente"@es , "Cita como precedente"@pt .
+iusv:cite_Distinguishes a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Distinguishes"@en , "Distingue"@es , "Distingue"@pt .
+iusv:cite_Departs a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Departs from"@en , "Se aparta"@es , "Afasta"@pt .
+iusv:cite_Unconstitutional a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Declares unconstitutional"@en , "Declara inconstitucional"@es , "Declara inconstitucional"@pt .
+iusv:cite_Constitutional a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Holds constitutional"@en , "Declara constitucional"@es , "Declara constitucional"@pt .
+iusv:cite_ClaimBasis a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Basis of the claim"@en , "Fundamento de la pretensión"@es , "Fundamento do pedido"@pt .
+iusv:cite_DefenseBasis a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Basis of the defense"@en , "Fundamento de la defensa"@es , "Fundamento da defesa"@pt .
+iusv:cite_Inapplicable a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Holds inapplicable"@en , "Inaplicable"@es , "Inaplicável"@pt ;
+    rdfs:comment "La norma no se aplica al caso. No es una declaración de inconstitucionalidad ni de inconvencionalidad."@es .
+iusv:cite_Unconventional a ius:CitationFunction , skos:Concept ;
+    skos:inScheme iusv:CitationFunctionScheme ;
+    skos:prefLabel "Holds unconventional"@en , "Inconvencional"@es , "Inconvencional"@pt ;
+    rdfs:comment "Control de convencionalidad. No es la declaración de inconstitucionalidad."@es .
+iusv:reviewFunctions a skos:Collection ;
+    skos:prefLabel "Constitutional and conventionality review"@en , "Control de constitucionalidad y de convencionalidad"@es , "Controle de constitucionalidade e de convencionalidade"@pt ;
+    skos:member iusv:cite_Applies , iusv:cite_Interprets , iusv:cite_Inapplicable , iusv:cite_Unconstitutional , iusv:cite_Unconventional .
+
+iusv:VersionTimepointScheme a skos:ConceptScheme ;
+    skos:prefLabel "Version timepoints"@en , "Fechas de la versión citada"@es , "Datas da versão citada"@pt .
+iusv:time_Facts a ius:VersionTimepoint , skos:Concept ;
+    skos:inScheme iusv:VersionTimepointScheme ;
+    skos:prefLabel "In force at the facts"@en , "Vigente a la fecha de los hechos"@es , "Vigente na data dos fatos"@pt .
+iusv:time_Decision a ius:VersionTimepoint , skos:Concept ;
+    skos:inScheme iusv:VersionTimepointScheme ;
+    skos:prefLabel "In force at the decision"@en , "Vigente a la fecha de la sentencia"@es , "Vigente na data da sentença"@pt .
+
+iusv:SubjectMatterScheme a skos:ConceptScheme ;
+    skos:prefLabel "Subject matters"@en , "Materias"@es , "Matérias"@pt ;
+    skos:definition "Lista nacional de materias de la jurisprudencia, en dos niveles. No es el tesauro SAIJ ni el catálogo de cada tipo penal."@es ;
+    skos:note "Una materia más fina se agrega en el grafo de datos con skos:broader. skos:related señala el fuero nacional más cercano y no los identifica. El tesauro SAIJ se consulta en su IRI; un descriptor se alinea con skos:closeMatch cuando ese descriptor tiene IRI propio. URN:LEX, LexML y las tablas procesuales del CNJ sirven para leer la lista junto con vocabularios en portugués. No son listas argentinas y no hay exactMatch."@es ;
+    rdfs:seeAlso <http://vocabularios.saij.gob.ar/saij/> , <https://www.rfc-editor.org/rfc/rfc5122> , <http://www.lexml.gov.br/> , <https://www.cnj.jus.br/sistemas/tabelas-processuais-unificadas/> .
+iusv:subj_Civil a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Civil ;
+    skos:prefLabel "Civil"@en , "Civil"@es , "Cível"@pt .
+iusv:subj_Contracts a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Civil ;
+    skos:prefLabel "Contracts"@en , "Contratos"@es , "Contratos"@pt .
+iusv:subj_Tort a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Civil ;
+    skos:prefLabel "Civil liability"@en , "Responsabilidad civil"@es , "Responsabilidade civil"@pt .
+iusv:subj_Property a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Civil ;
+    skos:prefLabel "Property rights"@en , "Derechos reales"@es , "Direitos reais"@pt .
+iusv:subj_Succession a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Civil ;
+    skos:prefLabel "Succession"@en , "Sucesiones"@es , "Sucessões"@pt .
+iusv:subj_Family a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Family ;
+    skos:prefLabel "Family"@en , "Familia"@es , "Família"@pt .
+iusv:subj_Support a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Family ;
+    skos:prefLabel "Support"@en , "Alimentos"@es , "Alimentos"@pt .
+iusv:subj_Divorce a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Family ;
+    skos:prefLabel "Divorce"@en , "Divorcio"@es , "Divórcio"@pt .
+iusv:subj_Custody a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Family ;
+    skos:prefLabel "Custody"@en , "Cuidado personal"@es , "Guarda"@pt .
+iusv:subj_DomesticViolence a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Family ;
+    skos:prefLabel "Domestic violence"@en , "Violencia familiar"@es , "Violência doméstica"@pt .
+iusv:subj_Commercial a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Commercial ;
+    skos:prefLabel "Commercial"@en , "Comercial"@es , "Empresarial"@pt .
+iusv:subj_Companies a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Commercial ;
+    skos:prefLabel "Companies"@en , "Sociedades"@es , "Sociedades"@pt .
+iusv:subj_Insolvency a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Commercial ;
+    skos:prefLabel "Insolvency"@en , "Concursos y quiebras"@es , "Insolvência"@pt .
+iusv:subj_Consumer a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Consumer ;
+    skos:prefLabel "Consumer"@en , "Consumo"@es , "Consumidor"@pt .
+iusv:subj_Labor a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Labor ;
+    skos:prefLabel "Labor"@en , "Laboral"@es , "Trabalhista"@pt .
+iusv:subj_Dismissal a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Labor ;
+    skos:prefLabel "Dismissal"@en , "Despido"@es , "Dispensa"@pt .
+iusv:subj_WorkAccident a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Labor ;
+    skos:prefLabel "Work accident"@en , "Accidente de trabajo"@es , "Acidente de trabalho"@pt .
+iusv:subj_SocialSecurity a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_SocialSecurity ;
+    skos:prefLabel "Social security"@en , "Seguridad social"@es , "Previdência"@pt .
+iusv:subj_Criminal a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Criminal ;
+    skos:prefLabel "Criminal"@en , "Penal"@es , "Penal"@pt .
+iusv:subj_AgainstPersons a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Criminal ;
+    skos:prefLabel "Offenses against persons"@en , "Delitos contra las personas"@es , "Crimes contra a pessoa"@pt .
+iusv:subj_AgainstProperty a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Criminal ;
+    skos:prefLabel "Offenses against property"@en , "Delitos contra la propiedad"@es , "Crimes contra o patrimônio"@pt .
+iusv:subj_AgainstPublicAdmin a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Criminal ;
+    skos:prefLabel "Offenses against the public administration"@en , "Delitos contra la administración pública"@es , "Crimes contra a administração pública"@pt .
+iusv:subj_SexualIntegrity a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Criminal ;
+    skos:prefLabel "Offenses against sexual integrity"@en , "Delitos contra la integridad sexual"@es , "Crimes contra a dignidade sexual"@pt .
+iusv:subj_Contravention a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Misdemeanor ;
+    skos:prefLabel "Contraventions and misdemeanors"@en , "Contravenciones y faltas"@es , "Contravenções"@pt .
+iusv:subj_Administrative a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_AdministrativeLitigation ;
+    skos:prefLabel "Administrative"@en , "Administrativo"@es , "Administrativo"@pt .
+iusv:subj_Tax a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Tax ;
+    skos:prefLabel "Tax"@en , "Tributario"@es , "Tributário"@pt .
+iusv:subj_Constitutional a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Constitutional ;
+    skos:prefLabel "Constitutional"@en , "Constitucional"@es , "Constitucional"@pt .
+iusv:subj_Amparo a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Constitutional ;
+    skos:prefLabel "Amparo"@en , "Amparo"@es , "Amparo"@pt .
+iusv:subj_HabeasCorpus a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Constitutional ;
+    skos:prefLabel "Habeas corpus"@en , "Hábeas corpus"@es , "Habeas corpus"@pt .
+iusv:subj_HabeasData a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:broader iusv:subj_Constitutional ;
+    skos:prefLabel "Habeas data"@en , "Hábeas data"@es , "Habeas data"@pt .
+iusv:subj_Environmental a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Environmental ;
+    skos:prefLabel "Environmental"@en , "Ambiental"@es , "Ambiental"@pt .
+iusv:subj_Electoral a ius:SubjectMatter , skos:Concept ;
+    skos:inScheme iusv:SubjectMatterScheme ;
+    skos:related iusv:fuero_Electoral ;
+    skos:prefLabel "Electoral"@en , "Electoral"@es , "Eleitoral"@pt .
+
+iusv:SanctionTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Sanction types"@en , "Tipos de sanción"@es , "Tipos de sanção"@pt .
+iusv:sanc_Imprisonment a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Imprisonment"@en , "Prisión"@es , "Pena de prisão"@pt .
+iusv:sanc_LifeImprisonment a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:broader iusv:sanc_Imprisonment ;
+    skos:prefLabel "Life imprisonment"@en , "Prisión perpetua"@es , "Prisão perpétua"@pt .
+iusv:sanc_Fine a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Fine"@en , "Multa"@es , "Multa"@pt .
+iusv:sanc_Disqualification a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Disqualification"@en , "Inhabilitación"@es , "Interdição de direitos"@pt .
+iusv:sanc_Forfeiture a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Forfeiture"@en , "Decomiso"@es , "Perdimento"@pt .
+iusv:sanc_Closure a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Closure of premises"@en , "Clausura"@es , "Interdição de estabelecimento"@pt .
+iusv:sanc_Arrest a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Arrest"@en , "Arresto"@es , "Prisão simples"@pt .
+iusv:sanc_Warning a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Warning"@en , "Apercibimiento"@es , "Advertência"@pt .
+iusv:sanc_Damages a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Damages"@en , "Indemnización"@es , "Indenização"@pt .
+iusv:sanc_PunitiveDamages a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:broader iusv:sanc_Damages ;
+    skos:prefLabel "Punitive damages"@en , "Daño punitivo"@es , "Danos punitivos"@pt .
+iusv:sanc_Injunction a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Order to act or to refrain"@en , "Obligación de hacer o de no hacer"@es , "Obrigação de fazer ou de não fazer"@pt .
+iusv:sanc_Astreintes a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Astreintes"@en , "Astreintes"@es , "Astreintes"@pt .
+iusv:sanc_ConductRules a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Conduct rules"@en , "Reglas de conducta"@es , "Regras de conduta"@pt .
+iusv:sanc_Suspension a ius:SanctionType , skos:Concept ;
+    skos:inScheme iusv:SanctionTypeScheme ;
+    skos:prefLabel "Suspension"@en , "Suspensión"@es , "Suspensão"@pt .
+
+iusv:OffenseCategoryScheme a skos:ConceptScheme ;
+    skos:prefLabel "Offense categories"@en , "Categorías de la infracción"@es , "Categorias da infração"@pt ;
+    skos:note "Categoría legal, no el tipo penal. El delito concreto se describe en la imputación y, si se cita la norma, con AR-LEKO."@es .
+iusv:off_Crime a ius:OffenseCategory , skos:Concept ;
+    skos:inScheme iusv:OffenseCategoryScheme ;
+    skos:prefLabel "Crime"@en , "Delito"@es , "Crime"@pt .
+iusv:off_CrimePublic a ius:OffenseCategory , skos:Concept ;
+    skos:inScheme iusv:OffenseCategoryScheme ;
+    skos:broader iusv:off_Crime ;
+    skos:prefLabel "Publicly prosecuted crime"@en , "Delito de acción pública"@es , "Crime de ação pública"@pt .
+iusv:off_CrimePrivate a ius:OffenseCategory , skos:Concept ;
+    skos:inScheme iusv:OffenseCategoryScheme ;
+    skos:broader iusv:off_Crime ;
+    skos:prefLabel "Privately prosecuted crime"@en , "Delito de acción privada"@es , "Crime de ação privada"@pt .
+iusv:off_Contravention a ius:OffenseCategory , skos:Concept ;
+    skos:inScheme iusv:OffenseCategoryScheme ;
+    skos:prefLabel "Contravention"@en , "Contravención"@es , "Contravenção"@pt .
+iusv:off_Misdemeanor a ius:OffenseCategory , skos:Concept ;
+    skos:inScheme iusv:OffenseCategoryScheme ;
+    skos:prefLabel "Municipal misdemeanor"@en , "Falta"@es , "Infração menor"@pt .
+iusv:off_Administrative a ius:OffenseCategory , skos:Concept ;
+    skos:inScheme iusv:OffenseCategoryScheme ;
+    skos:prefLabel "Administrative infraction"@en , "Infracción administrativa"@es , "Infração administrativa"@pt .
+iusv:off_Tax a ius:OffenseCategory , skos:Concept ;
+    skos:inScheme iusv:OffenseCategoryScheme ;
+    skos:prefLabel "Tax infraction"@en , "Infracción tributaria"@es , "Infração tributária"@pt .
+
+iusv:ParticipationDegreeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Degrees of participation"@en , "Grados de participación"@es , "Graus de participação"@pt ;
+    skos:note "Grado en la imputación. No es el rol procesal."@es .
+iusv:deg_Author a ius:ParticipationDegree , skos:Concept ;
+    skos:inScheme iusv:ParticipationDegreeScheme ;
+    skos:prefLabel "Principal"@en , "Autor"@es , "Autor"@pt .
+iusv:deg_Coauthor a ius:ParticipationDegree , skos:Concept ;
+    skos:inScheme iusv:ParticipationDegreeScheme ;
+    skos:prefLabel "Co-principal"@en , "Coautor"@es , "Coautor"@pt .
+iusv:deg_NecessaryParticipant a ius:ParticipationDegree , skos:Concept ;
+    skos:inScheme iusv:ParticipationDegreeScheme ;
+    skos:prefLabel "Necessary participant"@en , "Partícipe necesario"@es , "Partícipe necessário"@pt .
+iusv:deg_SecondaryParticipant a ius:ParticipationDegree , skos:Concept ;
+    skos:inScheme iusv:ParticipationDegreeScheme ;
+    skos:prefLabel "Secondary participant"@en , "Partícipe secundario"@es , "Partícipe secundário"@pt .
+iusv:deg_Accomplice a ius:ParticipationDegree , skos:Concept ;
+    skos:inScheme iusv:ParticipationDegreeScheme ;
+    skos:prefLabel "Accomplice"@en , "Cómplice"@es , "Cúmplice"@pt .
+iusv:deg_Instigator a ius:ParticipationDegree , skos:Concept ;
+    skos:inScheme iusv:ParticipationDegreeScheme ;
+    skos:prefLabel "Instigator"@en , "Instigador"@es , "Instigador"@pt .
+
+iusv:OffenseFormScheme a skos:ConceptScheme ;
+    skos:prefLabel "Offense forms"@en , "Formas de consumación"@es , "Formas de consumação"@pt .
+iusv:form_Completed a ius:OffenseForm , skos:Concept ;
+    skos:inScheme iusv:OffenseFormScheme ;
+    skos:prefLabel "Completed"@en , "Consumado"@es , "Consumado"@pt .
+iusv:form_Attempt a ius:OffenseForm , skos:Concept ;
+    skos:inScheme iusv:OffenseFormScheme ;
+    skos:prefLabel "Attempt"@en , "Tentativa"@es , "Tentativa"@pt ;
+    rdfs:comment "Tentativa del artículo 42 del Código Penal. El delito frustrado no es un valor aparte."@es .
+
+iusv:AggravatingFactorScheme a skos:ConceptScheme ;
+    skos:prefLabel "Aggravating factors"@en , "Agravantes"@es , "Agravantes"@pt ;
+    skos:note "Lista nacional corta. No es el catálogo de cada artículo del Código Penal."@es .
+iusv:agg_Weapon a ius:AggravatingFactor , skos:Concept ;
+    skos:inScheme iusv:AggravatingFactorScheme ;
+    skos:prefLabel "Use of a weapon"@en , "Uso de arma"@es , "Uso de arma"@pt .
+iusv:agg_MinorVictim a ius:AggravatingFactor , skos:Concept ;
+    skos:inScheme iusv:AggravatingFactorScheme ;
+    skos:prefLabel "Minor victim"@en , "Víctima menor"@es , "Vítima menor"@pt .
+iusv:agg_Vulnerability a ius:AggravatingFactor , skos:Concept ;
+    skos:inScheme iusv:AggravatingFactorScheme ;
+    skos:prefLabel "Vulnerability of the victim"@en , "Vulnerabilidad de la víctima"@es , "Vulnerabilidade da vítima"@pt .
+iusv:agg_AbuseOfAuthority a ius:AggravatingFactor , skos:Concept ;
+    skos:inScheme iusv:AggravatingFactorScheme ;
+    skos:prefLabel "Abuse of authority"@en , "Abuso de autoridad"@es , "Abuso de autoridade"@pt .
+iusv:agg_GenderViolence a ius:AggravatingFactor , skos:Concept ;
+    skos:inScheme iusv:AggravatingFactorScheme ;
+    skos:prefLabel "Gender violence"@en , "Violencia de género"@es , "Violência de gênero"@pt .
+iusv:agg_OrganizedCrime a ius:AggravatingFactor , skos:Concept ;
+    skos:inScheme iusv:AggravatingFactorScheme ;
+    skos:prefLabel "Organized crime"@en , "Crimen organizado"@es , "Crime organizado"@pt .
+iusv:agg_Recidivism a ius:AggravatingFactor , skos:Concept ;
+    skos:inScheme iusv:AggravatingFactorScheme ;
+    skos:prefLabel "Recidivism"@en , "Reincidencia"@es , "Reincidência"@pt .
+
+iusv:EvidenceTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Evidence types"@en , "Tipos de prueba"@es , "Tipos de prova"@pt .
+iusv:ev_Documentary a ius:EvidenceType , skos:Concept ;
+    skos:inScheme iusv:EvidenceTypeScheme ;
+    skos:prefLabel "Documentary"@en , "Documental"@es , "Documental"@pt .
+iusv:ev_Testimonial a ius:EvidenceType , skos:Concept ;
+    skos:inScheme iusv:EvidenceTypeScheme ;
+    skos:prefLabel "Testimonial"@en , "Testimonial"@es , "Testemunhal"@pt .
+iusv:ev_Expert a ius:EvidenceType , skos:Concept ;
+    skos:inScheme iusv:EvidenceTypeScheme ;
+    skos:prefLabel "Expert evidence"@en , "Pericial"@es , "Pericial"@pt .
+iusv:ev_Confession a ius:EvidenceType , skos:Concept ;
+    skos:inScheme iusv:EvidenceTypeScheme ;
+    skos:prefLabel "Confession"@en , "Confesión"@es , "Confissão"@pt .
+iusv:ev_Inspection a ius:EvidenceType , skos:Concept ;
+    skos:inScheme iusv:EvidenceTypeScheme ;
+    skos:prefLabel "Inspection"@en , "Inspección"@es , "Inspeção"@pt .
+iusv:ev_Digital a ius:EvidenceType , skos:Concept ;
+    skos:inScheme iusv:EvidenceTypeScheme ;
+    skos:prefLabel "Digital"@en , "Digital"@es , "Digital"@pt .
+
+iusv:DeadlineTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Deadline types"@en , "Tipos de plazo"@es , "Tipos de prazo"@pt .
+iusv:dead_Answer a ius:DeadlineType , skos:Concept ;
+    skos:inScheme iusv:DeadlineTypeScheme ;
+    skos:prefLabel "Answer"@en , "Contestación"@es , "Contestação"@pt .
+iusv:dead_Appeal a ius:DeadlineType , skos:Concept ;
+    skos:inScheme iusv:DeadlineTypeScheme ;
+    skos:prefLabel "Appeal"@en , "Recurso"@es , "Recurso"@pt .
+iusv:dead_Evidence a ius:DeadlineType , skos:Concept ;
+    skos:inScheme iusv:DeadlineTypeScheme ;
+    skos:prefLabel "Evidence"@en , "Prueba"@es , "Prova"@pt .
+iusv:dead_Prescription a ius:DeadlineType , skos:Concept ;
+    skos:inScheme iusv:DeadlineTypeScheme ;
+    skos:prefLabel "Prescription"@en , "Prescripción"@es , "Prescrição"@pt .
+
+iusv:ProtectionCategoryScheme a skos:ConceptScheme ;
+    skos:prefLabel "Protection categories"@en , "Categorías de protección"@es , "Categorias de proteção"@pt ;
+    skos:definition "Motivo por el que la capa pública anonimiza o reserva un dato. No es el nivel de acceso."@es ;
+    skos:note "La Regla 5 de Heredia pide suprimir, anonimizar o inicializar los datos de menores, asuntos de familia, salud, sexualidad y violencia. La Ley 25.326 define los datos sensibles y excluye de su régimen a la información disociada que no permite identificar a la persona."@es ;
+    rdfs:seeAlso <https://www.iijusticia.edu.ar/Reglas_de_Heredia.htm> , <https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790> .
+iusv:prot_Minor a ius:ProtectionCategory , skos:Concept ;
+    skos:inScheme iusv:ProtectionCategoryScheme ;
+    skos:prefLabel "Identity of a minor"@en , "Identidad de un menor"@es , "Identidade de uma criança ou adolescente"@pt ;
+    skos:definition "Identidad de un niño, niña o adolescente. La Regla 5 de Heredia la deja fuera de la capa pública."@es .
+iusv:prot_SexualViolence a ius:ProtectionCategory , skos:Concept ;
+    skos:inScheme iusv:ProtectionCategoryScheme ;
+    skos:prefLabel "Victim of sexual violence"@en , "Víctima de violencia sexual"@es , "Vítima de violência sexual"@pt .
+iusv:prot_GenderViolence a ius:ProtectionCategory , skos:Concept ;
+    skos:inScheme iusv:ProtectionCategoryScheme ;
+    skos:prefLabel "Victim of gender violence"@en , "Víctima de violencia de género"@es , "Vítima de violência de gênero"@pt .
+iusv:prot_ProtectedWitness a ius:ProtectionCategory , skos:Concept ;
+    skos:inScheme iusv:ProtectionCategoryScheme ;
+    skos:prefLabel "Protected witness or complainant"@en , "Testigo o denunciante protegido"@es , "Testemunha ou denunciante protegido"@pt .
+iusv:prot_Health a ius:ProtectionCategory , skos:Concept ;
+    skos:inScheme iusv:ProtectionCategoryScheme ;
+    skos:prefLabel "Health data"@en , "Datos de salud"@es , "Dados de saúde"@pt .
+iusv:prot_TaxSecrecy a ius:ProtectionCategory , skos:Concept ;
+    skos:inScheme iusv:ProtectionCategoryScheme ;
+    skos:prefLabel "Tax secrecy"@en , "Secreto fiscal"@es , "Sigilo fiscal"@pt .
+iusv:prot_ProfessionalSecrecy a ius:ProtectionCategory , skos:Concept ;
+    skos:inScheme iusv:ProtectionCategoryScheme ;
+    skos:prefLabel "Professional secrecy"@en , "Secreto profesional"@es , "Sigilo profissional"@pt .
+iusv:prot_InvestigationSecrecy a ius:ProtectionCategory , skos:Concept ;
+    skos:inScheme iusv:ProtectionCategoryScheme ;
+    skos:prefLabel "Secrecy of the investigation"@en , "Secreto de sumario"@es , "Sigilo da investigação"@pt ;
+    skos:definition "Reserva del sumario. No es, por sí sola, una categoría de dato sensible de la Ley 25.326."@es .
+
+iusv:DisclosureLayerScheme a skos:ConceptScheme ;
+    skos:prefLabel "Disclosure layers"@en , "Capas de circulación"@es , "Camadas de circulação"@pt ;
+    skos:definition "Separa el grafo que puede circular entre organismos del grafo que guarda datos personales."@es .
+iusv:layer_Public a ius:DisclosureLayer , skos:Concept ;
+    skos:inScheme iusv:DisclosureLayerScheme ;
+    skos:notation "PUBLIC" ;
+    skos:prefLabel "Public layer"@en , "Capa pública"@es , "Camada pública"@pt ;
+    skos:definition "Datos que pueden circular entre organismos y publicarse. Si hay una categoría de protección, el nombre va en la etiqueta anonimizada."@es .
+iusv:layer_Personal a ius:DisclosureLayer , skos:Concept ;
+    skos:inScheme iusv:DisclosureLayerScheme ;
+    skos:notation "PERSONAL" ;
+    skos:prefLabel "Personal-data layer"@en , "Capa personal"@es , "Camada pessoal"@pt ;
+    skos:definition "Identificación tributaria, matrícula, ocupación y nombre. No se copia en la capa pública."@es .
+
+iusv:ConfidentialityLevelScheme a skos:ConceptScheme ;
+    skos:prefLabel "Confidentiality levels"@en , "Niveles de confidencialidad"@es , "Níveis de sigilo"@pt ;
+    skos:note "Del acceso público al secreto. El secreto de sumario es una especie de secreto, no otro eje."@es .
+iusv:conf_Public a ius:ConfidentialityLevel , skos:Concept ;
+    skos:inScheme iusv:ConfidentialityLevelScheme ;
+    skos:prefLabel "Public"@en , "Público"@es , "Público"@pt .
+iusv:conf_Restricted a ius:ConfidentialityLevel , skos:Concept ;
+    skos:inScheme iusv:ConfidentialityLevelScheme ;
+    skos:prefLabel "Restricted access"@en , "Acceso restringido"@es , "Acesso restrito"@pt .
+iusv:conf_Reserved a ius:ConfidentialityLevel , skos:Concept ;
+    skos:inScheme iusv:ConfidentialityLevelScheme ;
+    skos:prefLabel "Reserved"@en , "Reservado"@es , "Reservado"@pt .
+iusv:conf_Secret a ius:ConfidentialityLevel , skos:Concept ;
+    skos:inScheme iusv:ConfidentialityLevelScheme ;
+    skos:prefLabel "Secret"@en , "Secreto"@es , "Sigiloso"@pt .
+iusv:conf_InvestigationSecret a ius:ConfidentialityLevel , skos:Concept ;
+    skos:inScheme iusv:ConfidentialityLevelScheme ;
+    skos:broader iusv:conf_Secret ;
+    skos:prefLabel "Investigation secrecy"@en , "Secreto de sumario"@es , "Sigilo da investigação"@pt .
+
+iusv:RemedyTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Remedy types"@en , "Tipos de recurso"@es , "Tipos de recurso"@pt ;
+    skos:note "Lista nacional. Un recurso propio de una provincia se cuelga del concepto nacional con skos:broader."@es .
+iusv:rem_Appeal a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Appeal"@en , "Apelación"@es , "Apelação"@pt .
+iusv:rem_Cassation a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Cassation"@en , "Casación"@es , "Cassação"@pt .
+iusv:rem_ExtraordinaryFederal a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Federal extraordinary appeal"@en , "Recurso extraordinario federal"@es , "Recurso extraordinário federal"@pt .
+iusv:rem_ExtraordinaryProvincial a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Provincial extraordinary appeal"@en , "Recurso extraordinario provincial"@es , "Recurso extraordinário provincial"@pt .
+iusv:rem_Complaint a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Complaint for denial of appeal"@en , "Queja por denegación de recurso"@es , "Agravo contra denegação de recurso"@pt .
+iusv:rem_Nullity a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Nullity"@en , "Nulidad"@es , "Nulidade"@pt .
+iusv:rem_Revocation a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Motion to revoke"@en , "Reposición o revocatoria"@es , "Pedido de reconsideração"@pt .
+iusv:rem_Clarification a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Clarification"@en , "Aclaratoria"@es , "Embargos de declaração"@pt .
+iusv:rem_Unconstitutionality a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Unconstitutionality appeal"@en , "Recurso de inconstitucionalidad"@es , "Recurso de inconstitucionalidade"@pt .
+iusv:rem_Review a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Review"@en , "Revisión"@es , "Revisão"@pt .
+iusv:rem_Inapplicability a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Inapplicability of statute"@en , "Inaplicabilidad de la ley"@es , "Inaplicabilidade da lei"@pt .
+iusv:rem_Reconsideration a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Administrative reconsideration"@en , "Reconsideración administrativa"@es , "Reconsideração administrativa"@pt .
+iusv:rem_Hierarchical a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Hierarchical administrative appeal"@en , "Recurso jerárquico"@es , "Recurso hierárquico"@pt .
+iusv:rem_Alzada a ius:RemedyType , skos:Concept ;
+    skos:inScheme iusv:RemedyTypeScheme ;
+    skos:prefLabel "Appeal to the superior administrative authority"@en , "Recurso de alzada"@es , "Recurso à autoridade superior"@pt .
+
+iusv:ReviewStandardScheme a skos:ConceptScheme ;
+    skos:prefLabel "Review standards"@en , "Estándares de revisión"@es , "Padrões de revisão"@pt .
+iusv:rev_Full a ius:ReviewStandard , skos:Concept ;
+    skos:inScheme iusv:ReviewStandardScheme ;
+    skos:prefLabel "Fact and law"@en , "Hecho y derecho"@es , "Fato e direito"@pt .
+iusv:rev_Law a ius:ReviewStandard , skos:Concept ;
+    skos:inScheme iusv:ReviewStandardScheme ;
+    skos:prefLabel "Question of law"@en , "Cuestión de derecho"@es , "Questão de direito"@pt .
+iusv:rev_Constitutionality a ius:ReviewStandard , skos:Concept ;
+    skos:inScheme iusv:ReviewStandardScheme ;
+    skos:prefLabel "Constitutional review"@en , "Control de constitucionalidad"@es , "Controle de constitucionalidade"@pt .
+iusv:rev_Legality a ius:ReviewStandard , skos:Concept ;
+    skos:inScheme iusv:ReviewStandardScheme ;
+    skos:prefLabel "Legality review"@en , "Control de legalidad"@es , "Controle de legalidade"@pt .
+iusv:rev_Arbitrariness a ius:ReviewStandard , skos:Concept ;
+    skos:inScheme iusv:ReviewStandardScheme ;
+    skos:prefLabel "Arbitrariness"@en , "Arbitrariedad"@es , "Arbitrariedade"@pt .
+iusv:rev_FederalQuestion a ius:ReviewStandard , skos:Concept ;
+    skos:inScheme iusv:ReviewStandardScheme ;
+    skos:prefLabel "Federal question"@en , "Cuestión federal"@es , "Questão federal"@pt .
+iusv:rev_InstitutionalGravity a ius:ReviewStandard , skos:Concept ;
+    skos:inScheme iusv:ReviewStandardScheme ;
+    skos:prefLabel "Institutional gravity"@en , "Gravedad institucional"@es , "Gravidade institucional"@pt .
+iusv:rev_Absurdity a ius:ReviewStandard , skos:Concept ;
+    skos:inScheme iusv:ReviewStandardScheme ;
+    skos:prefLabel "Absurdity"@en , "Absurdo"@es , "Absurdo"@pt .
+
+iusv:BindingEffectScheme a skos:ConceptScheme ;
+    skos:prefLabel "Binding effects"@en , "Efectos vinculantes"@es , "Efeitos vinculantes"@pt ;
+    skos:note "El efecto lo afirma quien carga el grafo. La ontología no decide si un precedente obliga."@es .
+iusv:bind_InterPartes a ius:BindingEffect , skos:Concept ;
+    skos:inScheme iusv:BindingEffectScheme ;
+    skos:prefLabel "Between the parties"@en , "Inter partes"@es , "Inter partes"@pt .
+iusv:bind_ErgaOmnes a ius:BindingEffect , skos:Concept ;
+    skos:inScheme iusv:BindingEffectScheme ;
+    skos:prefLabel "Erga omnes"@en , "Erga omnes"@es , "Erga omnes"@pt .
+iusv:bind_Plenary a ius:BindingEffect , skos:Concept ;
+    skos:inScheme iusv:BindingEffectScheme ;
+    skos:prefLabel "Binding plenary doctrine"@en , "Doctrina plenaria vinculante"@es , "Súmula vinculante"@pt .
+iusv:bind_Persuasive a ius:BindingEffect , skos:Concept ;
+    skos:inScheme iusv:BindingEffectScheme ;
+    skos:prefLabel "Persuasive precedent"@en , "Precedente persuasivo"@es , "Precedente persuasivo"@pt .
+iusv:bind_ResJudicata a ius:BindingEffect , skos:Concept ;
+    skos:inScheme iusv:BindingEffectScheme ;
+    skos:prefLabel "Res judicata"@en , "Cosa juzgada"@es , "Coisa julgada"@pt .
+iusv:bind_Collective a ius:BindingEffect , skos:Concept ;
+    skos:inScheme iusv:BindingEffectScheme ;
+    skos:prefLabel "Effect of a collective action"@en , "Efecto expansivo del proceso colectivo"@es , "Efeito da ação coletiva"@pt .
+
+iusv:HoldingTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Holding types"@en , "Tipos de doctrina"@es , "Tipos de tese"@pt .
+iusv:hold_Ratio a ius:HoldingType , skos:Concept ;
+    skos:inScheme iusv:HoldingTypeScheme ;
+    skos:prefLabel "Ratio decidendi"@en , "Ratio decidendi"@es , "Ratio decidendi"@pt .
+iusv:hold_Obiter a ius:HoldingType , skos:Concept ;
+    skos:inScheme iusv:HoldingTypeScheme ;
+    skos:prefLabel "Obiter dictum"@en , "Obiter dictum"@es , "Obiter dictum"@pt .
+iusv:hold_PlenaryDoctrine a ius:HoldingType , skos:Concept ;
+    skos:inScheme iusv:HoldingTypeScheme ;
+    skos:prefLabel "Plenary doctrine"@en , "Doctrina plenaria"@es , "Súmula"@pt .
+iusv:hold_LegalDoctrine a ius:HoldingType , skos:Concept ;
+    skos:inScheme iusv:HoldingTypeScheme ;
+    skos:prefLabel "Legal doctrine"@en , "Doctrina legal"@es , "Tese jurídica"@pt .
+iusv:hold_OfficialHeadnote a ius:HoldingType , skos:Concept ;
+    skos:inScheme iusv:HoldingTypeScheme ;
+    skos:prefLabel "Official headnote"@en , "Sumario oficial"@es , "Ementa oficial"@pt .
+
+iusv:IdentifierStatusScheme a skos:ConceptScheme ;
+    skos:prefLabel "Identifier statuses"@en , "Estados del identificador"@es , "Situações do identificador"@pt .
+iusv:idst_Current a ius:IdentifierStatus , skos:Concept ;
+    skos:inScheme iusv:IdentifierStatusScheme ;
+    skos:prefLabel "Current"@en , "Vigente"@es , "Vigente"@pt .
+iusv:idst_Previous a ius:IdentifierStatus , skos:Concept ;
+    skos:inScheme iusv:IdentifierStatusScheme ;
+    skos:prefLabel "Previous"@en , "Anterior"@es , "Anterior"@pt .
+iusv:idst_Accumulated a ius:IdentifierStatus , skos:Concept ;
+    skos:inScheme iusv:IdentifierStatusScheme ;
+    skos:prefLabel "Accumulated into another file"@en , "Acumulado"@es , "Apensado ou acumulado"@pt .
+iusv:idst_Annulled a ius:IdentifierStatus , skos:Concept ;
+    skos:inScheme iusv:IdentifierStatusScheme ;
+    skos:prefLabel "Annulled"@en , "Anulado"@es , "Anulado"@pt .
+iusv:idst_Provisional a ius:IdentifierStatus , skos:Concept ;
+    skos:inScheme iusv:IdentifierStatusScheme ;
+    skos:prefLabel "Provisional"@en , "Provisorio"@es , "Provisório"@pt .
+
+iusv:CostsAllocationScheme a skos:ConceptScheme ;
+    skos:prefLabel "Costs allocations"@en , "Imposición de costas"@es , "Distribuição das custas"@pt .
+iusv:cost_Loser a ius:CostsAllocation , skos:Concept ;
+    skos:inScheme iusv:CostsAllocationScheme ;
+    skos:prefLabel "Borne by the losing party"@en , "A la vencida"@es , "Pela parte vencida"@pt .
+iusv:cost_EachParty a ius:CostsAllocation , skos:Concept ;
+    skos:inScheme iusv:CostsAllocationScheme ;
+    skos:prefLabel "Each party bears its own costs"@en , "Por su orden"@es , "Por cada parte"@pt ;
+    rdfs:comment "Cada parte paga las costas que generó. No es iusv:cost_AsAccrued."@es .
+iusv:cost_AsAccrued a ius:CostsAllocation , skos:Concept ;
+    skos:inScheme iusv:CostsAllocationScheme ;
+    skos:prefLabel "In the order in which they were incurred"@en , "En el orden causado"@es , "Na ordem em que foram causadas"@pt .
+iusv:cost_Exempt a ius:CostsAllocation , skos:Concept ;
+    skos:inScheme iusv:CostsAllocationScheme ;
+    skos:prefLabel "Exempt"@en , "Eximidas"@es , "Dispensadas"@pt .
+iusv:cost_Plaintiff a ius:CostsAllocation , skos:Concept ;
+    skos:inScheme iusv:CostsAllocationScheme ;
+    skos:prefLabel "Borne by the plaintiff"@en , "A cargo del actor"@es , "A cargo do autor"@pt .
+iusv:cost_Defendant a ius:CostsAllocation , skos:Concept ;
+    skos:inScheme iusv:CostsAllocationScheme ;
+    skos:prefLabel "Borne by the defendant"@en , "A cargo del demandado"@es , "A cargo do réu"@pt .
+iusv:cost_NoAward a ius:CostsAllocation , skos:Concept ;
+    skos:inScheme iusv:CostsAllocationScheme ;
+    skos:prefLabel "No costs awarded"@en , "Sin condena en costas"@es , "Sem condenação em custas"@pt .
+
+iusv:ConcurrenceTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Concurrence types"@en , "Tipos de concurso"@es , "Tipos de concurso"@pt .
+iusv:conc_Ideal a ius:ConcurrenceType , skos:Concept ;
+    skos:inScheme iusv:ConcurrenceTypeScheme ;
+    skos:prefLabel "Ideal concurrence"@en , "Concurso ideal"@es , "Concurso formal"@pt ;
+    rdfs:comment "Artículo 54 del Código Penal."@es .
+iusv:conc_Real a ius:ConcurrenceType , skos:Concept ;
+    skos:inScheme iusv:ConcurrenceTypeScheme ;
+    skos:prefLabel "Real concurrence"@en , "Concurso real"@es , "Concurso material"@pt ;
+    rdfs:comment "Artículo 55 del Código Penal."@es .
+iusv:conc_Continuing a ius:ConcurrenceType , skos:Concept ;
+    skos:inScheme iusv:ConcurrenceTypeScheme ;
+    skos:prefLabel "Continuing offense"@en , "Delito continuado"@es , "Crime continuado"@pt ;
+    rdfs:comment "Figura de doctrina y jurisprudencia. No es un artículo que lleve ese nombre en el Código Penal."@es .
+iusv:conc_Apparent a ius:ConcurrenceType , skos:Concept ;
+    skos:inScheme iusv:ConcurrenceTypeScheme ;
+    skos:prefLabel "Apparent concurrence"@en , "Concurso aparente"@es , "Concurso aparente"@pt .
+
+iusv:AppointmentModeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Appointment modes"@en , "Modos de designación"@es , "Modos de nomeação"@pt .
+iusv:appt_Titular a ius:AppointmentMode , skos:Concept ;
+    skos:inScheme iusv:AppointmentModeScheme ;
+    skos:prefLabel "Titular"@en , "Titular"@es , "Titular"@pt .
+iusv:appt_Substitute a ius:AppointmentMode , skos:Concept ;
+    skos:inScheme iusv:AppointmentModeScheme ;
+    skos:prefLabel "Substitute"@en , "Subrogante"@es , "Substituto"@pt .
+iusv:appt_Conjuez a ius:AppointmentMode , skos:Concept ;
+    skos:inScheme iusv:AppointmentModeScheme ;
+    skos:prefLabel "Conjuez"@en , "Conjuez"@es , "Juiz convocado"@pt .
+iusv:appt_Interim a ius:AppointmentMode , skos:Concept ;
+    skos:inScheme iusv:AppointmentModeScheme ;
+    skos:prefLabel "Interim"@en , "Interino"@es , "Interino"@pt .
+iusv:appt_Alternate a ius:AppointmentMode , skos:Concept ;
+    skos:inScheme iusv:AppointmentModeScheme ;
+    skos:prefLabel "Alternate"@en , "Suplente"@es , "Suplente"@pt .
+iusv:appt_ByLot a ius:AppointmentMode , skos:Concept ;
+    skos:inScheme iusv:AppointmentModeScheme ;
+    skos:prefLabel "By lot"@en , "Por sorteo"@es , "Por sorteio"@pt .
+
+iusv:OfficeRoleScheme a skos:ConceptScheme ;
+    skos:prefLabel "Office roles"@en , "Cargos"@es , "Cargos"@pt ;
+    skos:note "Cargo en un órgano. No es la clase de la persona ni el rol de una participación."@es .
+iusv:office_Judge a ius:OfficeRole , skos:Concept ;
+    skos:inScheme iusv:OfficeRoleScheme ;
+    skos:prefLabel "Judge"@en , "Juez/a"@es , "Juiz"@pt .
+iusv:office_Prosecutor a ius:OfficeRole , skos:Concept ;
+    skos:inScheme iusv:OfficeRoleScheme ;
+    skos:prefLabel "Prosecutor"@en , "Fiscal"@es , "Promotor"@pt .
+iusv:office_Attorney a ius:OfficeRole , skos:Concept ;
+    skos:inScheme iusv:OfficeRoleScheme ;
+    skos:prefLabel "Attorney"@en , "Abogado/a"@es , "Advogado"@pt .
+iusv:office_Expert a ius:OfficeRole , skos:Concept ;
+    skos:inScheme iusv:OfficeRoleScheme ;
+    skos:prefLabel "Expert"@en , "Perito/a"@es , "Perito"@pt .
+iusv:office_Mediator a ius:OfficeRole , skos:Concept ;
+    skos:inScheme iusv:OfficeRoleScheme ;
+    skos:prefLabel "Mediator"@en , "Mediador/a"@es , "Mediador"@pt .
+iusv:office_CourtClerk a ius:OfficeRole , skos:Concept ;
+    skos:inScheme iusv:OfficeRoleScheme ;
+    skos:prefLabel "Court clerk"@en , "Secretario/a"@es , "Secretário"@pt .
+iusv:office_PublicDefender a ius:OfficeRole , skos:Concept ;
+    skos:inScheme iusv:OfficeRoleScheme ;
+    skos:prefLabel "Public defender"@en , "Defensor/a oficial"@es , "Defensor público"@pt .
+iusv:office_AdministrativeOfficial a ius:OfficeRole , skos:Concept ;
+    skos:inScheme iusv:OfficeRoleScheme ;
+    skos:prefLabel "Administrative official"@en , "Funcionario/a administrativo/a"@es , "Agente administrativo"@pt .
+
+iusv:OrganChangeTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Organ change types"@en , "Tipos de cambio de órgano"@es , "Tipos de mudança de órgão"@pt .
+iusv:chg_Rename a ius:OrganChangeType , skos:Concept ;
+    skos:inScheme iusv:OrganChangeTypeScheme ;
+    skos:prefLabel "Rename"@en , "Cambio de nombre"@es , "Mudança de nome"@pt .
+iusv:chg_Merger a ius:OrganChangeType , skos:Concept ;
+    skos:inScheme iusv:OrganChangeTypeScheme ;
+    skos:prefLabel "Merger"@en , "Fusión"@es , "Fusão"@pt .
+iusv:chg_Split a ius:OrganChangeType , skos:Concept ;
+    skos:inScheme iusv:OrganChangeTypeScheme ;
+    skos:prefLabel "Split"@en , "Escisión"@es , "Cisão"@pt .
+iusv:chg_Transfer a ius:OrganChangeType , skos:Concept ;
+    skos:inScheme iusv:OrganChangeTypeScheme ;
+    skos:prefLabel "Transfer"@en , "Transferencia"@es , "Transferência"@pt ;
+    rdfs:comment "Por ejemplo, la transferencia de un juzgado nacional a la Ciudad Autónoma. El modelo no carga esa historia como individuos."@es .
+
+#################################################################
+# Territorial template: first-order units (ISO 3166-2:AR)
+# 23 provincias y la Ciudad Autónoma. No es un padrón de municipios.
+#################################################################
+
+terr:AR-B a ius:Province ;
+    rdfs:label "Buenos Aires"@es , "Buenos Aires"@en , "Buenos Aires"@pt ;
+    ius:isoCode "AR-B" ;
+    skos:notation "AR-B" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44754> .
+terr:AR-K a ius:Province ;
+    rdfs:label "Catamarca"@es , "Catamarca"@en , "Catamarca"@pt ;
+    ius:isoCode "AR-K" ;
+    skos:notation "AR-K" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44756> .
+terr:AR-H a ius:Province ;
+    rdfs:label "Chaco"@es , "Chaco"@en , "Chaco"@pt ;
+    ius:isoCode "AR-H" ;
+    skos:notation "AR-H" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44757> .
+terr:AR-U a ius:Province ;
+    rdfs:label "Chubut"@es , "Chubut"@en , "Chubut"@pt ;
+    ius:isoCode "AR-U" ;
+    skos:notation "AR-U" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q45007> .
+terr:AR-X a ius:Province ;
+    rdfs:label "Córdoba"@es , "Córdoba"@en , "Córdoba"@pt ;
+    ius:isoCode "AR-X" ;
+    skos:notation "AR-X" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44759> .
+terr:AR-W a ius:Province ;
+    rdfs:label "Corrientes"@es , "Corrientes"@en , "Corrientes"@pt ;
+    ius:isoCode "AR-W" ;
+    skos:notation "AR-W" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44758> .
+terr:AR-E a ius:Province ;
+    rdfs:label "Entre Ríos"@es , "Entre Ríos"@en , "Entre Ríos"@pt ;
+    ius:isoCode "AR-E" ;
+    skos:notation "AR-E" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44762> .
+terr:AR-P a ius:Province ;
+    rdfs:label "Formosa"@es , "Formosa"@en , "Formosa"@pt ;
+    ius:isoCode "AR-P" ;
+    skos:notation "AR-P" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44761> .
+terr:AR-Y a ius:Province ;
+    rdfs:label "Jujuy"@es , "Jujuy"@en , "Jujuy"@pt ;
+    ius:isoCode "AR-Y" ;
+    skos:notation "AR-Y" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44764> .
+terr:AR-L a ius:Province ;
+    rdfs:label "La Pampa"@es , "La Pampa"@en , "La Pampa"@pt ;
+    ius:isoCode "AR-L" ;
+    skos:notation "AR-L" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44795> .
+terr:AR-F a ius:Province ;
+    rdfs:label "La Rioja"@es , "La Rioja"@en , "La Rioja"@pt ;
+    ius:isoCode "AR-F" ;
+    skos:notation "AR-F" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44796> .
+terr:AR-M a ius:Province ;
+    rdfs:label "Mendoza"@es , "Mendoza"@en , "Mendoza"@pt ;
+    ius:isoCode "AR-M" ;
+    skos:notation "AR-M" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44797> .
+terr:AR-N a ius:Province ;
+    rdfs:label "Misiones"@es , "Misiones"@en , "Misiones"@pt ;
+    ius:isoCode "AR-N" ;
+    skos:notation "AR-N" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44798> .
+terr:AR-Q a ius:Province ;
+    rdfs:label "Neuquén"@es , "Neuquén"@en , "Neuquén"@pt ;
+    ius:isoCode "AR-Q" ;
+    skos:notation "AR-Q" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44800> .
+terr:AR-R a ius:Province ;
+    rdfs:label "Río Negro"@es , "Río Negro"@en , "Río Negro"@pt ;
+    ius:isoCode "AR-R" ;
+    skos:notation "AR-R" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44802> .
+terr:AR-A a ius:Province ;
+    rdfs:label "Salta"@es , "Salta"@en , "Salta"@pt ;
+    ius:isoCode "AR-A" ;
+    skos:notation "AR-A" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44803> .
+terr:AR-J a ius:Province ;
+    rdfs:label "San Juan"@es , "San Juan"@en , "San Juan"@pt ;
+    ius:isoCode "AR-J" ;
+    skos:notation "AR-J" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44805> .
+terr:AR-D a ius:Province ;
+    rdfs:label "San Luis"@es , "San Luis"@en , "San Luis"@pt ;
+    ius:isoCode "AR-D" ;
+    skos:notation "AR-D" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44818> .
+terr:AR-Z a ius:Province ;
+    rdfs:label "Santa Cruz"@es , "Santa Cruz"@en , "Santa Cruz"@pt ;
+    ius:isoCode "AR-Z" ;
+    skos:notation "AR-Z" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44821> .
+terr:AR-S a ius:Province ;
+    rdfs:label "Santa Fe"@es , "Santa Fe"@en , "Santa Fe"@pt ;
+    ius:isoCode "AR-S" ;
+    skos:notation "AR-S" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44823> .
+terr:AR-G a ius:Province ;
+    rdfs:label "Santiago del Estero"@es , "Santiago del Estero"@en , "Santiago del Estero"@pt ;
+    ius:isoCode "AR-G" ;
+    skos:notation "AR-G" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44827> .
+terr:AR-V a ius:Province ;
+    rdfs:label "Tierra del Fuego, Antártida e Islas del Atlántico Sur"@es , "Tierra del Fuego"@en , "Terra do Fogo"@pt ;
+    ius:isoCode "AR-V" ;
+    skos:notation "AR-V" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44832> .
+terr:AR-T a ius:Province ;
+    rdfs:label "Tucumán"@es , "Tucumán"@en , "Tucumán"@pt ;
+    ius:isoCode "AR-T" ;
+    skos:notation "AR-T" ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q44829> .
+terr:AR-C a ius:AutonomousCity ;
+    rdfs:label "Ciudad Autónoma de Buenos Aires"@es , "Autonomous City of Buenos Aires"@en , "Cidade Autônoma de Buenos Aires"@pt ;
+    ius:isoCode "AR-C" ;
+    skos:notation "AR-C" ;
+    rdfs:comment "Art. 129 de la Constitución Nacional. Mismo nivel de primer orden que una provincia."@es ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q1486> .
+
+#################################################################
+# Government level and branch (template values)
+#################################################################
+
+iusv:GovernmentLevelScheme a skos:ConceptScheme ;
+    skos:prefLabel "Government levels"@en , "Niveles de gobierno"@es , "Níveis de governo"@pt ;
+    skos:note "AR-LEKO 1.3.0 no tiene nivel supranacional: ese valor no lleva skos:exactMatch. Los otros cuatro coinciden con arlekov:NivelJurisdiccion."@es .
+iusv:level_Supranational a ius:GovernmentLevel , skos:Concept ;
+    skos:inScheme iusv:GovernmentLevelScheme ;
+    skos:prefLabel "Supranational"@en , "Supranacional"@es , "Supranacional"@pt ;
+    rdfs:comment "Corte Interamericana de Derechos Humanos y tribunales del Mercosur. No es un nivel de AR-LEKO. Los órganos están en modules/supranacional/."@es .
+iusv:level_National a ius:GovernmentLevel , skos:Concept ;
+    skos:inScheme iusv:GovernmentLevelScheme ;
+    skos:prefLabel "National"@en , "Nacional"@es , "Nacional"@pt ;
+    skos:exactMatch <https://w3id.org/arleko/vocab#NivelJurisdiccion-Nacional> .
+iusv:level_Provincial a ius:GovernmentLevel , skos:Concept ;
+    skos:inScheme iusv:GovernmentLevelScheme ;
+    skos:prefLabel "Provincial"@en , "Provincial"@es , "Provincial"@pt ;
+    skos:exactMatch <https://w3id.org/arleko/vocab#NivelJurisdiccion-Provincial> .
+iusv:level_AutonomousCity a ius:GovernmentLevel , skos:Concept ;
+    skos:inScheme iusv:GovernmentLevelScheme ;
+    skos:prefLabel "Autonomous City of Buenos Aires"@en , "Ciudad Autónoma de Buenos Aires"@es , "Cidade Autônoma de Buenos Aires"@pt ;
+    skos:exactMatch <https://w3id.org/arleko/vocab#NivelJurisdiccion-CiudadAutonoma> .
+iusv:level_Municipal a ius:GovernmentLevel , skos:Concept ;
+    skos:inScheme iusv:GovernmentLevelScheme ;
+    skos:prefLabel "Municipal"@en , "Municipal"@es , "Municipal"@pt ;
+    skos:exactMatch <https://w3id.org/arleko/vocab#NivelJurisdiccion-Municipal> .
+
+iusv:GovernmentBranchScheme a skos:ConceptScheme ;
+    skos:prefLabel "Branches of government"@en , "Poderes"@es , "Poderes"@pt ;
+    skos:note "Solo los tres poderes. El ministerio público es función adjudicativa, no un poder: el artículo 120 de la Constitución lo organiza como órgano independiente."@es .
+iusv:branch_Judicial a ius:GovernmentBranch , skos:Concept ;
+    skos:inScheme iusv:GovernmentBranchScheme ;
+    skos:prefLabel "Judicial"@en , "Judicial"@es , "Judiciário"@pt .
+iusv:branch_Executive a ius:GovernmentBranch , skos:Concept ;
+    skos:inScheme iusv:GovernmentBranchScheme ;
+    skos:prefLabel "Executive"@en , "Ejecutivo"@es , "Executivo"@pt .
+iusv:branch_Legislative a ius:GovernmentBranch , skos:Concept ;
+    skos:inScheme iusv:GovernmentBranchScheme ;
+    skos:prefLabel "Legislative"@en , "Legislativo"@es , "Legislativo"@pt .
+
+iusv:AdjudicativeFunctionScheme a skos:ConceptScheme ;
+    skos:prefLabel "Adjudicative functions"@en , "Funciones adjudicativas"@es , "Funções adjudicatórias"@pt ;
+    skos:note "Eje distinto del poder y del orden. Un tribunal de lo contencioso administrativo es función judicial y fuero contencioso. Quien adjudica dentro de la administración es función administrativa y poder ejecutivo."@es .
+iusv:function_Judicial a ius:AdjudicativeFunction , skos:Concept ;
+    skos:inScheme iusv:AdjudicativeFunctionScheme ;
+    skos:prefLabel "Judicial"@en , "Judicial"@es , "Judicial"@pt ;
+    rdfs:comment "Va con el poder judicial. No se combina con el poder ejecutivo ni con el legislativo."@es .
+iusv:function_Administrative a ius:AdjudicativeFunction , skos:Concept ;
+    skos:inScheme iusv:AdjudicativeFunctionScheme ;
+    skos:prefLabel "Administrative adjudication"@en , "Administrativa"@es , "Administrativa"@pt ;
+    rdfs:comment "Adjudicación por la administración. Va con el poder ejecutivo. No es el fuero contencioso administrativo, que sigue siendo función judicial."@es .
+iusv:function_Alternative a ius:AdjudicativeFunction , skos:Concept ;
+    skos:inScheme iusv:AdjudicativeFunctionScheme ;
+    skos:prefLabel "Alternative dispute resolution"@en , "Alternativa"@es , "Alternativa"@pt ;
+    rdfs:comment "Mediación y arbitraje. Puede convivir con el poder judicial cuando la mediación es judicial."@es .
+iusv:function_PublicProsecution a ius:AdjudicativeFunction , skos:Concept ;
+    skos:inScheme iusv:AdjudicativeFunctionScheme ;
+    skos:prefLabel "Public prosecution service"@en , "Ministerio público"@es , "Ministério público"@pt ;
+    rdfs:comment "No es un poder. No se combina con el ejecutivo, el legislativo ni el judicial."@es .
+iusv:function_Fiscal a ius:AdjudicativeFunction , skos:Concept ;
+    skos:inScheme iusv:AdjudicativeFunctionScheme ;
+    skos:broader iusv:function_PublicProsecution ;
+    skos:prefLabel "Public prosecution"@en , "Ministerio público fiscal"@es , "Ministério público da acusação"@pt .
+iusv:function_PublicDefense a ius:AdjudicativeFunction , skos:Concept ;
+    skos:inScheme iusv:AdjudicativeFunctionScheme ;
+    skos:broader iusv:function_PublicProsecution ;
+    skos:prefLabel "Public defense"@en , "Ministerio público de la defensa"@es , "Defensoria pública"@pt .
+
+iusv:LocalDivisionTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Local division types"@en , "Tipos de división local"@es , "Tipos de divisão local"@pt ;
+    skos:note "El partido es la especie bonaerense del departamento. La comuna es la división de la Ciudad Autónoma. El municipio no está en esta lista: es un gobierno local."@es .
+iusv:div_Department a ius:LocalDivisionType , skos:Concept ;
+    skos:inScheme iusv:LocalDivisionTypeScheme ;
+    skos:prefLabel "Department"@en , "Departamento"@es , "Departamento"@pt .
+iusv:div_Partido a ius:LocalDivisionType , skos:Concept ;
+    skos:inScheme iusv:LocalDivisionTypeScheme ;
+    skos:broader iusv:div_Department ;
+    skos:prefLabel "Partido"@en , "Partido"@es , "Partido"@pt ;
+    rdfs:comment "Nombre del departamento en la provincia de Buenos Aires. No es otra clase."@es .
+iusv:div_Commune a ius:LocalDivisionType , skos:Concept ;
+    skos:inScheme iusv:LocalDivisionTypeScheme ;
+    skos:prefLabel "Commune"@en , "Comuna"@es , "Comuna"@pt ;
+    rdfs:comment "División de la Ciudad Autónoma de Buenos Aires."@es .

@@ -1,0 +1,45 @@
+@prefix supra:  <https://w3id.org/arleko/ius/module/supranacional#> .
+@prefix ius:    <https://w3id.org/arleko/ius#> .
+@prefix iusv:   <https://w3id.org/arleko/ius/vocab#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# Módulo supranacional. No es el núcleo y no es una provincia.
+# Trae la Corte Interamericana y el Tribunal Permanente de Revisión
+# del Mercosur para que el nivel supranacional tenga órgano.
+# No son ius:SupremeCourt: esa clase es la corte argentina o provincial.
+
+<https://w3id.org/arleko/ius/module/supranacional> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/arleko/ius/module/supranacional/0.5.0> ;
+    owl:versionInfo "0.5.0" ;
+    owl:imports <https://w3id.org/arleko/ius> ;
+    rdfs:label "Módulo supranacional de AR-LEKO-IUS"@es ,
+        "AR-LEKO-IUS supranational module"@en ,
+        "Módulo supranacional de AR-LEKO-IUS"@pt ;
+    dcterms:title "AR-LEKO-IUS. Módulo supranacional."@es ;
+    dcterms:description "Corte Interamericana de Derechos Humanos y Tribunal Permanente de Revisión del Mercosur. Nivel supranacional, sin poder constitucional argentino."@es ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator <https://github.com/ar-leko> ;
+    dcterms:modified "2026-12-07"^^xsd:date .
+
+supra:CorteIDH a ius:CollegiateCourt ;
+    rdfs:label "Corte Interamericana de Derechos Humanos"@es ,
+        "Inter-American Court of Human Rights"@en ,
+        "Corte Interamericana de Direitos Humanos"@pt ;
+    ius:bodyName "Corte Interamericana de Derechos Humanos" ;
+    ius:governmentLevel iusv:level_Supranational ;
+    ius:belongsToOrder iusv:order_InterAmerican ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    rdfs:comment "No tiene poder constitucional argentino. El orden es el sistema interamericano y el nivel es supranacional."@es .
+
+supra:TPR a ius:CollegiateCourt ;
+    rdfs:label "Tribunal Permanente de Revisión del Mercosur"@es ,
+        "Permanent Review Court of Mercosur"@en ,
+        "Tribunal Permanente de Revisão do Mercosul"@pt ;
+    ius:bodyName "Tribunal Permanente de Revisión del Mercosur" ;
+    ius:governmentLevel iusv:level_Supranational ;
+    ius:belongsToOrder iusv:order_Mercosur ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    rdfs:comment "No tiene poder constitucional argentino. El orden es el del Mercosur y el nivel es supranacional."@es .

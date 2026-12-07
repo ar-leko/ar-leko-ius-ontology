@@ -1,0 +1,338 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix shape:  <https://w3id.org/arleko/ius/shape#> .
+@prefix ius:    <https://w3id.org/arleko/ius#> .
+@prefix iusv:   <https://w3id.org/arleko/ius/vocab#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+
+# Formas para datos de jurisprudencia, no para el archivo de la ontología.
+# El grafo de datos tiene que incluir ontology/arleko-ius-0.5.0.ttl para que
+# las subclases y los skos:inScheme estén visibles. pySHACL se ejecuta sin
+# inferencia OWL: la instancia se tipea con la clase que exige la forma.
+#
+# Las restricciones de negocio están aquí y en la forma de cada módulo.
+# La ontología no las declara como owl:Restriction.
+#
+# Alcance de esta versión: caso, causa, expediente, resolución, texto,
+# cita normativa, participación, identificador, moneda y los ejes del órgano.
+# El nivel, el orden y la función se pueden omitir.
+# Si se afirman juntos y se contradicen, el informe falla.
+# El módulo de cada jurisdicción tiene sus propias formas.
+
+shape:Case a sh:NodeShape ;
+    sh:targetClass ius:Case , ius:ProsecutionCase , ius:CourtCase , ius:Caso , ius:Causa ;
+    sh:property [
+        sh:path ius:hasNature ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:CaseNature ;
+        sh:message "Causa: hasNature es obligatoria, única y debe ser una CaseNature."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasFile ;
+        sh:minCount 1 ;
+        sh:class ius:CaseFile ;
+        sh:message "Causa: hasFile exige al menos un CaseFile."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasSubject ;
+        sh:class ius:SubjectMatter ;
+        sh:message "Causa: hasSubject debe ser una materia."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasSubjectMatterJurisdiction ;
+        sh:or (
+            [ sh:class ius:SubjectMatterJurisdiction ]
+            [ sh:class ius:Fuero ]
+        ) ;
+        sh:message "Causa: el fuero debe ser un SubjectMatterJurisdiction."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasIdentifier ;
+        sh:class ius:Identifier ;
+        sh:message "Causa: hasIdentifier debe ser un Identifier."@es ;
+    ] ;
+    sh:sparql [
+        sh:message "Causa: hasFile e inCase no pueden contradecirse."@es ;
+        sh:select """
+            SELECT $this ?file
+            WHERE {
+                $this ius:hasFile ?file .
+                ?file ius:inCase ?otro .
+                FILTER (?otro != $this)
+            }
+        """ ;
+    ] .
+
+shape:CaseFile a sh:NodeShape ;
+    sh:targetClass ius:CaseFile ;
+    sh:property [
+        sh:path ius:inCase ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:Case ;
+        sh:message "Expediente: inCase es obligatorio, único y debe ser una Case."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:handledBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:ResolvingBody ;
+        sh:message "Expediente: handledBy es obligatorio, único y debe ser un ResolvingBody."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:caseYear ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:gYear ;
+        sh:message "Expediente: caseYear admite un solo valor y debe ser xsd:gYear."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:filingDate ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "Expediente: filingDate admite un solo valor y debe ser xsd:date."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasSubjectMatterJurisdiction ;
+        sh:or (
+            [ sh:class ius:SubjectMatterJurisdiction ]
+            [ sh:class ius:Fuero ]
+        ) ;
+        sh:message "Expediente: el fuero debe ser un SubjectMatterJurisdiction."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasIdentifier ;
+        sh:class ius:Identifier ;
+        sh:message "Expediente: hasIdentifier debe ser un Identifier."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:derivedFromSource ;
+        sh:class prov:Entity ;
+        sh:message "Expediente: derivedFromSource debe ser un prov:Entity."@es ;
+    ] .
+
+shape:Decision a sh:NodeShape ;
+    sh:targetClass ius:Decision ;
+    sh:property [
+        sh:path ius:inFile ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:CaseFile ;
+        sh:message "Resolución: inFile es obligatorio, único y debe ser un CaseFile."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:issuedBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:ResolvingBody ;
+        sh:message "Resolución: issuedBy es obligatorio, único y debe ser un ResolvingBody."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:decisionDate ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "Resolución: decisionDate es obligatoria, única y debe ser xsd:date."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasSubject ;
+        sh:class ius:SubjectMatter ;
+        sh:message "Resolución: hasSubject debe ser una materia."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasIdentifier ;
+        sh:class ius:Identifier ;
+        sh:message "Resolución: hasIdentifier debe ser un Identifier."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:derivedFromSource ;
+        sh:class prov:Entity ;
+        sh:message "Resolución: derivedFromSource debe ser un prov:Entity."@es ;
+    ] .
+
+shape:DecisionText a sh:NodeShape ;
+    sh:targetClass ius:DecisionText ;
+    sh:property [
+        sh:path ius:isTextOf ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:Decision ;
+        sh:message "Texto: isTextOf es obligatorio, único y debe ser una Decision."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:isAnonymized ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+        sh:message "Texto: isAnonymized admite un solo valor y debe ser xsd:boolean."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:decisionLanguage ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:language ;
+        sh:message "Texto: decisionLanguage admite un solo valor y debe ser xsd:language."@es ;
+    ] .
+
+shape:LegalBasisCitation a sh:NodeShape ;
+    sh:targetClass ius:LegalBasisCitation ;
+    sh:property [
+        sh:path ius:citationFunction ;
+        sh:minCount 1 ;
+        sh:class ius:CitationFunction ;
+        sh:message "Cita: citationFunction es obligatoria y debe ser una CitationFunction."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:citedNorm ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Cita: citedNorm debe ser el IRI de una arleko:Norma."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:citedVersion ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Cita: citedVersion debe ser el IRI de una arleko:Version."@es ;
+    ] .
+
+shape:Participation a sh:NodeShape ;
+    sh:targetClass ius:Participation ;
+    sh:property [
+        sh:path ius:participant ;
+        sh:class ius:Agent ;
+        sh:message "Participación: participant debe ser un Agent."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:participantRole ;
+        sh:class ius:ParticipantRole ;
+        sh:message "Participación: participantRole debe ser un ParticipantRole."@es ;
+    ] .
+
+shape:Identifier a sh:NodeShape ;
+    sh:targetClass ius:Identifier ;
+    sh:property [
+        sh:path ius:identifierValue ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Identificador: identifierValue es obligatorio, único y debe ser xsd:string."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:identifierScheme ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:IdentifierScheme ;
+        sh:message "Identificador: identifierScheme es obligatorio, único y debe ser un IdentifierScheme."@es ;
+    ] .
+
+shape:ResolvingBodyAxes a sh:NodeShape ;
+    sh:targetClass ius:ResolvingBody ;
+    sh:property [
+        sh:path ius:hasIdentifier ;
+        sh:class ius:Identifier ;
+        sh:message "Órgano: hasIdentifier debe ser un Identifier."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasSubjectMatterJurisdiction ;
+        sh:or (
+            [ sh:class ius:SubjectMatterJurisdiction ]
+            [ sh:class ius:Fuero ]
+        ) ;
+        sh:message "Órgano: el fuero debe ser un SubjectMatterJurisdiction."@es ;
+    ] ;
+    sh:sparql [
+        sh:message "Órgano: el orden no coincide con el nivel de gobierno."@es ;
+        sh:select """
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            PREFIX iusv: <https://w3id.org/arleko/ius/vocab#>
+            SELECT $this
+            WHERE {
+                $this ius:belongsToOrder ?orden .
+                $this ius:governmentLevel ?nivel .
+                FILTER (
+                    ( ?orden IN ( iusv:order_Federal, iusv:order_NationalOrdinary ) && ?nivel != iusv:level_National ) ||
+                    ( ?orden = iusv:order_Provincial && ?nivel != iusv:level_Provincial ) ||
+                    ( ?orden IN ( iusv:order_InterAmerican, iusv:order_Mercosur ) && ?nivel != iusv:level_Supranational )
+                )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Órgano: la función adjudicativa y el poder no pueden contradecirse."@es ;
+        sh:select """
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            PREFIX iusv: <https://w3id.org/arleko/ius/vocab#>
+            SELECT $this
+            WHERE {
+                $this ius:adjudicativeFunction ?funcion .
+                $this ius:belongsToBranch ?poder .
+                FILTER (
+                    ( ?funcion = iusv:function_Judicial && ?poder IN ( iusv:branch_Executive, iusv:branch_Legislative ) ) ||
+                    ( ?funcion = iusv:function_Administrative && ?poder IN ( iusv:branch_Judicial, iusv:branch_Legislative ) ) ||
+                    ( ?funcion IN ( iusv:function_PublicProsecution, iusv:function_Fiscal, iusv:function_PublicDefense ) && ?poder IN ( iusv:branch_Judicial, iusv:branch_Executive, iusv:branch_Legislative ) )
+                )
+            }
+        """ ;
+    ] .
+
+shape:Publication a sh:NodeShape ;
+    sh:targetClass ius:Publication ;
+    sh:property [
+        sh:path ius:hasIdentifier ;
+        sh:class ius:Identifier ;
+        sh:message "Publicación: hasIdentifier debe ser un Identifier."@es ;
+    ] .
+
+shape:Claim a sh:NodeShape ;
+    sh:targetClass ius:Claim ;
+    sh:property [
+        sh:path ius:claimCurrency ;
+        sh:maxCount 1 ;
+        sh:pattern "^[A-Z]{3}$" ;
+        sh:message "Pretensión: claimCurrency debe ser un código ISO 4217 de tres letras."@es ;
+    ] .
+
+shape:Sanction a sh:NodeShape ;
+    sh:targetClass ius:Sanction ;
+    sh:property [
+        sh:path ius:sanctionCurrency ;
+        sh:maxCount 1 ;
+        sh:pattern "^[A-Z]{3}$" ;
+        sh:message "Sanción: sanctionCurrency debe ser un código ISO 4217 de tres letras."@es ;
+    ] .
+
+shape:ParticipationPublica a sh:NodeShape ;
+    sh:targetClass ius:Participation ;
+    sh:sparql [
+        sh:message "Participación anonimizada: anonymizedLabel es obligatoria en la capa pública."@es ;
+        sh:select """
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            SELECT $this
+            WHERE {
+                $this ius:isAnonymized true .
+                FILTER NOT EXISTS { $this ius:anonymizedLabel ?etiqueta }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Capa pública: una participación anonimizada no lleva taxId de la persona."@es ;
+        sh:select """
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            SELECT $this
+            WHERE {
+                $this ius:isAnonymized true .
+                $this ius:participant ?persona .
+                ?persona ius:taxId ?cuit .
+            }
+        """ ;
+    ] .
+
+shape:ProfessionalRegistration a sh:NodeShape ;
+    sh:targetClass ius:ProfessionalRegistration ;
+    sh:property [
+        sh:path ius:identifierValue ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Matrícula: identifierValue es obligatorio y único."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:identifierScheme ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:IdentifierScheme ;
+        sh:message "Matrícula: identifierScheme es obligatorio y único."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:issuedByCollege ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:ProfessionalCollege ;
+        sh:message "Matrícula: issuedByCollege es obligatorio y debe ser un colegio."@es ;
+    ] .

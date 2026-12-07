@@ -1,0 +1,48 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://w3id.org/arleko/ius/module/supranacional/shape#> .
+@prefix supra: <https://w3id.org/arleko/ius/module/supranacional#> .
+@prefix ius:   <https://w3id.org/arleko/ius#> .
+@prefix iusv:  <https://w3id.org/arleko/ius/vocab#> .
+
+# Formas del módulo supranacional. Se evalúan junto con el núcleo
+# y con modules/supranacional/supranacional.ttl.
+
+shape:CorteIDH a sh:NodeShape ;
+    sh:targetNode supra:CorteIDH ;
+    sh:property [
+        sh:path ius:governmentLevel ;
+        sh:hasValue iusv:level_Supranational ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Corte Interamericana: el nivel es supranacional."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:belongsToOrder ;
+        sh:hasValue iusv:order_InterAmerican ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Corte Interamericana: el orden es el sistema interamericano."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:belongsToBranch ;
+        sh:maxCount 0 ;
+        sh:message "Corte Interamericana: no lleva un poder constitucional argentino."@es ;
+    ] .
+
+shape:TPR a sh:NodeShape ;
+    sh:targetNode supra:TPR ;
+    sh:property [
+        sh:path ius:governmentLevel ;
+        sh:hasValue iusv:level_Supranational ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Tribunal del Mercosur: el nivel es supranacional."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:belongsToOrder ;
+        sh:hasValue iusv:order_Mercosur ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Tribunal del Mercosur: el orden es el del Mercosur."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:belongsToBranch ;
+        sh:maxCount 0 ;
+        sh:message "Tribunal del Mercosur: no lleva un poder constitucional argentino."@es ;
+    ] .

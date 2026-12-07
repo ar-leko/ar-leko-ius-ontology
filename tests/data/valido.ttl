@@ -1,0 +1,38 @@
+@prefix ius:  <https://w3id.org/arleko/ius#> .
+@prefix iusv: <https://w3id.org/arleko/ius/vocab#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <https://example.org/arleko-ius-test#> .
+
+ex:csjn a ius:SupremeCourt , ius:ResolvingBody ;
+    ius:bodyName "Corte Suprema de Justicia de la Nación" ;
+    ius:governmentLevel iusv:level_National ;
+    ius:belongsToOrder iusv:order_Federal ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    ius:ecliCourtCode "CSJN" .
+
+ex:causa a ius:CourtCase ;
+    ius:caseCaption "Pérez c/ Estado Nacional s/ amparo" ;
+    ius:hasNature iusv:nature_ConstitutionalGuarantee ;
+    ius:hasFile ex:exp ;
+    ius:keyword "amparo" .
+
+ex:exp a ius:CaseFile ;
+    ius:inCase ex:causa ;
+    ius:handledBy ex:csjn ;
+    ius:atInstance iusv:inst_Original ;
+    ius:hasProceedingType iusv:proc_Amparo ;
+    ius:caseYear "2024"^^xsd:gYear ;
+    ius:filingDate "2024-03-01"^^xsd:date ;
+    ius:hasIdentifier ex:numero .
+
+ex:numero a ius:Identifier ;
+    ius:identifierValue "CSJ 123/2024" ;
+    ius:identifierScheme iusv:scheme_Expediente .
+
+ex:sentencia a ius:FinalJudgment , ius:Decision ;
+    ius:inFile ex:exp ;
+    ius:issuedBy ex:csjn ;
+    ius:decisionDate "2024-06-15"^^xsd:date ;
+    ius:isUnanimous true ;
+    ius:preferredCitation "CSJ 123/2024" .

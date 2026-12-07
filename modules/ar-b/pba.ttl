@@ -1,0 +1,74 @@
+@prefix pba:    <https://w3id.org/arleko/ius/module/ar-b#> .
+@prefix ius:    <https://w3id.org/arleko/ius#> .
+@prefix iusv:   <https://w3id.org/arleko/ius/vocab#> .
+@prefix terr:   <https://w3id.org/arleko/ius/territory#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# Módulo de la provincia de Buenos Aires. No es el núcleo.
+# Cargar ontology/arleko-ius-0.5.0.ttl junto con este archivo.
+# Las formas están en pba-shapes.ttl.
+# Las divisiones locales usan ius:LocalDivision e iusv:div_Partido.
+# Este archivo trae el tribunal superior, no el padrón de juzgados.
+
+<https://w3id.org/arleko/ius/module/ar-b> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/arleko/ius/module/ar-b/0.5.0> ;
+    owl:versionInfo "0.5.0" ;
+    owl:imports <https://w3id.org/arleko/ius> ;
+    rdfs:label "Módulo Buenos Aires de AR-LEKO-IUS"@es ,
+        "AR-LEKO-IUS Buenos Aires module"@en ,
+        "Módulo Buenos Aires de AR-LEKO-IUS"@pt ;
+    dcterms:title "AR-LEKO-IUS. Módulo de la provincia de Buenos Aires."@es ;
+    dcterms:description "Fueros, trámite y tribunal superior de la provincia de Buenos Aires, mapeados al núcleo con SKOS. No importa el padrón de juzgados ni de partidos."@es ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator <https://github.com/ar-leko> ;
+    dcterms:modified "2026-12-07"^^xsd:date ;
+    rdfs:seeAlso terr:AR-B .
+
+pba:FueroScheme a skos:ConceptScheme ;
+    skos:prefLabel "Fueros de la provincia de Buenos Aires"@es ,
+        "Buenos Aires province fueros"@en ,
+        "Competências da província de Buenos Aires"@pt ;
+    skos:note "Cada concepto usa skos:broadMatch hacia un fuero del núcleo. No entra en iusv:FueroScheme."@es .
+
+pba:fuero_CivilYComercial a ius:SubjectMatterJurisdiction , ius:Fuero , skos:Concept ;
+    skos:inScheme pba:FueroScheme ;
+    skos:broadMatch iusv:fuero_Civil , iusv:fuero_Commercial ;
+    skos:prefLabel "Civil and commercial"@en , "Civil y comercial"@es , "Cível e comercial"@pt ;
+    rdfs:comment "Fuero provincial fusionado. El concepto nacional homónimo es iusv:fuero_CivilCommercial. El mapeo va a los dos fueros atómicos."@es .
+
+pba:fuero_ContenciosoAdministrativo a ius:SubjectMatterJurisdiction , ius:Fuero , skos:Concept ;
+    skos:inScheme pba:FueroScheme ;
+    skos:broadMatch iusv:fuero_AdministrativeLitigation ;
+    skos:prefLabel "Administrative litigation"@en , "Contencioso administrativo"@es , "Contencioso administrativo"@pt .
+
+pba:fuero_Familia a ius:SubjectMatterJurisdiction , ius:Fuero , skos:Concept ;
+    skos:inScheme pba:FueroScheme ;
+    skos:broadMatch iusv:fuero_Family ;
+    skos:prefLabel "Family"@en , "Familia"@es , "Família"@pt .
+
+pba:ProceedingScheme a skos:ConceptScheme ;
+    skos:prefLabel "Trámites de la provincia de Buenos Aires"@es ,
+        "Buenos Aires province proceedings"@en ,
+        "Procedimentos da província de Buenos Aires"@pt .
+
+pba:proc_Apremio a ius:ProceedingType , skos:Concept ;
+    skos:inScheme pba:ProceedingScheme ;
+    skos:broadMatch iusv:proc_Execution ;
+    skos:prefLabel "Tax enforcement proceeding (apremio)"@en , "Juicio de apremio"@es , "Execução fiscal (apremio)"@pt ;
+    rdfs:comment "Ejecución fiscal provincial. En el núcleo es una especie de iusv:proc_Execution."@es .
+
+pba:SCBA a ius:SupremeCourt ;
+    rdfs:label "Suprema Corte de Justicia de la Provincia de Buenos Aires"@es ,
+        "Supreme Court of Justice of Buenos Aires Province"@en ,
+        "Suprema Corte de Justiça da Província de Buenos Aires"@pt ;
+    ius:bodyName "Suprema Corte de Justicia de la Provincia de Buenos Aires" ;
+    ius:governmentLevel iusv:level_Provincial ;
+    ius:belongsToOrder iusv:order_Provincial ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    rdfs:seeAlso terr:AR-B ;
+    rdfs:comment "Único órgano de este módulo. Los demás juzgados y fiscalías de la provincia se agregan aquí, no en el núcleo."@es .

@@ -1,0 +1,80 @@
+# AR-LEKO-IUS 0.5.0
+
+> Ontología OWL 2 de la jurisprudencia argentina. IRI permanente https://w3id.org/arleko/ius. Versión https://w3id.org/arleko/ius/0.5.0. Licencia CC BY 4.0. Autoría: ar-leko.
+>
+> OWL 2 ontology of Argentine case law. Use the English local names below. Spanish is the primary language of labels and comments. This file is the plain-language description for language models. The graph itself is the Turtle file.
+
+Citación: ar-leko. AR-LEKO-IUS 0.5.0. Ontología de la jurisprudencia argentina. https://w3id.org/arleko/ius/0.5.0
+
+## Qué es y qué no es
+
+AR-LEKO-IUS es un esquema para grafos de jurisprudencia argentina: órgano, caso del ministerio público, causa judicial, expediente, identificadores, resolución, texto de la resolución, partes, citas y publicación. No es un corpus de sentencias. El texto, la fecha y el efecto de un precedente son datos de quien publica el grafo.
+
+Cubre jurisdicción nacional, federal, provincial, de la Ciudad Autónoma de Buenos Aires, justicia municipal de faltas y de paz, contencioso administrativo, mediación, ministerio público, defensoría y fisco, en materia civil, penal, contravencional y constitucional.
+
+## Prefijos
+
+- ius: https://w3id.org/arleko/ius#
+- iusv: https://w3id.org/arleko/ius/vocab#
+- terr: https://w3id.org/arleko/ius/territory#
+- arleko: https://w3id.org/arleko#
+- arper: https://w3id.org/arleko/per#
+- arlekojur: https://w3id.org/arleko-jur#
+
+Los nombres locales están en inglés. ius:Caso, ius:Causa, ius:Fuero, ius:Considerando, ius:Sumario y ius:casoOrigen siguen publicados como IRI en desuso, equivalentes a los nombres ingleses.
+
+## Clases que hay que usar
+
+- ius:ProsecutionCase: investigación del ministerio público, incluida la investigación penal preparatoria. Disjunto de ius:CourtCase.
+- ius:CourtCase: proceso judicial. Puede señalar el caso de origen con ius:originatingProsecutionCase.
+- ius:Case: superclase de los dos. No es el expediente.
+- ius:CaseFile: expediente de un órgano y una instancia. Suele tener número propio.
+- ius:Decision: acto de resolver. La fecha es ius:decisionDate. El órgano es ius:issuedBy.
+- ius:DecisionText: texto de ese acto. Idioma, versión, formato y anonimización viven aquí, no en el acto. Se enlaza con ius:isTextOf.
+- ius:ReasoningParagraph: considerando. ius:Headnote: sumario. ius:Holding: doctrina.
+- ius:Identifier: número que convive con otros (expediente, CUIJ, Fallos, SAIJ, identificador de forma ECLI). Subclase de adms:Identifier. Exige valor y esquema.
+- ius:Participation: intervención de un agente, con rol. No crea la ficha de la persona.
+- ius:NaturalPerson y ius:LegalEntity: la persona. En las alineaciones son subclases de AR-LEKO-PER. El rol no es una subclase de persona.
+- ius:ResolvingBody: órgano que dicta la resolución. Subclase de org:Organization. Tiene nivel de gobierno, función adjudicativa y, cuando corresponde, orden jurisdiccional.
+- ius:LegalBasisCitation: cita de una norma. ius:citedNorm apunta a arleko:Norma. ius:citedVersion apunta a arleko:Version.
+- ius:TerritorialUnit: provincia, ciudad autónoma o división local. Las 23 provincias y la Ciudad Autónoma están en el núcleo, con ISO 3166-2:AR y un rdfs:seeAlso a Wikidata. El municipio no es una clase aparte: es un tipo de división local.
+
+## Compatibilidad
+
+Reutiliza y declara conformidad con OWL 2, Dublin Core, SKOS, ORG, PROV-O, FOAF, ADMS y AR-LEKO (https://w3id.org/arleko).
+
+AR-LEKO-PER (https://w3id.org/arleko/per): la persona humana y la persona jurídica. La participación, el cargo y las clases de rol en desuso no son esa ficha.
+
+AR-LEKO-JUR (https://w3id.org/arleko-jur): la misma distinción entre caso del ministerio público y causa judicial, solo como rdfs:seeAlso. No hay owl:equivalentClass. El guion de arleko-jur es el IRI que publica ese proyecto.
+
+ISO 3166-2:AR identifica la provincia. ISO 4217 identifica la moneda de una pretensión o de una sanción. El código geográfico de una localidad, un gobierno local o un departamento es ius:geographicCode: un indicador del nomenclador del INDEC o de otro estándar geográfico argentino. Esta versión no carga el padrón.
+
+Tesauro SAIJ, CUIJ de la Ciudad Autónoma, Wikidata, INDEC, URN:LEX, LexML y las tablas procesales del CNJ se citan con rdfs:seeAlso. Ninguno de esos enlaces es un skos:exactMatch inventado.
+
+ELI: ius:citesELI e ius:interpretsProvision toman clases de la ontología ELI como rango cuando la norma ya tiene IRI ELI. Eso no es conformidad con la ontología ELI.
+
+ECLI: ius:ecliIdentifier copia la forma ECLI:AR:[órgano]:[año]:[id]. AR no es un código de país registrado en el European Case Law Identifier.
+
+Akoma Ntoso: ius:aknElement guarda el nombre de un elemento que existe en Akoma Ntoso 3.0. No serializa la resolución.
+
+No hay LegalRuleML. No hay owl:Restriction: las reglas de negocio están en SHACL y pySHACL se ejecuta sin inferencia OWL.
+
+## Dónde está cada pieza
+
+- Grafo: https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.ttl
+- JSON-LD: https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.jsonld
+- RDF/XML: https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.rdf
+- N-Triples: https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.nt
+- Copia 0.5.0: https://ar-leko.github.io/ar-leko-ius-ontology/0.5.0/arleko-ius.ttl
+- HTML: https://ar-leko.github.io/ar-leko-ius-ontology/
+- SHACL del núcleo: shapes/arleko-ius-shapes.ttl en el repositorio https://github.com/ar-leko/ar-leko-ius-ontology
+- Módulos, con sus formas: Buenos Aires (modules/ar-b/), Ciudad Autónoma (modules/ar-c/), Córdoba (modules/ar-x/) y supranacional (modules/supranacional/). Un fuero provincial se cuelga del núcleo con skos:broadMatch.
+- Individuos de un grafo publicado: https://w3id.org/arleko/ius/id/{recurso}/{ISO-3166-2}/{año}/{clave} con recurso case, file, decision, text, organ o person. Esta versión no aloja esos individuos. Los ejemplos de prueba usan https://example.org/arleko-ius/id/
+
+## Validación que un grafo de datos tiene que pasar
+
+Una causa exige naturaleza y al menos un expediente. Una resolución exige expediente, órgano y una sola fecha. Un texto exige el acto del que es texto. Una cita normativa exige función de cita. Un identificador exige valor y esquema. Una participación anonimizada exige rótulo anonimizado y no lleva identificación tributaria. La matrícula es un identificador emitido por un colegio profesional y queda en la capa personal.
+
+## Comentário em português
+
+A AR-LEKO-IUS é o esquema OWL 2 da jurisprudência argentina. O caso do Ministério Público e a causa judicial são classes disjuntas. A pessoa é a da AR-LEKO-PER e a participação não é essa ficha. As normas citadas apontam para a AR-LEKO. O identificador em forma de ECLI é uma convenção local.

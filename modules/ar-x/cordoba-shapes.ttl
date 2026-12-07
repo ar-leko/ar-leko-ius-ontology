@@ -1,0 +1,60 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://w3id.org/arleko/ius/module/ar-x/shape#> .
+@prefix cba:   <https://w3id.org/arleko/ius/module/ar-x#> .
+@prefix ius:   <https://w3id.org/arleko/ius#> .
+@prefix iusv:  <https://w3id.org/arleko/ius/vocab#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+# Formas del módulo de Córdoba. Se evalúan junto con el núcleo
+# y con modules/ar-x/cordoba.ttl.
+
+shape:CbaFuero a sh:NodeShape ;
+    sh:targetClass ius:SubjectMatterJurisdiction , ius:Fuero ;
+    sh:sparql [
+        sh:message "Fuero de Córdoba: falta skos:broadMatch hacia un fuero del núcleo."@es ;
+        sh:select """
+            PREFIX cba: <https://w3id.org/arleko/ius/module/ar-x#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this skos:inScheme cba:FueroScheme .
+                FILTER NOT EXISTS { $this skos:broadMatch ?nucleo }
+            }
+        """ ;
+    ] .
+
+shape:CbaProceeding a sh:NodeShape ;
+    sh:targetClass ius:ProceedingType ;
+    sh:sparql [
+        sh:message "Trámite de Córdoba: falta skos:broadMatch hacia un trámite del núcleo."@es ;
+        sh:select """
+            PREFIX cba: <https://w3id.org/arleko/ius/module/ar-x#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this skos:inScheme cba:ProceedingScheme .
+                FILTER NOT EXISTS { $this skos:broadMatch ?nucleo }
+            }
+        """ ;
+    ] .
+
+shape:CbaTSJ a sh:NodeShape ;
+    sh:targetNode cba:TSJ ;
+    sh:property [
+        sh:path ius:governmentLevel ;
+        sh:hasValue iusv:level_Provincial ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "TSJ de Córdoba: el nivel es provincial."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:belongsToOrder ;
+        sh:hasValue iusv:order_Provincial ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "TSJ de Córdoba: el orden es provincial."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:adjudicativeFunction ;
+        sh:hasValue iusv:function_Judicial ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "TSJ de Córdoba: la función es judicial."@es ;
+    ] .

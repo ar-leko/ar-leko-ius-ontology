@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+title: "AR-LEKO-IUS: Ontology of Argentine Case Law"
+message: "Si usás esta ontología, citála con estos datos."
+type: dataset
+authors:
+  - alias: ar-leko
+    website: "https://github.com/ar-leko"
+version: 0.5.0
+date-released: 2026-12-07
+license: CC-BY-4.0
+url: "https://w3id.org/arleko/ius"
+repository-code: "https://github.com/ar-leko/ar-leko-ius-ontology"
+identifiers:
+  - type: url
+    value: "https://w3id.org/arleko/ius/0.5.0"
+    description: "IRI de la versión 0.5.0"
+keywords:
+  - ontology
+  - OWL
+  - SHACL
+  - SKOS
+  - PROV-O
+  - Argentine case law
+  - jurisprudencia
+  - semantic web
+  - knowledge graph
+  - Argentina
+  - jurisprudencia argentina
+  - ontologia
+  - AR-LEKO
+abstract: "Ontología OWL 2 de la jurisprudencia argentina, versión 0.5.0. Esquema para causas, expedientes y resoluciones de cualquier jurisdicción argentina. Reutiliza OWL 2, Dublin Core, SKOS, ORG, PROV-O, FOAF y ADMS. Las normas citadas apuntan a AR-LEKO, las personas a AR-LEKO-PER y la distinción entre caso y causa se ve con AR-LEKO-JUR. El territorio de primer orden es ISO 3166-2:AR. Dos propiedades toman clases ELI como rango y el identificador de forma ECLI es una convención local: no hay conformidad con la ontología ELI, con ECLI, con Akoma Ntoso ni con LegalRuleML."
+preferred-citation:
+  type: dataset
+  title: "AR-LEKO-IUS 0.5.0. Ontología de la jurisprudencia argentina"
+  authors:
+    - alias: ar-leko
+  year: 2026
+  version: 0.5.0
+  url: "https://w3id.org/arleko/ius/0.5.0"
+  license: CC-BY-4.0
+references:
+  - type: dataset
+    title: "AR-LEKO"
+    url: "https://w3id.org/arleko"
+    notes: "Normas citadas: arleko:Norma, arleko:UnidadNormativa y arleko:Version."
+  - type: dataset
+    title: "AR-LEKO-PER"
+    url: "https://w3id.org/arleko/per"
+    notes: "La persona humana y la persona jurídica. La participación no es esa ficha."
+  - type: dataset
+    title: "AR-LEKO-JUR"
+    url: "https://w3id.org/arleko-jur"
+    notes: "Misma distinción entre caso del ministerio público y causa judicial, sin equivalencia de clases."

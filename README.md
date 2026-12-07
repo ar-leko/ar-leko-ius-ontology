@@ -364,7 +364,16 @@ Los individuos de un grafo no viven en el documento de la ontología. Quien publ
 
 `recurso` es `case`, `file`, `decision`, `text`, `organ` o `person`. La persona que ya tiene ficha en AR-LEKO-PER usa el IRI de esa ficha. Esta versión 0.5.0 no aloja esos individuos: el redirect de w3id sirve la ontología, los vocabularios, el territorio, las alineaciones y los módulos. Los cinco casos de prueba usan `https://example.org/arleko-ius/id/` para no acuñar un IRI que todavía no resuelve.
 
-La versión sigue en 0.5.0 y no está publicada. Un IRI que cambia de nombre queda con `owl:deprecated true` y, si es la misma clase o la misma propiedad, con `owl:equivalentClass` o `owl:equivalentProperty`. No se borra un IRI ya documentado. El registro de esta versión está en el comentario de la ontología.
+La versión sigue en 0.5.0. El redirect que la publica está en [`publication/w3id/ids/arleko/ius/`](publication/w3id/ids/arleko/ius/). El directorio padre `/arleko/` ya está en w3id y no captura `/ius/`. Un IRI que cambia de nombre queda con `owl:deprecated true` y, si es la misma clase o la misma propiedad, con `owl:equivalentClass` o `owl:equivalentProperty`. No se borra un IRI ya documentado. El registro de esta versión está en el comentario de la ontología.
+
+Para que `https://w3id.org/arleko/ius` resuelva:
+
+1. Publicar este repositorio en `main` y activar GitHub Pages desde la carpeta `docs/`.
+2. Crear la etiqueta git `0.5.0` sobre ese commit. El IRI de versión pide los archivos a jsDelivr con `@0.5.0`. El IRI sin versión sigue `main`.
+3. Copiar `publication/w3id/ids/arleko/ius/` a `ids/arleko/ius/` en un fork de <https://github.com/perma-id/w3id.org>.
+4. Abrir el pull request. El contacto del directorio es `ar-leko`.
+
+Hasta que ese pull request se fusione y la etiqueta exista, el IRI permanente todavía no responde.
 
 Las preguntas de competencia están en `tests/test_competency.py` y corren sobre `tests/data/cinco-fueros.ttl`: civil, penal federal, laboral, contencioso de la Ciudad y familia. Preguntan cuántas causas hay por fuero, qué resolución aplica una norma, qué resolución tiene texto reservado y texto público, si la muestra lleva identificación tributaria y qué órgano de la Ciudad no declara orden.
 

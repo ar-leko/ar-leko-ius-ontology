@@ -15,6 +15,73 @@
 @prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix eli:     <http://data.europa.eu/eli/ontology#> .
 
+# Declaraciones mínimas para OWL 2 DL. No importan los axiomas ajenos.
+# Dublin Core y las etiquetas SKOS quedan como propiedades de anotación.
+# skos:broader, skos:inScheme y las propiedades ORG, PROV y FOAF que se
+# especializan quedan como propiedades de objeto o de datos.
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
+dcterms:publisher a owl:AnnotationProperty .
+dcterms:created a owl:AnnotationProperty .
+dcterms:modified a owl:AnnotationProperty .
+dcterms:issued a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+dcterms:rights a owl:AnnotationProperty .
+dcterms:language a owl:AnnotationProperty .
+dcterms:subject a owl:AnnotationProperty .
+dcterms:identifier a owl:AnnotationProperty .
+dcterms:hasVersion a owl:AnnotationProperty .
+dcterms:bibliographicCitation a owl:AnnotationProperty .
+dcterms:conformsTo a owl:AnnotationProperty .
+dcterms:relation a owl:AnnotationProperty .
+dcterms:requires a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+dcterms:date a owl:AnnotationProperty .
+dcterms:LinguisticSystem a owl:Class .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+skos:prefLabel a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:note a owl:AnnotationProperty .
+skos:notation a owl:AnnotationProperty .
+skos:Concept a owl:Class .
+skos:ConceptScheme a owl:Class .
+skos:Collection a owl:Class .
+skos:broader a owl:ObjectProperty .
+skos:inScheme a owl:ObjectProperty .
+skos:exactMatch a owl:ObjectProperty .
+skos:related a owl:ObjectProperty .
+skos:member a owl:ObjectProperty .
+org:Organization a owl:Class .
+org:OrganizationalUnit a owl:Class .
+org:FormalOrganization a owl:Class .
+org:Role a owl:Class .
+org:Membership a owl:Class .
+org:subOrganizationOf a owl:ObjectProperty .
+org:unitOf a owl:ObjectProperty .
+org:member a owl:ObjectProperty .
+org:organization a owl:ObjectProperty .
+org:role a owl:ObjectProperty .
+prov:Entity a owl:Class .
+prov:Activity a owl:Class .
+prov:Agent a owl:Class .
+prov:wasDerivedFrom a owl:ObjectProperty .
+foaf:Agent a owl:Class .
+foaf:Person a owl:Class .
+foaf:name a owl:DatatypeProperty .
+adms:Identifier a owl:Class .
+eli:LegalResource a owl:Class .
+eli:LegalResourceSubdivision a owl:Class .
+eli:LegalExpression a owl:Class .
+arleko:Norma a owl:Class .
+arleko:UnidadNormativa a owl:Class .
+arleko:Version a owl:Class .
+xsd:date a rdfs:Datatype .
+xsd:gYear a rdfs:Datatype .
+xsd:duration a rdfs:Datatype .
+
 # =====================================================================
 # 0. ENCABEZADO DE LA ONTOLOGÍA
 # IRI de la ontología:     https://w3id.org/arleko/ius
@@ -58,6 +125,10 @@
     dcterms:relation <https://w3id.org/arleko> ,
         <https://w3id.org/arleko/per> ,
         <https://w3id.org/arleko-jur> ;
+    dcterms:requires <https://w3id.org/arleko> ,
+        <https://w3id.org/arleko/per> ,
+        <https://w3id.org/arleko-jur> ,
+        <http://data.europa.eu/eli/ontology> ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/es> ,
                     <http://id.loc.gov/vocabulary/iso639-1/en> ,
                     <http://id.loc.gov/vocabulary/iso639-1/pt> ,
@@ -82,11 +153,13 @@
                  <https://ar-leko.github.io/ar-leko-ius-ontology/llms-full.txt> ,
                  <https://github.com/ar-leko/ar-leko-ius-ontology> ,
                  <https://w3id.org/arleko> ,
+                 <https://w3id.org/arleko/per> ,
+                 <https://w3id.org/arleko-jur> ,
                  <http://www.w3.org/ns/org> , <http://www.w3.org/ns/prov-o-20130430> ,
                  <http://xmlns.com/foaf/spec/> , <http://www.w3.org/2004/02/skos/core> ,
                  <http://www.w3.org/ns/adms> , <http://purl.org/dc/terms/> ,
                  <http://data.europa.eu/eli/ontology> ;
-    skos:note "Política de idiomas: etiquetas y comentarios en @es, @en y @pt. El castellano es el idioma principal. Los nombres locales de clases y propiedades están en inglés. Dublin Core describe la ontología y, donde el rango coincide, las propiedades de la resolución. dcterms:conformsTo nombra solo vocabularios que esta ontología usa: OWL 2, Dublin Core, SKOS, ORG, PROV-O, FOAF, ADMS y AR-LEKO. citesELI e interpretsProvision toman clases ELI como rango y eso no es conformidad con la ontología ELI. El identificador de forma ECLI es una convención local. ius:aknElement solo guarda un nombre de elemento que existe en Akoma Ntoso 3.0. No hay LegalRuleML. Las alineaciones con AR-LEKO, AR-LEKO-PER y AR-LEKO-JUR están en alignments/arleko-ius-alignments.ttl."@es ;
+    skos:note "Política de idiomas: las etiquetas están en @es, @en y @pt. El castellano es el idioma principal. Los comentarios largos pueden estar solo en castellano. Los nombres locales de clases y propiedades están en inglés. Dublin Core describe la ontología. Las propiedades de los datos no son subpropiedades de Dublin Core ni de SKOS: esos vocabularios declaran propiedades de anotación, y una propiedad de datos u objeto no puede especializarlas dentro de OWL 2 DL. dcterms:requires nombra AR-LEKO, AR-LEKO-PER, AR-LEKO-JUR y la ontología ELI como referencias externas. No hay owl:imports. dcterms:conformsTo nombra solo vocabularios que esta ontología usa: OWL 2, Dublin Core, SKOS, ORG, PROV-O, FOAF, ADMS y AR-LEKO. citesELI e interpretsProvision toman clases ELI como rango y eso no es conformidad con la ontología ELI. El identificador de forma ECLI es una convención local, con el nombre ius:localEcliIdentifier. ius:aknElement solo guarda un nombre de elemento que existe en Akoma Ntoso 3.0 y no está en la clase general ius:Decision. No hay LegalRuleML. Las alineaciones con AR-LEKO, AR-LEKO-PER y AR-LEKO-JUR están en alignments/arleko-ius-alignments.ttl."@es ;
     rdfs:comment """AR-LEKO-IUS es una ontología OWL 2 de la jurisprudencia argentina.
 Describe el caso del ministerio público, la causa judicial, el expediente, la resolución
 y su anatomía, los órganos, las dependencias, los fueros y el territorio.
@@ -124,6 +197,11 @@ CAMBIOS v0.5.0:
 - Las materias se ven con el tesauro SAIJ, el CUIJ con la resolución de la Ciudad que lo define, el territorio con Wikidata y con el INDEC, y el portugués jurídico con URN:LEX, LexML y las tablas del CNJ. Ninguno de esos enlaces es un exactMatch inventado.
 - La matrícula es un identificador emitido por el colegio. taxId, la ocupación y el nombre quedan en la capa personal.
 - Los individuos de un grafo usan https://w3id.org/arleko/ius/id/{recurso}/{ISO-3166-2}/{año}/{clave}. Esta versión no los aloja.
+- La secretaría es unidad del sistema de justicia y dependencia. No es un órgano que resuelve. Quien adjudica es ius:AdjudicativeBody. El tribunal administrativo no es un órgano judicial.
+- ius:aknElement "judgment" queda en la sentencia, la interlocutoria, el plenario y la homologación. La clase general no lo lleva.
+- Las propiedades de datos y de objeto no especializan propiedades de anotación de Dublin Core ni de SKOS. El perfil es OWL 2 DL.
+- AR-LEKO, AR-LEKO-PER, AR-LEKO-JUR y la ontología ELI se requieren como referencias externas. No se importan.
+- La acordada puede no tener expediente. El nombre de la persona humana y su identificación tributaria van en propiedades propias de la capa personal. El nombre y el CUIT de la persona jurídica no.
 """@es .
 
 # Anotaciones de marcado
@@ -151,12 +229,17 @@ ius:ResolvingBody a owl:Class ;
     rdfs:comment "Órgano que dicta resoluciones sobre un caso o una materia, en cualquier instancia: tribunal, fiscalía, defensoría, mediación, arbitraje o autoridad administrativa."@es .
 ius:JusticeBody a owl:Class ;
     rdfs:label "Justice body"@en , "Órgano del sistema de justicia"@es , "Órgão do sistema de justiça"@pt ;
+    rdfs:subClassOf org:Organization ;
+    rdfs:comment "Unidad del sistema de justicia: tribunal, ministerio público, defensa o secretaría. No dicta resoluciones por el solo hecho de pertenecer al sistema. Quien adjudica es ius:AdjudicativeBody."@es .
+ius:AdjudicativeBody a owl:Class ;
+    rdfs:label "Adjudicative body"@en , "Órgano que adjudica"@es , "Órgão que adjudica"@pt ;
     rdfs:subClassOf ius:ResolvingBody ;
-    rdfs:comment "Órgano del sistema de justicia: tribunal, ministerio público fiscal, defensa o secretaría."@es .
+    rdfs:subClassOf ius:JusticeBody ;
+    rdfs:comment "Órgano del sistema de justicia que dicta una decisión vinculante en una causa. La secretaría no es esta clase."@es .
 ius:JudicialBody a owl:Class ;
     rdfs:label "Judicial body"@en , "Órgano jurisdiccional"@es , "Órgão judicial"@pt ;
-    rdfs:subClassOf ius:JusticeBody ;
-    rdfs:comment "Órgano que dicta una decisión vinculante en una causa."@es .
+    rdfs:subClassOf ius:AdjudicativeBody ;
+    rdfs:comment "Órgano del poder judicial que dicta una decisión vinculante en una causa. Un tribunal en sede administrativa no es esta clase."@es .
 ius:SingleJudgeCourt a owl:Class ;
     rdfs:label "Single-judge court"@en , "Juzgado unipersonal"@es , "Juízo singular"@pt ;
     rdfs:subClassOf ius:JudicialBody .
@@ -189,14 +272,18 @@ ius:PeaceCourt a owl:Class ;
     rdfs:subClassOf ius:JudicialBody .
 ius:AdministrativeTribunal a owl:Class ;
     rdfs:label "Administrative adjudicative tribunal"@en , "Tribunal administrativo"@es , "Tribunal administrativo"@pt ;
-    rdfs:subClassOf ius:JudicialBody ;
-    rdfs:comment "Tribunal que adjudica en sede administrativa, por ejemplo un tribunal fiscal. El fuero contencioso administrativo de un poder judicial sigue siendo función judicial."@es .
+    rdfs:subClassOf ius:AdministrativeAuthority ;
+    rdfs:comment "Tribunal que adjudica en sede administrativa, por ejemplo un tribunal fiscal. No es un órgano judicial. El fuero contencioso administrativo de un poder judicial sigue siendo ius:JudicialBody."@es .
 ius:PublicProsecutionOffice a owl:Class ;
     rdfs:label "Public prosecution office"@en , "Ministerio Público Fiscal"@es , "Ministério Público (acusação)"@pt ;
-    rdfs:subClassOf ius:JusticeBody .
+    rdfs:subClassOf ius:JusticeBody ;
+    rdfs:subClassOf ius:ResolvingBody ;
+    rdfs:comment "Fiscalía que dicta disposiciones. Es órgano del sistema de justicia y órgano que resuelve. No adjudica una causa como un tribunal."@es .
 ius:PublicDefenseOffice a owl:Class ;
     rdfs:label "Public defense office"@en , "Ministerio Público de la Defensa"@es , "Defensoria pública"@pt ;
-    rdfs:subClassOf ius:JusticeBody .
+    rdfs:subClassOf ius:JusticeBody ;
+    rdfs:subClassOf ius:ResolvingBody ;
+    rdfs:comment "Defensoría que dicta resoluciones propias. No es un tribunal."@es .
 ius:CourtDependency a owl:Class ;
     rdfs:label "Court dependency"@en , "Dependencia"@es , "Dependência"@pt ;
     rdfs:subClassOf org:OrganizationalUnit ;
@@ -206,7 +293,7 @@ ius:CourtRegistry a owl:Class ;
     rdfs:subClassOf ius:CourtDependency ;
     rdfs:subClassOf ius:JusticeBody ;
     rdfs:subClassOf org:OrganizationalUnit ;
-    rdfs:comment "Secretaría del juzgado o del tribunal. También es dependencia. Que además sea órgano del sistema de justicia no la convierte por sí sola en el tribunal que sentencia."@es .
+    rdfs:comment "Secretaría del juzgado o del tribunal. Es dependencia y unidad del sistema de justicia. No es ius:ResolvingBody: no dicta la sentencia por ser secretaría."@es .
 ius:AdministrativeAuthority a owl:Class ;
     rdfs:label "Administrative authority"@en , "Autoridad administrativa"@es , "Autoridade administrativa"@pt ;
     rdfs:subClassOf ius:ResolvingBody ;
@@ -427,15 +514,19 @@ ius:ConcurrenceType a owl:Class ;
 ius:ProceduralEvent a owl:Class ;
     rdfs:label "Procedural event"@en , "Acto procesal"@es , "Ato processual"@pt ;
     rdfs:subClassOf prov:Activity .
+ius:Anonymizable a owl:Class ;
+    rdfs:label "Anonymizable resource"@en , "Recurso anonimizable"@es , "Recurso anonimizável"@pt ;
+    rdfs:comment "Recurso cuya circulación puede omitir el nombre. Lo son la participación y el texto de la resolución. ius:isAnonymized se afirma en esta clase, no en el acto de resolver."@es .
 ius:Decision a owl:Class ;
     rdfs:label "Decision (resolution)"@en , "Resolución"@es , "Decisão (resolução)"@pt ;
     rdfs:subClassOf ius:ProceduralEvent ;
-    ius:aknElement "judgment" ;
-    rdfs:comment "Acto de resolver: quién decide, cuándo y con qué resultado. No es el texto. El original, el anonimizado y cada idioma o formato son ius:DecisionText. El identificador de forma ECLI identifica el acto, no cada texto."@es ;
+    rdfs:comment "Acto de resolver: quién decide, cuándo y con qué resultado. No es el texto. El original, el anonimizado y cada idioma o formato son ius:DecisionText. No toda resolución es una sentencia: ius:aknElement judgment queda en la sentencia, la interlocutoria, el plenario y la homologación. El identificador local de forma ECLI identifica el acto, no cada texto. Una acordada puede no tener expediente."@es ;
     owl:disjointWith ius:DecisionText .
 ius:DecisionText a owl:Class ;
     rdfs:label "Decision text"@en , "Texto de la resolución"@es , "Texto da decisão"@pt ;
-    rdfs:comment "Expresión del acto, en la lógica FRBR que usan Akoma Ntoso para la expresión y ELI para LegalExpression. Una resolución puede tener el texto original y el anonimizado, en más de un idioma, versión o formato. No es una descripción ELI ni una serialización AKN."@es ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:subClassOf ius:Anonymizable ;
+    rdfs:comment "Expresión del acto, en la lógica FRBR que usan Akoma Ntoso para la expresión y ELI para LegalExpression. Una resolución puede tener el texto original y el anonimizado, en más de un idioma, versión o formato. No es una descripción ELI ni una serialización AKN. Su publicación es ius:textPublishedAs."@es ;
     rdfs:seeAlso eli:LegalExpression .
 ius:FinalJudgment a owl:Class ;
     rdfs:label "Final judgment"@en , "Sentencia definitiva"@es , "Sentença ou acórdão definitivo"@pt ;
@@ -454,7 +545,7 @@ ius:CourtAdministrativeRule a owl:Class ;
     rdfs:label "Administrative resolution of a court (acordada)"@en , "Acordada"@es , "Resolução administrativa do tribunal"@pt ;
     rdfs:subClassOf ius:Decision ;
     ius:aknElement "doc" ;
-    rdfs:comment "Akoma Ntoso 3 no tiene un elemento para la acordada. El documento que no es act, bill ni judgment es doc."@es .
+    rdfs:comment "Acordada del tribunal. Puede existir sin un expediente de causa. Akoma Ntoso 3 no tiene un elemento para ella: el documento que no es act, bill ni judgment es doc."@es .
 ius:ProceduralOrder a owl:Class ;
     rdfs:label "Procedural order (proveído, decreto)"@en , "Providencia o proveído simple"@es , "Despacho de mero expediente"@pt ;
     rdfs:subClassOf ius:Decision ;
@@ -475,10 +566,12 @@ ius:ProsecutorialResolution a owl:Class ;
     rdfs:comment "Akoma Ntoso 3 no tiene un elemento prosecutorialAct. La disposición fiscal, si se marca, es un doc."@es .
 ius:DefenseOfficeResolution a owl:Class ;
     rdfs:label "Public defense office resolution"@en , "Resolución de la defensoría"@es , "Resolução da defensoria pública"@pt ;
-    rdfs:subClassOf ius:Decision .
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "doc" .
 ius:OmbudsmanResolution a owl:Class ;
     rdfs:label "Ombudsman resolution or recommendation"@en , "Resolución o recomendación de la Defensoría del Pueblo"@es , "Resolução ou recomendação da ouvidoria"@pt ;
-    rdfs:subClassOf ius:Decision .
+    rdfs:subClassOf ius:Decision ;
+    ius:aknElement "doc" .
 ius:HomologationDecision a owl:Class ;
     rdfs:label "Homologation decision"@en , "Resolución homologatoria"@es , "Decisão de homologação"@pt ;
     rdfs:subClassOf ius:Decision ;
@@ -689,7 +782,8 @@ ius:Appointment a owl:Class ;
 ius:Participation a owl:Class ;
     rdfs:label "Case participation"@en , "Participación en la causa"@es , "Participação no processo"@pt ;
     rdfs:subClassOf prov:Entity ;
-    rdfs:comment "Intervención en un caso o en una causa. El rol está en ius:participantRole. La persona es ius:NaturalPerson o ius:LegalEntity, la misma de AR-LEKO-PER. Esta intervención no es esa ficha y no la crea."@es .
+    rdfs:subClassOf ius:Anonymizable ;
+    rdfs:comment "Intervención en un caso o en una causa. El rol está en ius:participantRole. La persona es ius:NaturalPerson o ius:LegalEntity, la misma de AR-LEKO-PER. Esta intervención no es esa ficha y no la crea. Si está anonimizada, ius:isAnonymized se afirma aquí y no en la persona."@es .
 ius:OrganDesignation a owl:Class ;
     rdfs:label "Organ name in force"@en , "Denominación del órgano"@es , "Denominação do órgão"@pt ;
     rdfs:comment "Nombre con el que un órgano se conoció durante un período. El cambio de nombre no crea otro órgano."@es .
@@ -769,8 +863,9 @@ ius:reviewsBody a owl:ObjectProperty ;
     rdfs:range ius:ResolvingBody .
 ius:locatedIn a owl:ObjectProperty ;
     rdfs:label "located in"@en , "ubicado en"@es , "localizado em"@pt ;
+    rdfs:comment "Sede del órgano: provincia, ciudad autónoma, departamento judicial, división local o localidad. La forma exige una ius:TerritorialUnit."@es ;
     rdfs:domain ius:ResolvingBody ;
-    rdfs:range ius:Locality .
+    rdfs:range ius:TerritorialUnit .
 ius:judicialDistrict a owl:ObjectProperty ;
     rdfs:label "judicial district"@en , "departamento judicial"@es , "distrito judicial"@pt ;
     rdfs:domain ius:ResolvingBody ;
@@ -791,7 +886,8 @@ ius:bodyName a owl:DatatypeProperty ;
     rdfs:label "body name"@en , "nombre del órgano"@es , "nome do órgão"@pt ;
     rdfs:domain ius:ResolvingBody ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf skos:prefLabel .
+    rdfs:seeAlso skos:prefLabel ;
+    rdfs:comment "Nombre del órgano. No es subpropiedad de skos:prefLabel: esa propiedad de SKOS es de anotación."@es .
 ius:bodyNumber a owl:DatatypeProperty ;
     rdfs:label "body number"@en , "número del órgano"@es , "número do órgão"@pt ;
     rdfs:domain ius:ResolvingBody ;
@@ -816,12 +912,19 @@ ius:geographicCode a owl:DatatypeProperty ;
     rdfs:domain ius:TerritorialUnit ;
     rdfs:range xsd:string ;
     rdfs:seeAlso <https://www.indec.gob.ar/> , <https://www.datos.gob.ar/dataset/codigos-geograficos-del-indec-20221> .
-ius:ecliCourtCode a owl:DatatypeProperty ;
-    rdfs:label "court code"@en , "código de tribunal"@es , "código do tribunal"@pt ;
-    rdfs:comment "Código corto del órgano para el identificador de forma ECLI, por ejemplo CSJN o SCBA. No es un código de tribunal del European Case Law Identifier: la Argentina no tiene un código de país ECLI registrado."@es ;
+ius:localCourtCode a owl:DatatypeProperty ;
+    rdfs:label "local court code"@en , "código local de tribunal"@es , "código local do tribunal"@pt ;
+    rdfs:comment "Código corto del órgano para ius:localEcliIdentifier, por ejemplo CSJN o SCBA. No es un código de tribunal del European Case Law Identifier."@es ;
     rdfs:domain ius:ResolvingBody ;
     rdfs:range xsd:string ;
     rdfs:seeAlso <https://e-justice.europa.eu/ecli> .
+ius:ecliCourtCode a owl:DatatypeProperty ;
+    owl:equivalentProperty ius:localCourtCode ;
+    owl:deprecated true ;
+    rdfs:label "court code"@en , "código de tribunal"@es , "código do tribunal"@pt ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:localCourtCode."@es ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range xsd:string .
 
 #################################################################
 # Properties: case and file
@@ -906,22 +1009,22 @@ ius:casoOrigen a owl:ObjectProperty ;
     rdfs:comment "IRI en desuso. El nombre vigente es ius:originatingProsecutionCase."@es .
 ius:hasConfidentiality a owl:ObjectProperty ;
     rdfs:label "confidentiality level"@en , "nivel de confidencialidad"@es , "nível de sigilo"@pt ;
-    rdfs:domain ius:Case ;
+    rdfs:comment "Nivel de reserva de un caso, una causa, un expediente, una resolución, un texto o una participación. No tiene dominio único: la forma enumera esas clases."@es ;
     rdfs:range ius:ConfidentialityLevel .
 ius:hasProtection a owl:ObjectProperty ;
     rdfs:label "has protection category"@en , "tiene categoría de protección"@es , "tem categoria de proteção"@pt ;
-    rdfs:comment "Categoría de protección de un caso, una causa o una participación."@es ;
+    rdfs:comment "Categoría de protección de un caso, una causa o una participación. La forma admite el caso, la causa y la participación."@es ;
     rdfs:range ius:ProtectionCategory .
 ius:hasSubject a owl:ObjectProperty ;
     rdfs:label "has subject matter"@en , "tiene materia"@es , "tem assunto"@pt ;
-    rdfs:comment "Materia de un caso, una causa o una resolución."@es ;
+    rdfs:comment "Materia de un caso, una causa, un expediente o una resolución. No es subpropiedad de dcterms:subject."@es ;
     rdfs:range ius:SubjectMatter ;
-    rdfs:subPropertyOf dcterms:subject .
+    rdfs:seeAlso dcterms:subject .
 ius:caseCaption a owl:DatatypeProperty ;
     rdfs:label "case caption"@en , "carátula"@es , "título do processo (carátula)"@pt ;
     rdfs:domain ius:Case ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf dcterms:title .
+    rdfs:seeAlso dcterms:title .
 ius:caseYear a owl:DatatypeProperty ;
     rdfs:label "case year"@en , "año de la causa"@es , "ano do processo"@pt ;
     rdfs:domain ius:CaseFile ;
@@ -930,12 +1033,12 @@ ius:filingDate a owl:DatatypeProperty ;
     rdfs:label "filing date"@en , "fecha de inicio"@es , "data de ajuizamento"@pt ;
     rdfs:domain ius:CaseFile ;
     rdfs:range xsd:date ;
-    rdfs:subPropertyOf dcterms:date .
+    rdfs:seeAlso dcterms:date .
 ius:factsDate a owl:DatatypeProperty ;
     rdfs:label "date of the facts"@en , "fecha de los hechos"@es , "data dos fatos"@pt ;
     rdfs:domain ius:Case ;
     rdfs:range xsd:date ;
-    rdfs:subPropertyOf dcterms:date .
+    rdfs:seeAlso dcterms:date .
 ius:keyword a owl:DatatypeProperty ;
     rdfs:label "keyword"@en , "voz o palabra clave"@es , "palavra-chave"@pt ;
     rdfs:comment "Atajo literal de la materia de un caso, una causa o una resolución. La forma Dublin Core con concepto es ius:hasSubject."@es ;
@@ -952,7 +1055,7 @@ ius:hasIdentifier a owl:ObjectProperty ;
     rdfs:range ius:Identifier .
 ius:previousIdentifier a owl:ObjectProperty ;
     rdfs:label "has previous identifier"@en , "tiene identificador previo"@es , "tem identificador anterior"@pt ;
-    rdfs:comment "Identificador anterior de un caso, una causa o un expediente."@es ;
+    rdfs:comment "Otro número que tuvo el mismo caso, la misma causa o el mismo expediente. No dice que un identificador haya sido reemplazado por otro: eso es ius:supersedesIdentifier."@es ;
     rdfs:range ius:Identifier ;
     rdfs:subPropertyOf ius:hasIdentifier .
 ius:identifierScheme a owl:ObjectProperty ;
@@ -964,18 +1067,33 @@ ius:identifierStatus a owl:ObjectProperty ;
     rdfs:domain ius:Identifier ;
     rdfs:range ius:IdentifierStatus .
 ius:identifierIssuer a owl:ObjectProperty ;
-    rdfs:label "issued by body"@en , "emitido por el órgano"@es , "emitido pelo órgão"@pt ;
+    rdfs:label "issued by organization"@en , "emitido por"@es , "emitido por"@pt ;
+    rdfs:comment "Organización que emite el identificador: un órgano que resuelve, un colegio, una publicación u otro organismo. ius:issuedByCourt e ius:issuedByCollege precisan el emisor."@es ;
+    rdfs:domain ius:Identifier ;
+    rdfs:range org:Organization .
+ius:issuedByCourt a owl:ObjectProperty ;
+    rdfs:label "issued by resolving body"@en , "emitido por el órgano que resuelve"@es , "emitido pelo órgão que decide"@pt ;
+    rdfs:comment "El identificador lo emite un órgano que resuelve."@es ;
+    rdfs:subPropertyOf ius:identifierIssuer ;
     rdfs:domain ius:Identifier ;
     rdfs:range ius:ResolvingBody .
 ius:supersedesIdentifier a owl:ObjectProperty ;
     rdfs:label "supersedes identifier"@en , "reemplaza al identificador"@es , "substitui o identificador"@pt ;
+    rdfs:comment "Este identificador reemplaza a otro. No es el número anterior del expediente: ese es ius:previousIdentifier."@es ;
     rdfs:domain ius:Identifier ;
-    rdfs:range ius:Identifier .
+    rdfs:range ius:Identifier ;
+    owl:inverseOf ius:supersededBy .
+ius:supersededBy a owl:ObjectProperty ;
+    rdfs:label "superseded by identifier"@en , "reemplazado por el identificador"@es , "substituído pelo identificador"@pt ;
+    rdfs:comment "Identificador que reemplaza a este."@es ;
+    rdfs:domain ius:Identifier ;
+    rdfs:range ius:Identifier ;
+    owl:inverseOf ius:supersedesIdentifier .
 ius:identifierValue a owl:DatatypeProperty ;
     rdfs:label "identifier value"@en , "valor del identificador"@es , "valor do identificador"@pt ;
     rdfs:domain ius:Identifier ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf skos:notation , dcterms:identifier .
+    rdfs:seeAlso skos:notation , dcterms:identifier .
 ius:validFrom a owl:DatatypeProperty ;
     rdfs:label "valid from"@en , "válido desde"@es , "válido desde"@pt ;
     rdfs:comment "Inicio de vigencia de un identificador, una designación, una participación, un órgano o una denominación del órgano."@es ;
@@ -1056,13 +1174,24 @@ ius:opinionType a owl:ObjectProperty ;
     rdfs:range ius:OpinionType .
 ius:authoredBy a owl:ObjectProperty ;
     rdfs:label "authored by"@en , "redactado por"@es , "redigido por"@pt ;
-    rdfs:comment "La persona que redacta el voto. No afirma que sea de la clase en desuso ius:Judge."@es ;
+    rdfs:comment "Atajo a la persona que redacta el voto. El rol queda en la participación: ius:opinionByParticipation. No afirma que la persona sea de la clase en desuso ius:Judge."@es ;
     rdfs:domain ius:JudicialOpinion ;
     rdfs:range ius:NaturalPerson .
+ius:opinionByParticipation a owl:ObjectProperty ;
+    rdfs:label "opinion by participation"@en , "voto de la participación"@es , "voto da participação"@pt ;
+    rdfs:comment "Participación en la resolución de quien emite el voto. El rol de esa intervención es ius:decisionRole."@es ;
+    rdfs:domain ius:JudicialOpinion ;
+    rdfs:range ius:DecisionParticipation .
 ius:hasDecisionParticipation a owl:ObjectProperty ;
     rdfs:label "has participation in the decision"@en , "tiene participación en la resolución"@es , "tem participação na decisão"@pt ;
     rdfs:domain ius:Decision ;
-    rdfs:range ius:DecisionParticipation .
+    rdfs:range ius:DecisionParticipation ;
+    owl:inverseOf ius:participationInDecision .
+ius:participationInDecision a owl:ObjectProperty ;
+    rdfs:label "participation in the decision"@en , "participación en la resolución"@es , "participação na decisão"@pt ;
+    rdfs:domain ius:DecisionParticipation ;
+    rdfs:range ius:Decision ;
+    owl:inverseOf ius:hasDecisionParticipation .
 ius:judge a owl:ObjectProperty ;
     owl:deprecated true ;
     rdfs:label "judge"@en , "juez"@es , "juiz"@pt ;
@@ -1091,7 +1220,7 @@ ius:imposesSanction a owl:ObjectProperty ;
     rdfs:range ius:Sanction .
 ius:decisionDate a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "decision date"@en , "fecha de la resolución"@es , "data da decisão"@pt ;
-    rdfs:comment "Fecha del acto de resolver. Especializa ius:eventDate, y por esa propiedad es también dcterms:date."@es ;
+    rdfs:comment "Fecha del acto de resolver. Especializa ius:eventDate. Puede repetirse como dcterms:date, pero no es subpropiedad de esa anotación."@es ;
     rdfs:domain ius:Decision ;
     rdfs:range xsd:date ;
     rdfs:subPropertyOf ius:eventDate .
@@ -1099,17 +1228,17 @@ ius:eventDate a owl:DatatypeProperty ;
     rdfs:label "event date"@en , "fecha del acto"@es , "data do ato"@pt ;
     rdfs:domain ius:ProceduralEvent ;
     rdfs:range xsd:date ;
-    rdfs:subPropertyOf dcterms:date .
+    rdfs:seeAlso dcterms:date .
 ius:notificationDate a owl:DatatypeProperty ;
     rdfs:label "notification date"@en , "fecha de notificación"@es , "data da intimação"@pt ;
     rdfs:domain ius:Decision ;
     rdfs:range xsd:date ;
-    rdfs:subPropertyOf dcterms:date .
+    rdfs:seeAlso dcterms:date .
 ius:becameFinalDate a owl:DatatypeProperty ;
     rdfs:label "date became final"@en , "fecha de firmeza"@es , "data do trânsito em julgado"@pt ;
     rdfs:domain ius:Decision ;
     rdfs:range xsd:date ;
-    rdfs:subPropertyOf dcterms:date .
+    rdfs:seeAlso dcterms:date .
 ius:isUnanimous a owl:DatatypeProperty ;
     rdfs:label "is unanimous"@en , "es unánime"@es , "é unânime"@pt ;
     rdfs:domain ius:Decision ;
@@ -1155,7 +1284,8 @@ ius:decisionType a owl:ObjectProperty ;
     rdfs:range ius:DecisionType .
 ius:remedyType a owl:ObjectProperty ;
     rdfs:label "remedy type"@en , "tipo de recurso"@es , "tipo de recurso"@pt ;
-    rdfs:domain ius:Decision ;
+    rdfs:comment "Tipo del recurso. El recurso es ius:Appeal, no la resolución que lo decide. El estándar de revisión de esa resolución sigue en ius:reviewStandard."@es ;
+    rdfs:domain ius:Appeal ;
     rdfs:range ius:RemedyType .
 ius:reviewStandard a owl:ObjectProperty ;
     rdfs:label "review standard"@en , "estándar de revisión"@es , "padrão de revisão"@pt ;
@@ -1166,7 +1296,9 @@ ius:bindingEffect a owl:ObjectProperty ;
     rdfs:domain ius:Holding ;
     rdfs:range ius:BindingEffect .
 ius:holdingIsBinding a owl:DatatypeProperty ;
+    owl:deprecated true ;
     rdfs:label "holding is binding"@en , "doctrina vinculante"@es , "tese vinculante"@pt ;
+    rdfs:comment "IRI en desuso. El efecto de la doctrina es ius:bindingEffect."@es ;
     rdfs:domain ius:Holding ;
     rdfs:range xsd:boolean .
 ius:hasReasoningParagraph a owl:ObjectProperty ;
@@ -1225,20 +1357,26 @@ ius:expressedIn a owl:ObjectProperty ;
     rdfs:comment "Idioma Dublin Core de una expresión de la resolución. El objeto es un recurso de lengua, por ejemplo Lexvo o Library of Congress. ius:decisionLanguage es el atajo literal."@es ;
     rdfs:domain ius:DecisionText ;
     rdfs:range dcterms:LinguisticSystem ;
-    rdfs:subPropertyOf dcterms:language .
+    rdfs:seeAlso dcterms:language .
 ius:preferredCitation a owl:DatatypeProperty ;
     rdfs:label "preferred citation"@en , "cita preferida"@es , "citação preferida"@pt ;
     rdfs:comment "Cita legible de la resolución, por ejemplo Fallos 345:1234."@es ;
     rdfs:domain ius:Decision ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf dcterms:bibliographicCitation .
-ius:ecliIdentifier a owl:DatatypeProperty ;
-    rdfs:label "ECLI-shaped identifier"@en , "identificador de forma ECLI"@es , "identificador em forma de ECLI"@pt ;
-    rdfs:comment "Convención local que copia la sintaxis del European Case Law Identifier: ECLI:AR:[código de tribunal]:[año]:[id], por ejemplo ECLI:AR:CSJN:2024:12345. Identifica el acto, no cada texto: el original y el anonimizado comparten este literal. ECLI es un esquema de la Unión Europea. AR no es un código de país registrado, así que este literal no es un ECLI. El código de tribunal va en ius:ecliCourtCode."@es ;
+    rdfs:seeAlso dcterms:bibliographicCitation .
+ius:localEcliIdentifier a owl:DatatypeProperty ;
+    rdfs:label "local ECLI-shaped identifier"@en , "identificador local de forma ECLI"@es , "identificador local em forma de ECLI"@pt ;
+    rdfs:comment "Convención local que copia la sintaxis del European Case Law Identifier: ECLI:AR:[código de tribunal]:[año]:[id], por ejemplo ECLI:AR:CSJN:2024:12345. Identifica el acto, no cada texto. AR no es un código de país registrado, así que este literal no es un ECLI. El código de tribunal va en ius:localCourtCode."@es ;
     rdfs:domain ius:Decision ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf dcterms:identifier ;
-    rdfs:seeAlso <https://e-justice.europa.eu/ecli> .
+    rdfs:seeAlso dcterms:identifier , <https://e-justice.europa.eu/ecli> .
+ius:ecliIdentifier a owl:DatatypeProperty ;
+    owl:equivalentProperty ius:localEcliIdentifier ;
+    owl:deprecated true ;
+    rdfs:label "ECLI-shaped identifier"@en , "identificador de forma ECLI"@es , "identificador em forma de ECLI"@pt ;
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:localEcliIdentifier. El literal no es un ECLI."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:string .
 
 #################################################################
 # Properties: participation and agents
@@ -1285,11 +1423,23 @@ ius:appointmentRole a owl:ObjectProperty ;
     rdfs:subPropertyOf org:role .
 ius:displayName a owl:DatatypeProperty ;
     rdfs:label "display name"@en , "nombre"@es , "nome"@pt ;
-    rdfs:comment "Nombre de la persona en la capa personal. En la capa pública se usa ius:anonymizedLabel."@es ;
+    rdfs:comment "Nombre de un agente, sin capa de circulación. El de la persona humana es ius:personDisplayName y queda en la capa personal. El de la persona jurídica es ius:entityName y suele ser público."@es ;
     rdfs:domain ius:Agent ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf foaf:name ;
+    rdfs:subPropertyOf foaf:name .
+ius:personDisplayName a owl:DatatypeProperty ;
+    rdfs:label "person display name"@en , "nombre de la persona"@es , "nome da pessoa"@pt ;
+    rdfs:comment "Nombre de la persona humana. Queda en la capa personal. En la capa pública se usa ius:anonymizedLabel."@es ;
+    rdfs:subPropertyOf ius:displayName ;
+    rdfs:domain ius:NaturalPerson ;
+    rdfs:range xsd:string ;
     ius:disclosureLayer iusv:layer_Personal .
+ius:entityName a owl:DatatypeProperty ;
+    rdfs:label "entity name"@en , "nombre de la persona jurídica"@es , "nome da pessoa jurídica"@pt ;
+    rdfs:comment "Nombre de la persona jurídica o del ente. No lleva la capa personal: suele circular en público."@es ;
+    rdfs:subPropertyOf ius:displayName ;
+    rdfs:domain ius:LegalEntity ;
+    rdfs:range xsd:string .
 ius:anonymizedLabel a owl:DatatypeProperty ;
     rdfs:label "anonymized label"@en , "etiqueta anonimizada"@es , "rótulo anonimizado"@pt ;
     rdfs:comment "Rótulo de la capa pública cuando la participación está anonimizada. No reconstruye el nombre."@es ;
@@ -1298,7 +1448,8 @@ ius:anonymizedLabel a owl:DatatypeProperty ;
     ius:disclosureLayer iusv:layer_Public .
 ius:isAnonymized a owl:DatatypeProperty ;
     rdfs:label "is anonymized"@en , "está anonimizado"@es , "é anonimizado"@pt ;
-    rdfs:comment "En una participación, la etiqueta no muestra el nombre. En un texto de la resolución, esa expresión es la versión anonimizada y no reemplaza al original."@es ;
+    rdfs:comment "Se afirma en un ius:Anonymizable. En una participación, la etiqueta no muestra el nombre. En un texto, esa expresión es la versión anonimizada y no reemplaza al original. No se afirma en el acto de resolver."@es ;
+    rdfs:domain ius:Anonymizable ;
     rdfs:range xsd:boolean .
 ius:legalForm a owl:DatatypeProperty ;
     rdfs:label "legal form"@en , "forma jurídica"@es , "forma jurídica"@pt ;
@@ -1306,10 +1457,23 @@ ius:legalForm a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 ius:taxId a owl:DatatypeProperty ;
     rdfs:label "tax identifier"@en , "identificación tributaria"@es , "identificação fiscal"@pt ;
-    rdfs:comment "Atajo de la capa personal. El identificador fiscal estructurado es el de AR-LEKO-PER (fiscal:hasTaxIdentifier). No viaja en el grafo público."@es ;
+    rdfs:comment "Atajo de identificación tributaria de un agente. El de la persona humana es ius:personTaxId y queda en la capa personal. El CUIT de una persona jurídica es ius:entityTaxId y suele ser público. El identificador fiscal estructurado es el de AR-LEKO-PER (fiscal:hasTaxIdentifier)."@es ;
     rdfs:domain ius:Agent ;
     rdfs:range xsd:string ;
+    rdfs:seeAlso <https://w3id.org/arleko/per> .
+ius:personTaxId a owl:DatatypeProperty ;
+    rdfs:label "person tax identifier"@en , "identificación tributaria de la persona"@es , "identificação fiscal da pessoa"@pt ;
+    rdfs:comment "CUIL o CUIT de la persona humana. Queda en la capa personal y no viaja en una participación anonimizada."@es ;
+    rdfs:subPropertyOf ius:taxId ;
+    rdfs:domain ius:NaturalPerson ;
+    rdfs:range xsd:string ;
     ius:disclosureLayer iusv:layer_Personal .
+ius:entityTaxId a owl:DatatypeProperty ;
+    rdfs:label "entity tax identifier"@en , "CUIT de la persona jurídica"@es , "identificação fiscal da pessoa jurídica"@pt ;
+    rdfs:comment "CUIT de la persona jurídica. No lleva la capa personal."@es ;
+    rdfs:subPropertyOf ius:taxId ;
+    rdfs:domain ius:LegalEntity ;
+    rdfs:range xsd:string .
 ius:registrationNumber a owl:DatatypeProperty ;
     owl:deprecated true ;
     rdfs:label "professional registration number"@en , "matrícula profesional"@es , "número de registro profissional"@pt ;
@@ -1329,7 +1493,8 @@ ius:occupation a owl:DatatypeProperty ;
     ius:disclosureLayer iusv:layer_Personal .
 ius:issuedByCollege a owl:ObjectProperty ;
     rdfs:label "issued by college"@en , "emitida por el colegio"@es , "emitida pelo conselho"@pt ;
-    rdfs:comment "Colegio que emite la matrícula. No es ius:identifierIssuer, reservado al órgano que resuelve."@es ;
+    rdfs:comment "Colegio que emite la matrícula. Especializa ius:identifierIssuer."@es ;
+    rdfs:subPropertyOf ius:identifierIssuer ;
     rdfs:domain ius:ProfessionalRegistration ;
     rdfs:range ius:ProfessionalCollege .
 ius:position a owl:DatatypeProperty ;
@@ -1369,8 +1534,9 @@ ius:offenseCategory a owl:ObjectProperty ;
     rdfs:label "offense category"@en , "categoría de la infracción"@es , "categoria da infração"@pt ;
     rdfs:domain ius:Charge ;
     rdfs:range ius:OffenseCategory .
-ius:concurrentWith a owl:ObjectProperty ;
+ius:concurrentWith a owl:ObjectProperty , owl:SymmetricProperty ;
     rdfs:label "concurrent with charge"@en , "en concurso con"@es , "em concurso com"@pt ;
+    rdfs:comment "Si una imputación está en concurso con otra, la relación vale en los dos sentidos."@es ;
     rdfs:domain ius:Charge ;
     rdfs:range ius:Charge .
 ius:concurrenceType a owl:ObjectProperty ;
@@ -1435,7 +1601,7 @@ ius:evidenceOfParticipation a owl:ObjectProperty ;
     rdfs:range ius:Participation .
 ius:deadlineOf a owl:ObjectProperty ;
     rdfs:label "deadline of"@en , "plazo de"@es , "prazo de"@pt ;
-    rdfs:comment "El plazo es de un caso, de una causa o de un expediente."@es ;
+    rdfs:comment "El plazo es de un caso, de una causa o de un expediente. La forma admite ius:Case o ius:CaseFile."@es ;
     rdfs:domain ius:ProceduralDeadline .
 ius:deadlineType a owl:ObjectProperty ;
     rdfs:label "deadline type"@en , "tipo de plazo"@es , "tipo de prazo"@pt ;
@@ -1539,13 +1705,20 @@ ius:holdingText a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 ius:publishedAs a owl:ObjectProperty ;
     rdfs:label "published as"@en , "publicada como"@es , "publicado como"@pt ;
+    rdfs:comment "Publicación del acto. La de una expresión es ius:textPublishedAs."@es ;
     rdfs:domain ius:Decision ;
+    rdfs:range ius:Publication .
+ius:textPublishedAs a owl:ObjectProperty ;
+    rdfs:label "text published as"@en , "texto publicado como"@es , "texto publicado como"@pt ;
+    rdfs:comment "Publicación de una expresión del acto. No reemplaza a ius:publishedAs."@es ;
+    rdfs:domain ius:DecisionText ;
     rdfs:range ius:Publication .
 ius:derivedFromSource a owl:ObjectProperty ;
     rdfs:label "derived from source"@en , "derivado de la fuente"@es , "derivado da fonte"@pt ;
-    rdfs:comment "Fuente de la que se toma una resolución o un expediente. El objeto es un prov:Entity. Si esa fuente es una publicación de esta ontología, se tipa además ius:Publication."@es ;
+    rdfs:comment "Fuente de la que se toma una resolución o un expediente. El objeto es un prov:Entity. Si esa fuente es una publicación de esta ontología, se tipa además ius:Publication. No es subpropiedad de dcterms:source."@es ;
     rdfs:range prov:Entity ;
-    rdfs:subPropertyOf prov:wasDerivedFrom , dcterms:source .
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:seeAlso dcterms:source .
 ius:sourceName a owl:DatatypeProperty ;
     rdfs:label "source name"@en , "nombre de la fuente"@es , "nome da fonte"@pt ;
     rdfs:domain ius:Publication ;
@@ -1562,10 +1735,10 @@ ius:publicationDate a owl:DatatypeProperty ;
     rdfs:label "publication date"@en , "fecha de publicación"@es , "data de publicação"@pt ;
     rdfs:domain ius:Publication ;
     rdfs:range xsd:date ;
-    rdfs:subPropertyOf dcterms:date .
+    rdfs:seeAlso dcterms:date .
 ius:sourceURL a owl:DatatypeProperty ;
     rdfs:label "source URL"@en , "URL de la fuente"@es , "URL da fonte"@pt ;
-    rdfs:comment "Atajo literal. La fuente como recurso es ius:derivedFromSource, subpropiedad de dcterms:source."@es ;
+    rdfs:comment "Atajo literal. La fuente como recurso es ius:derivedFromSource."@es ;
     rdfs:domain ius:Publication ;
     rdfs:range xsd:anyURI ;
     rdfs:seeAlso dcterms:source .
@@ -1584,9 +1757,9 @@ ius:governmentLevel a owl:ObjectProperty ;
     rdfs:comment "Nivel del órgano. Un tribunal con asiento en una provincia puede ser de nivel nacional si integra la justicia federal o la nacional."@es ;
     rdfs:domain ius:ResolvingBody ;
     rdfs:range ius:GovernmentLevel .
-ius:adjudicativeFunction a owl:ObjectProperty , owl:FunctionalProperty ;
+ius:adjudicativeFunction a owl:ObjectProperty ;
     rdfs:label "adjudicative function"@en , "función adjudicativa"@es , "função adjudicatória"@pt ;
-    rdfs:comment "Función con la que el órgano adjudica. El fuero de la causa es ius:hasSubjectMatterJurisdiction y no se deduce de esta propiedad."@es ;
+    rdfs:comment "Función con la que el órgano adjudica. Puede haber más de una. El fuero de la causa es ius:hasSubjectMatterJurisdiction y no se deduce de esta propiedad."@es ;
     rdfs:domain ius:ResolvingBody ;
     rdfs:range ius:AdjudicativeFunction .
 ius:homologatedBy a owl:ObjectProperty ;
@@ -3010,3 +3183,1766 @@ iusv:div_Commune a ius:LocalDivisionType , skos:Concept ;
     skos:inScheme iusv:LocalDivisionTypeScheme ;
     skos:prefLabel "Commune"@en , "Comuna"@es , "Comuna"@pt ;
     rdfs:comment "División de la Ciudad Autónoma de Buenos Aires."@es .
+
+#################################################################
+# Definiciones de los conceptos y trazabilidad de los términos
+#################################################################
+
+@prefix ius: <https://w3id.org/arleko/ius#> .
+@prefix iusv: <https://w3id.org/arleko/ius/vocab#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ius:AdjudicativeBody rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AdjudicativeFunction rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AdministrativeAuthority rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AdministrativeClaim rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AdministrativeOfficial rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AdministrativeResolution rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AdministrativeTribunal rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Agent rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AggravatingFactor rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Anonymizable rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Appeal rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AppellateChamber rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Appointment rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AppointmentMode rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ArbitralAward rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ArbitralTribunal rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Attorney rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AutonomousCity rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:BindingEffect rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Case rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CaseFile rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CaseNature rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Caso rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CassationCourt rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Causa rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ChamberDivision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Charge rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CitationFunction rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Claim rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CollegiateCourt rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CompetenceBasis rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ConcurrenceType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ConfidentialityLevel rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Considerando rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ConstitutionalPetition rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CostsAllocation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CourtAdministrativeRule rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CourtCase rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CourtClerk rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CourtDependency rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CourtRegistry rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:CriminalComplaint rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:DeadlineType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Decision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:DecisionParticipation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:DecisionRole rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:DecisionText rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:DecisionType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:DefenseOfficeResolution rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:DisclosureLayer rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Evidence rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:EvidenceType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Expert rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ExpertReport rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:FinalJudgment rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Fuero rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:GovernmentBranch rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:GovernmentLevel rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Headnote rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Hearing rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Holding rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:HoldingType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:HomologationDecision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ISO4217Code rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Identifier rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:IdentifierScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:IdentifierStatus rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:InfractionReport rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:InitiatingAct rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:InstanceLevel rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:InterlocutoryDecision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Judge rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:JudicialBody rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:JudicialDistrict rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:JudicialOfficer rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:JudicialOpinion rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:JurisdictionalOrder rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:JusticeBody rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Lawsuit rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:LegalBasisCitation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:LegalEntity rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:LocalDivision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:LocalDivisionType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Locality rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:MediationAgreement rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:MediationCenter rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:MediationRequest rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:MediationSession rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Mediator rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:MisdemeanorCourt rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Motion rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Municipality rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:NaturalPerson rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OffenseCategory rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OffenseForm rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OfficeInitiation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OfficeRole rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OmbudsmanOffice rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OmbudsmanResolution rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OpinionType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OralCriminalTribunal rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OrganChange rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OrganChangeType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:OrganDesignation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Outcome rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ParticipantRole rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Participation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ParticipationDegree rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:PeaceCourt rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:PlenaryDecision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:PrivateLegalEntity rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:PrivateProsecution rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProceduralDeadline rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProceduralEvent rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProceduralOrder rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProceedingType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProfessionalCollege rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProfessionalRegistration rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProsecutionCase rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Prosecutor rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProsecutorialOpinion rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProsecutorialResolution rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProtectionCategory rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Province rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:PublicDefender rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:PublicDefenseOffice rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:PublicEntity rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:PublicProsecutionOffice rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Publication rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ReasoningParagraph rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:RegulatoryAgency rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:RemedyType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ResolvingBody rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ReviewStandard rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Sanction rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:SanctionType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ShowCauseNotice rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:SingleJudgeCourt rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:SubjectMatter rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:SubjectMatterJurisdiction rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Sumario rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:SupremeCourt rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:TaxAuthority rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:TaxDetermination rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:TerritorialUnit rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:Testimony rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:UnincorporatedEntity rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:VersionTimepoint rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:accumulatedWith rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:addressedTo rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:adheresTo rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:adjudicativeFunction rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:aggravatingFactor rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:agreedBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:agreementTerms rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:aknElement rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:amountReferenceDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:anonymizedLabel rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:appealAgainst rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:appointedBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:appointedToBody rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:appointee rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:appointmentMode rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:appointmentRole rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:atInstance rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:authoredBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:becameFinalDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:belongsToBranch rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:belongsToOrder rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:bindingEffect rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:bodyName rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:bodyNumber rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:caseCaption rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:caseYear rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:casoOrigen rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:changeDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:changeType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:chargeBasis rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:chargeVictim rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:chargedAgainst rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:citationFunction rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:citedNorm rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:citedProvision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:citedVersion rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:citedVersionAt rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:cites rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:citesELI rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:citingDecision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:claimAmount rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:claimCurrency rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:claimObject rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:concurrenceType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:concurrentWith rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:considerandoOrder rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:considerandoText rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:costsAllocation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:deadlineOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:deadlineType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:decisionDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:decisionLanguage rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:decisionRole rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:decisionType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:decisionYear rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:dependencyOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:derivedFromSource rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:derivesFromCase rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:designationName rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:designationOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:disclosureLayer rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:displayName rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:distinguishes rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:divisionType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:dueDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ecliCourtCode rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ecliIdentifier rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:elevatedFrom rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:entityName rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:entityTaxId rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:eventDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:evidenceInFile rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:evidenceOfParticipation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:evidenceType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:exhaustsAdministrativeRemedies rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:expressedIn rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:factsDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:filedBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:filingDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:folios rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:follows rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:forCharge rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:fullText rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:geographicCode rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:givenBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:governmentLevel rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:handledBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasCharge rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasClaim rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasCompetenceBasis rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasConfidentiality rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasConsiderando rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasDecisionParticipation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasDesignation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasFile rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasFuero rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasHeadnote rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasHolding rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasIdentifier rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasLegalBasis rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasNature rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasOpinion rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasOutcome rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasParticipation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasProceedingType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasProtection rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasReasoningParagraph rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasSubject rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasSubjectMatterJurisdiction rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasSumario rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasText rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:headnoteText rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:heldBefore rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:holdingIsBinding rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:holdingText rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:holdingType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:homologatedBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:identifierIssuer rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:identifierScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:identifierStatus rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:identifierValue rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:imposesSanction rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:inCase rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:inDistrict rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:inFile rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:inProvince rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:initiatedBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:instanceLevel rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:interpretsNorm rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:interpretsProvision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:isAnonymized rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:isTextOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:isUnanimous rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:isoCode rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:issuedBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:issuedByCollege rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:issuedByCourt rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:judge rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:judicialDistrict rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:keyword rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:legalForm rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:localCourtCode rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:localEcliIdentifier rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:locatedIn rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:modifiesDoctrineOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:motionSubject rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:notificationDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:occupation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:offenseCategory rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:offenseForm rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:offenseName rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:onBehalfOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:opinionByParticipation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:opinionText rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:opinionType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:originatingProsecutionCase rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:overrules rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:page rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:partOfBody rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:participant rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:participantRole rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:participationDegree rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:participationIn rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:participationInDecision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:personDisplayName rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:personTaxId rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:position rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:predecessorOrgan rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:preferredCitation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:preparedBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:previousIdentifier rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:publicationDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:publishedAs rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:reasoningOrder rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:reasoningText rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:registrationNumber rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:relatedCase rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:remandsTo rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:remedyType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:requiresHomologation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:resolvedBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:responseDueDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:reviewStandard rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:reviewsBody rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:reviewsDecision rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:sanctionAmount rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:sanctionCurrency rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:sanctionDuration rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:sanctionType rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:sanctionedParticipation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:scopedToFile rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:sourceName rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:sourceURL rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:specialty rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:successorOrgan rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:sumarioText rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:supersededBy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:supersedesIdentifier rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:taxId rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:textFormat rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:textPublishedAs rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:textVersion rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:validFrom rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:validTo rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:volume rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:AdjudicativeFunctionScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:AggravatingFactorScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:AppointmentModeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:BindingEffectScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:CaseNatureScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:CitationFunctionScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:CompetenceBasisScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:ConcurrenceTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:ConfidentialityLevelScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:CostsAllocationScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:DeadlineTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:DecisionRoleScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:DecisionTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:DisclosureLayerScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:EvidenceTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:FueroScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:GovernmentBranchScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:GovernmentLevelScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:HoldingTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:IdentifierSchemeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:IdentifierStatusScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:InstanceLevelScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:JurisdictionalOrderScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:LocalDivisionTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:OffenseCategoryScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:OffenseFormScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:OfficeRoleScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:OpinionTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:OrganChangeTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:OutcomeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:ParticipantRoleScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:ParticipationDegreeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:ProceedingTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:ProtectionCategoryScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:RemedyTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:ReviewStandardScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:SanctionTypeScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:SubjectMatterScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:VersionTimepointScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:agg_AbuseOfAuthority rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Agravantes: Abuso de autoridad."@es .
+
+iusv:agg_GenderViolence rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Agravantes: Violencia de género."@es .
+
+iusv:agg_MinorVictim rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Agravantes: Víctima menor."@es .
+
+iusv:agg_OrganizedCrime rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Agravantes: Crimen organizado."@es .
+
+iusv:agg_Recidivism rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Agravantes: Reincidencia."@es .
+
+iusv:agg_Vulnerability rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Agravantes: Vulnerabilidad de la víctima."@es .
+
+iusv:agg_Weapon rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Agravantes: Uso de arma."@es .
+
+iusv:appt_Alternate rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Modos de designación: Suplente."@es .
+
+iusv:appt_ByLot rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Modos de designación: Por sorteo."@es .
+
+iusv:appt_Conjuez rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Modos de designación: Conjuez."@es .
+
+iusv:appt_Interim rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Modos de designación: Interino."@es .
+
+iusv:appt_Substitute rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Modos de designación: Subrogante."@es .
+
+iusv:appt_Titular rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Modos de designación: Titular."@es .
+
+iusv:bind_Collective rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Efectos vinculantes: Efecto expansivo del proceso colectivo."@es .
+
+iusv:bind_ErgaOmnes rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Efectos vinculantes: Erga omnes."@es .
+
+iusv:bind_InterPartes rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Efectos vinculantes: Inter partes."@es .
+
+iusv:bind_Persuasive rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Efectos vinculantes: Precedente persuasivo."@es .
+
+iusv:bind_Plenary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Efectos vinculantes: Doctrina plenaria vinculante."@es .
+
+iusv:bind_ResJudicata rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Efectos vinculantes: Cosa juzgada."@es .
+
+iusv:branch_Executive rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Poderes: Ejecutivo."@es .
+
+iusv:branch_Judicial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Poderes: Judicial."@es .
+
+iusv:branch_Legislative rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Poderes: Legislativo."@es .
+
+iusv:chg_Merger rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de cambio de órgano: Fusión."@es .
+
+iusv:chg_Rename rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de cambio de órgano: Cambio de nombre."@es .
+
+iusv:chg_Split rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de cambio de órgano: Escisión."@es .
+
+iusv:chg_Transfer rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Por ejemplo, la transferencia de un juzgado nacional a la Ciudad Autónoma. El modelo no carga esa historia como individuos."@es .
+
+iusv:cite_Applies rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones de la cita: Aplica."@es .
+
+iusv:cite_ClaimBasis rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones de la cita: Fundamento de la pretensión."@es .
+
+iusv:cite_Constitutional rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones de la cita: Declara constitucional."@es .
+
+iusv:cite_DefenseBasis rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones de la cita: Fundamento de la defensa."@es .
+
+iusv:cite_Departs rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones de la cita: Se aparta."@es .
+
+iusv:cite_Distinguishes rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones de la cita: Distingue."@es .
+
+iusv:cite_Inapplicable rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "La norma no se aplica al caso. No es una declaración de inconstitucionalidad ni de inconvencionalidad."@es .
+
+iusv:cite_Interprets rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones de la cita: Interpreta."@es .
+
+iusv:cite_Precedent rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones de la cita: Cita como antecedente."@es .
+
+iusv:cite_Unconstitutional rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones de la cita: Declara inconstitucional."@es .
+
+iusv:cite_Unconventional rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Control de convencionalidad. No es la declaración de inconstitucionalidad."@es .
+
+iusv:comp_ByPerson rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fundamentos de competencia: Competencia en razón de la persona."@es .
+
+iusv:comp_ByTerritory rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fundamentos de competencia: Competencia territorial."@es .
+
+iusv:comp_Concurrent rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fundamentos de competencia: Competencia concurrente."@es .
+
+iusv:comp_FederalSubject rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fundamentos de competencia: Competencia federal en razón de la materia."@es .
+
+iusv:comp_Original rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fundamentos de competencia: Competencia originaria de corte suprema."@es .
+
+iusv:comp_ProvincialOrdinary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fundamentos de competencia: Competencia provincial ordinaria."@es .
+
+iusv:conc_Apparent rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de concurso: Concurso aparente."@es .
+
+iusv:conc_Continuing rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Figura de doctrina y jurisprudencia. No es un artículo que lleve ese nombre en el Código Penal."@es .
+
+iusv:conc_Ideal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Artículo 54 del Código Penal."@es .
+
+iusv:conc_Real rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Artículo 55 del Código Penal."@es .
+
+iusv:conf_InvestigationSecret rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de confidencialidad: Secreto de sumario."@es .
+
+iusv:conf_Public rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de confidencialidad: Público."@es .
+
+iusv:conf_Reserved rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de confidencialidad: Reservado."@es .
+
+iusv:conf_Restricted rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de confidencialidad: Acceso restringido."@es .
+
+iusv:conf_Secret rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de confidencialidad: Secreto."@es .
+
+iusv:cost_AsAccrued rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Imposición de costas: En el orden causado."@es .
+
+iusv:cost_Defendant rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Imposición de costas: A cargo del demandado."@es .
+
+iusv:cost_EachParty rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Cada parte paga las costas que generó. No es iusv:cost_AsAccrued."@es .
+
+iusv:cost_Exempt rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Imposición de costas: Eximidas."@es .
+
+iusv:cost_Loser rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Imposición de costas: A la vencida."@es .
+
+iusv:cost_NoAward rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Imposición de costas: Sin condena en costas."@es .
+
+iusv:cost_Plaintiff rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Imposición de costas: A cargo del actor."@es .
+
+iusv:dead_Answer rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de plazo: Contestación."@es .
+
+iusv:dead_Appeal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de plazo: Recurso."@es .
+
+iusv:dead_Evidence rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de plazo: Prueba."@es .
+
+iusv:dead_Prescription rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de plazo: Prescripción."@es .
+
+iusv:deg_Accomplice rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Grados de participación: Cómplice."@es .
+
+iusv:deg_Author rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Grados de participación: Autor."@es .
+
+iusv:deg_Coauthor rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Grados de participación: Coautor."@es .
+
+iusv:deg_Instigator rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Grados de participación: Instigador."@es .
+
+iusv:deg_NecessaryParticipant rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Grados de participación: Partícipe necesario."@es .
+
+iusv:deg_SecondaryParticipant rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Grados de participación: Partícipe secundario."@es .
+
+iusv:div_Commune rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "División de la Ciudad Autónoma de Buenos Aires."@es .
+
+iusv:div_Department rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de división local: Departamento."@es .
+
+iusv:div_Partido rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Nombre del departamento en la provincia de Buenos Aires. No es otra clase."@es .
+
+iusv:drole_Conjuez rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Roles en la resolución: Conjuez."@es .
+
+iusv:drole_Member rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Roles en la resolución: Vocal o integrante."@es .
+
+iusv:drole_Presiding rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Roles en la resolución: Presidente."@es .
+
+iusv:drole_Rapporteur rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Roles en la resolución: Preopinante."@es .
+
+iusv:drole_Single rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Roles en la resolución: Juez unipersonal."@es .
+
+iusv:drole_Substitute rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Roles en la resolución: Juez subrogante."@es .
+
+iusv:dtype_Acordada rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Acordada."@es .
+
+iusv:dtype_AdministrativeAct rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Acto administrativo."@es .
+
+iusv:dtype_Auto rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Resolución que no es sentencia. No reemplaza a la sentencia interlocutoria."@es .
+
+iusv:dtype_Award rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Laudo arbitral."@es .
+
+iusv:dtype_FinalJudgment rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Sentencia definitiva."@es .
+
+iusv:dtype_Homologation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Resolución homologatoria."@es .
+
+iusv:dtype_Interlocutory rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Sentencia interlocutoria."@es .
+
+iusv:dtype_Plenary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Fallo plenario."@es .
+
+iusv:dtype_ProceduralOrder rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Providencia o proveído."@es .
+
+iusv:dtype_Prosecutorial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Disposición o resolución fiscal."@es .
+
+iusv:dtype_Verdict rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de resolución: Veredicto."@es .
+
+iusv:ev_Confession rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de prueba: Confesión."@es .
+
+iusv:ev_Digital rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de prueba: Digital."@es .
+
+iusv:ev_Documentary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de prueba: Documental."@es .
+
+iusv:ev_Expert rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de prueba: Pericial."@es .
+
+iusv:ev_Inspection rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de prueba: Inspección."@es .
+
+iusv:ev_Testimonial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de prueba: Testimonial."@es .
+
+iusv:form_Attempt rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Tentativa del artículo 42 del Código Penal. El delito frustrado no es un valor aparte."@es .
+
+iusv:form_Completed rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Formas de consumación: Consumado."@es .
+
+iusv:fuero_AdministrativeLitigation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Contencioso administrativo."@es .
+
+iusv:fuero_Civil rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Civil."@es .
+
+iusv:fuero_CivilCommercial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Fuero fusionado del núcleo. No es un par de civil y de comercial. El nombre que usa una provincia se mapea desde su módulo."@es .
+
+iusv:fuero_Commercial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Comercial."@es .
+
+iusv:fuero_Constitutional rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Constitucional / competencia originaria."@es .
+
+iusv:fuero_Consumer rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Consumo."@es .
+
+iusv:fuero_Criminal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Penal (criminal y correccional)."@es .
+
+iusv:fuero_EconomicCriminal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Penal económico."@es .
+
+iusv:fuero_Electoral rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Electoral."@es .
+
+iusv:fuero_Environmental rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Ambiental."@es .
+
+iusv:fuero_Family rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Familia."@es .
+
+iusv:fuero_Juvenile rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Penal juvenil."@es .
+
+iusv:fuero_Labor rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Laboral."@es .
+
+iusv:fuero_Misdemeanor rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Faltas y contravencional."@es .
+
+iusv:fuero_SocialSecurity rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Seguridad social."@es .
+
+iusv:fuero_Tax rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fueros: Tributario."@es .
+
+iusv:fuero_TaxAdministrative rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Fuero fusionado del núcleo. El nombre porteño de ese fuero está en el módulo de la Ciudad y se mapea con skos:broadMatch."@es .
+
+iusv:function_Administrative rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Adjudicación por la administración. Va con el poder ejecutivo. No es el fuero contencioso administrativo, que sigue siendo función judicial."@es .
+
+iusv:function_Alternative rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Mediación y arbitraje. Puede convivir con el poder judicial cuando la mediación es judicial."@es .
+
+iusv:function_Fiscal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones adjudicativas: Ministerio público fiscal."@es .
+
+iusv:function_Judicial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Va con el poder judicial. No se combina con el poder ejecutivo ni con el legislativo."@es .
+
+iusv:function_PublicDefense rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Funciones adjudicativas: Ministerio público de la defensa."@es .
+
+iusv:function_PublicProsecution rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "No es un poder. No se combina con el ejecutivo, el legislativo ni el judicial."@es .
+
+iusv:hold_LegalDoctrine rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de doctrina: Doctrina legal."@es .
+
+iusv:hold_Obiter rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de doctrina: Obiter dictum."@es .
+
+iusv:hold_OfficialHeadnote rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de doctrina: Sumario oficial."@es .
+
+iusv:hold_PlenaryDoctrine rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de doctrina: Doctrina plenaria."@es .
+
+iusv:hold_Ratio rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de doctrina: Ratio decidendi."@es .
+
+iusv:idst_Accumulated rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estados del identificador: Acumulado."@es .
+
+iusv:idst_Annulled rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estados del identificador: Anulado."@es .
+
+iusv:idst_Current rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estados del identificador: Vigente."@es .
+
+iusv:idst_Previous rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estados del identificador: Anterior."@es .
+
+iusv:idst_Provisional rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estados del identificador: Provisorio."@es .
+
+iusv:inst_AdministrativeAppeal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de instancia: Recurso administrativo (reconsideración o jerárquico)."@es .
+
+iusv:inst_AdministrativeFirst rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de instancia: Primera instancia administrativa."@es .
+
+iusv:inst_Cassation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de instancia: Casación."@es .
+
+iusv:inst_Extraordinary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de instancia: Instancia extraordinaria (recurso extraordinario federal o provincial)."@es .
+
+iusv:inst_First rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de instancia: Primera instancia."@es .
+
+iusv:inst_Original rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de instancia: Competencia originaria."@es .
+
+iusv:inst_PreJudicial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de instancia: Prejudicial (mediación)."@es .
+
+iusv:inst_Preliminary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de instancia: Etapa preliminar o de investigación."@es .
+
+iusv:inst_Second rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de instancia: Segunda instancia (apelación)."@es .
+
+iusv:layer_Personal rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:layer_Public rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:level_AutonomousCity rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de gobierno: Ciudad Autónoma de Buenos Aires."@es .
+
+iusv:level_Municipal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de gobierno: Municipal."@es .
+
+iusv:level_National rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de gobierno: Nacional."@es .
+
+iusv:level_Provincial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Niveles de gobierno: Provincial."@es .
+
+iusv:level_Supranational rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Corte Interamericana de Derechos Humanos y tribunales del Mercosur. No es un nivel de AR-LEKO. Los órganos están en modules/supranacional/."@es .
+
+iusv:nature_AdministrativeProceeding rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Procedimiento administrativo."@es .
+
+iusv:nature_AdministrativeReview rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Revisión de actos administrativos."@es .
+
+iusv:nature_CivilLitigation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Litigio contencioso (civil, comercial, laboral...)."@es .
+
+iusv:nature_ConstitutionalGuarantee rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Garantía constitucional (amparo, hábeas corpus, hábeas data)."@es .
+
+iusv:nature_Contravention rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Proceso contravencional o de faltas."@es .
+
+iusv:nature_CriminalProsecution rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Proceso penal."@es .
+
+iusv:nature_Mediation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Mediación."@es .
+
+iusv:nature_PreliminaryInquiry rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Investigación fiscal preliminar."@es .
+
+iusv:nature_TaxProceeding rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Procedimiento tributario."@es .
+
+iusv:nature_VoluntaryJurisdiction rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Naturalezas de la causa: Jurisdicción voluntaria, sucesorio, concursal."@es .
+
+iusv:off_Administrative rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de la infracción: Infracción administrativa."@es .
+
+iusv:off_Contravention rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de la infracción: Contravención."@es .
+
+iusv:off_Crime rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de la infracción: Delito."@es .
+
+iusv:off_CrimePrivate rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de la infracción: Delito de acción privada."@es .
+
+iusv:off_CrimePublic rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de la infracción: Delito de acción pública."@es .
+
+iusv:off_Misdemeanor rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de la infracción: Falta."@es .
+
+iusv:off_Tax rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de la infracción: Infracción tributaria."@es .
+
+iusv:office_AdministrativeOfficial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Cargo administrativo en un órgano. No es una clase de persona."@es .
+
+iusv:office_Attorney rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Cargo o título de abogado. En el expediente el rol es role_Counsel."@es .
+
+iusv:office_CourtClerk rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Cargo de secretario o secretaria de un órgano. No convierte a la secretaría en el tribunal que sentencia."@es .
+
+iusv:office_Expert rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Cargo de perito. En el expediente el rol es role_Expert o role_PartyExpert."@es .
+
+iusv:office_Judge rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Cargo de magistrado en un órgano durante una designación. No es una clase de persona."@es .
+
+iusv:office_Mediator rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Cargo de mediador, cuando existe. En el expediente el rol es role_Mediator."@es .
+
+iusv:office_Prosecutor rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Cargo de fiscal en el ministerio público. En el expediente el rol es role_PublicProsecutor."@es .
+
+iusv:office_PublicDefender rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Cargo de defensor oficial. En el expediente el rol es role_PublicDefender."@es .
+
+iusv:op_Adhesion rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de voto: Adhesión."@es .
+
+iusv:op_Concurrence rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Coincide en el resultado y no en los fundamentos."@es .
+
+iusv:op_Dissent rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de voto: Disidencia."@es .
+
+iusv:op_Majority rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de voto: Mayoría."@es .
+
+iusv:op_PartialDissent rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de voto: Disidencia parcial."@es .
+
+iusv:order_Federal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Va con nivel nacional. No es el nivel de la provincia en la que el juzgado tiene asiento."@es .
+
+iusv:order_InterAmerican rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Va con nivel supranacional. La Corte Interamericana se instancia en el módulo supranacional, no en el núcleo."@es .
+
+iusv:order_Mercosur rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Va con nivel supranacional. El Tribunal Permanente de Revisión se instancia en el módulo supranacional."@es .
+
+iusv:order_NationalOrdinary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Orden distinto del federal. El nivel del órgano es nacional aunque el juzgado tenga asiento en la Ciudad Autónoma. No describe a los tribunales del Poder Judicial de la Ciudad."@es .
+
+iusv:order_Provincial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Va con nivel provincial. La justicia de la Ciudad Autónoma no usa este orden."@es .
+
+iusv:out_Acquits rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Absuelve."@es .
+
+iusv:out_Agreement rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Acuerdo o conciliación."@es .
+
+iusv:out_Annuls rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Anula."@es .
+
+iusv:out_Archives rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Archiva."@es .
+
+iusv:out_Cassates rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Casa."@es .
+
+iusv:out_Confirms rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Confirma."@es .
+
+iusv:out_Convicts rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Condena."@es .
+
+iusv:out_DismissesProsecution rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Sobresee."@es .
+
+iusv:out_Extinguishes rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Declara extinguida la acción."@es .
+
+iusv:out_Grants rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Hace lugar."@es .
+
+iusv:out_Homologates rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Homologa."@es .
+
+iusv:out_Inadmissible rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Declara inadmisible."@es .
+
+iusv:out_LackOfJurisdiction rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Se declara incompetente."@es .
+
+iusv:out_NoAgreement rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Sin acuerdo."@es .
+
+iusv:out_Partial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Hace lugar parcialmente."@es .
+
+iusv:out_Rejects rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Rechaza."@es .
+
+iusv:out_Reverses rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Resultados: Revoca."@es .
+
+iusv:proc_AdministrativeAppeal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Recurso administrativo."@es .
+
+iusv:proc_AdministrativeSanction rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Sumario o procedimiento sancionatorio administrativo."@es .
+
+iusv:proc_Amparo rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Amparo."@es .
+
+iusv:proc_AppealCassation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Recurso de casación."@es .
+
+iusv:proc_AppealExtraordinary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Recurso extraordinario (federal o provincial)."@es .
+
+iusv:proc_AppealNullity rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Recurso de nulidad."@es .
+
+iusv:proc_AppealOrdinary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Recurso de apelación."@es .
+
+iusv:proc_Arbitration rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Arbitraje."@es .
+
+iusv:proc_Bankruptcy rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Quiebra o concurso."@es .
+
+iusv:proc_CollectiveAmparo rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Amparo colectivo o acción de clase."@es .
+
+iusv:proc_Contravention rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Procedimiento contravencional o de faltas."@es .
+
+iusv:proc_CriminalInvestigation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Investigación penal preparatoria / instrucción."@es .
+
+iusv:proc_DirectAppeal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Recurso de queja por denegación."@es .
+
+iusv:proc_Execution rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Ejecución."@es .
+
+iusv:proc_HabeasCorpus rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Hábeas corpus."@es .
+
+iusv:proc_Mediation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Mediación (prejudicial u oficial)."@es .
+
+iusv:proc_OralTrial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Juicio oral."@es .
+
+iusv:proc_Ordinary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Juicio ordinario."@es .
+
+iusv:proc_OriginalJurisdiction rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Causa de competencia originaria."@es .
+
+iusv:proc_PreliminaryInjunction rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Medida cautelar."@es .
+
+iusv:proc_ProtectionOrder rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Medida de protección."@es .
+
+iusv:proc_Succession rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Sucesión."@es .
+
+iusv:proc_Summary rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Juicio sumario o sumarísimo."@es .
+
+iusv:proc_TaxDetermination rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de trámite: Procedimiento de determinación de oficio."@es .
+
+iusv:prot_GenderViolence rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de protección: Víctima de violencia de género."@es .
+
+iusv:prot_Health rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de protección: Datos de salud."@es .
+
+iusv:prot_InvestigationSecrecy rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:prot_Minor rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:prot_ProfessionalSecrecy rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de protección: Secreto profesional."@es .
+
+iusv:prot_ProtectedWitness rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de protección: Testigo o denunciante protegido."@es .
+
+iusv:prot_SexualViolence rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de protección: Víctima de violencia sexual."@es .
+
+iusv:prot_TaxSecrecy rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Categorías de protección: Secreto fiscal."@es .
+
+iusv:rem_Alzada rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Recurso de alzada."@es .
+
+iusv:rem_Appeal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Apelación."@es .
+
+iusv:rem_Cassation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Casación."@es .
+
+iusv:rem_Clarification rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Aclaratoria."@es .
+
+iusv:rem_Complaint rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Queja por denegación de recurso."@es .
+
+iusv:rem_ExtraordinaryFederal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Recurso extraordinario federal."@es .
+
+iusv:rem_ExtraordinaryProvincial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Recurso extraordinario provincial."@es .
+
+iusv:rem_Hierarchical rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Recurso jerárquico."@es .
+
+iusv:rem_Inapplicability rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Inaplicabilidad de la ley."@es .
+
+iusv:rem_Nullity rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Nulidad."@es .
+
+iusv:rem_Reconsideration rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Reconsideración administrativa."@es .
+
+iusv:rem_Review rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Revisión."@es .
+
+iusv:rem_Revocation rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Reposición o revocatoria."@es .
+
+iusv:rem_Unconstitutionality rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de recurso: Recurso de inconstitucionalidad."@es .
+
+iusv:rev_Absurdity rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estándares de revisión: Absurdo."@es .
+
+iusv:rev_Arbitrariness rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estándares de revisión: Arbitrariedad."@es .
+
+iusv:rev_Constitutionality rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estándares de revisión: Control de constitucionalidad."@es .
+
+iusv:rev_FederalQuestion rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estándares de revisión: Cuestión federal."@es .
+
+iusv:rev_Full rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estándares de revisión: Hecho y derecho."@es .
+
+iusv:rev_InstitutionalGravity rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estándares de revisión: Gravedad institucional."@es .
+
+iusv:rev_Law rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estándares de revisión: Cuestión de derecho."@es .
+
+iusv:rev_Legality rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Estándares de revisión: Control de legalidad."@es .
+
+iusv:reviewFunctions rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:role_Accused rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Persona a la que se le imputa un delito en el proceso penal."@es .
+
+iusv:role_Complainant rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Persona que formula la denuncia."@es .
+
+iusv:role_Counsel rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Rol de abogado patrocinante o apoderado en el expediente. La misma persona puede ser parte en otra causa."@es .
+
+iusv:role_Curator rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Curador que representa a una persona en el proceso."@es .
+
+iusv:role_Defendant rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Parte demandada en un proceso no penal."@es .
+
+iusv:role_Denounced rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Persona señalada en una denuncia, antes o además de la imputación."@es .
+
+iusv:role_Expert rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Rol del perito oficial en el expediente."@es .
+
+iusv:role_InjuredParty rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Particular damnificado que interviene en el proceso penal."@es .
+
+iusv:role_Mediator rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Rol de quien media en el expediente."@es .
+
+iusv:role_PartyExpert rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Rol del perito ofrecido por una parte."@es .
+
+iusv:role_Plaintiff rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Parte que demanda o inicia el reclamo."@es .
+
+iusv:role_PrivateProsecutor rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Querellante en el proceso penal."@es .
+
+iusv:role_PublicDefender rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Rol del defensor oficial en el expediente. El cargo es office_PublicDefender."@es .
+
+iusv:role_PublicProsecutor rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Rol del fiscal en el expediente o en la resolución. El cargo, si se designa, es office_Prosecutor."@es .
+
+iusv:role_ThirdParty rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Tercero que interviene sin ser actor ni demandado."@es .
+
+iusv:role_Tutor rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Tutor que representa a una persona en el proceso."@es .
+
+iusv:role_Victim rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Persona que sufre el hecho. Puede no ser parte."@es .
+
+iusv:role_Witness rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Persona que declara sobre los hechos. No es parte por ese solo rol."@es .
+
+iusv:sanc_Arrest rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Arresto."@es .
+
+iusv:sanc_Astreintes rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Astreintes."@es .
+
+iusv:sanc_Closure rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Clausura."@es .
+
+iusv:sanc_ConductRules rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Reglas de conducta."@es .
+
+iusv:sanc_Damages rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Indemnización."@es .
+
+iusv:sanc_Disqualification rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Inhabilitación."@es .
+
+iusv:sanc_Fine rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Multa."@es .
+
+iusv:sanc_Forfeiture rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Decomiso."@es .
+
+iusv:sanc_Imprisonment rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Prisión."@es .
+
+iusv:sanc_Injunction rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Obligación de hacer o de no hacer."@es .
+
+iusv:sanc_LifeImprisonment rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Prisión perpetua."@es .
+
+iusv:sanc_PunitiveDamages rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Daño punitivo."@es .
+
+iusv:sanc_Suspension rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Suspensión."@es .
+
+iusv:sanc_Warning rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Tipos de sanción: Apercibimiento."@es .
+
+iusv:scheme_CUIJ rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:scheme_CourtDocket rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:scheme_ECLI rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Esquemas de identificador: Identificador de forma ECLI (convención local)."@es .
+
+iusv:scheme_Expediente rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:scheme_Fallos rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:scheme_Matricula rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:scheme_NeutralCitation rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:scheme_SAIJ rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+iusv:subj_Administrative rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Administrativo."@es .
+
+iusv:subj_AgainstPersons rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Delitos contra las personas."@es .
+
+iusv:subj_AgainstProperty rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Delitos contra la propiedad."@es .
+
+iusv:subj_AgainstPublicAdmin rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Delitos contra la administración pública."@es .
+
+iusv:subj_Amparo rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Amparo."@es .
+
+iusv:subj_Civil rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Civil."@es .
+
+iusv:subj_Commercial rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Comercial."@es .
+
+iusv:subj_Companies rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Sociedades."@es .
+
+iusv:subj_Constitutional rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Constitucional."@es .
+
+iusv:subj_Consumer rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Consumo."@es .
+
+iusv:subj_Contracts rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Contratos."@es .
+
+iusv:subj_Contravention rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Contravenciones y faltas."@es .
+
+iusv:subj_Criminal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Penal."@es .
+
+iusv:subj_Custody rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Cuidado personal."@es .
+
+iusv:subj_Dismissal rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Despido."@es .
+
+iusv:subj_Divorce rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Divorcio."@es .
+
+iusv:subj_DomesticViolence rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Violencia familiar."@es .
+
+iusv:subj_Electoral rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Electoral."@es .
+
+iusv:subj_Environmental rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Ambiental."@es .
+
+iusv:subj_Family rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Familia."@es .
+
+iusv:subj_HabeasCorpus rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Hábeas corpus."@es .
+
+iusv:subj_HabeasData rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Hábeas data."@es .
+
+iusv:subj_Insolvency rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Concursos y quiebras."@es .
+
+iusv:subj_Labor rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Laboral."@es .
+
+iusv:subj_Property rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Derechos reales."@es .
+
+iusv:subj_SexualIntegrity rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Delitos contra la integridad sexual."@es .
+
+iusv:subj_SocialSecurity rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Seguridad social."@es .
+
+iusv:subj_Succession rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Sucesiones."@es .
+
+iusv:subj_Support rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Alimentos."@es .
+
+iusv:subj_Tax rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Tributario."@es .
+
+iusv:subj_Tort rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Responsabilidad civil."@es .
+
+iusv:subj_WorkAccident rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Materias: Accidente de trabajo."@es .
+
+iusv:time_Decision rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fechas de la versión citada: Vigente a la fecha de la sentencia."@es .
+
+iusv:time_Facts rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
+    skos:definition "Término controlado de Fechas de la versión citada: Vigente a la fecha de los hechos."@es .
+

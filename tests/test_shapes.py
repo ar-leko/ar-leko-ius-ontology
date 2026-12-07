@@ -294,3 +294,43 @@ class ShapesTests(unittest.TestCase):
             """,
             "caseYear admite un solo valor",
         )
+
+    def test_acordada_sin_expediente(self):
+        self.assertConforms(
+            """
+            @prefix ius: <https://w3id.org/arleko/ius#> .
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix ex: <https://example.org/arleko-ius-test#> .
+            ex:corte a ius:SupremeCourt , ius:ResolvingBody .
+            ex:acordada a ius:CourtAdministrativeRule , ius:Decision ;
+                ius:issuedBy ex:corte ;
+                ius:decisionDate "2024-01-15"^^xsd:date .
+            """
+        )
+
+    def test_secretaria_no_dicta(self):
+        self.assertViolation(
+            """
+            @prefix ius: <https://w3id.org/arleko/ius#> .
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix ex: <https://example.org/arleko-ius-test#> .
+            ex:sec a ius:CourtRegistry .
+            ex:exp a ius:CaseFile .
+            ex:res a ius:Decision ;
+                ius:inFile ex:exp ;
+                ius:issuedBy ex:sec ;
+                ius:decisionDate "2024-01-15"^^xsd:date .
+            """,
+            "la secretaría no es el órgano que la dicta",
+        )
+
+    def test_provincia_como_localidad(self):
+        self.assertViolation(
+            """
+            @prefix ius: <https://w3id.org/arleko/ius#> .
+            @prefix ex: <https://example.org/arleko-ius-test#> .
+            ex:loc a ius:Locality ; ius:inProvince ex:otra .
+            ex:otra a ius:Locality .
+            """,
+            "inProvince debe ser una Province",
+        )

@@ -2,7 +2,9 @@
 
 **Ontology of Argentine Case Law.** Ontología OWL 2 de la jurisprudencia argentina: causas, expedientes, resoluciones y los órganos que las dictan. Es un esquema de la web semántica para construir grafos de conocimiento de jurisprudencia. Versión 0.5.0. Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Idiomas: castellano (`es`), inglés (`en`) y portugués (`pt`).
 
-**Comentário (português).** A AR-LEKO-IUS é uma ontologia OWL 2 da jurisprudência argentina. Descreve causas, autos, decisões e a sua anatomia, os órgãos que decidem e os vocabulários de competência, instância e procedimento. As normas citadas ligam-se à AR-LEKO. O castelhano é o idioma principal.
+**English.** OWL 2 ontology of Argentine case law, version 0.5.0. Load the Turtle, describe a prosecution case, a court case, a file and a decision, and validate the graph with SHACL. A short guide is at the end of this file.
+
+**Português.** Ontologia OWL 2 da jurisprudência argentina, versão 0.5.0. Carregue o Turtle, descreva o caso, a causa, os autos e a decisão, e valide o grafo com SHACL. O resumo curto está no final deste arquivo.
 
 Palabras clave: jurisprudencia argentina, causas judiciales, sentencias, ontologia, OWL 2, web semántica, web semântica, grafo de conocimiento, SKOS, SHACL, PROV-O, AR-LEKO.
 
@@ -54,6 +56,60 @@ Para citar esta versión:
 ar-leko. AR-LEKO-IUS 0.5.0. Ontología de la jurisprudencia argentina. https://w3id.org/arleko/ius/0.5.0
 ```
 
+## Cómo usarlo
+
+1. Cargar el núcleo en Turtle: [`ontology/arleko-ius-0.5.0.ttl`](ontology/arleko-ius-0.5.0.ttl), o pedir `https://w3id.org/arleko/ius` con `Accept: text/turtle`.
+2. Describir los datos con los prefijos `ius:`, `iusv:` y `terr:`. El caso del ministerio público es `ius:ProsecutionCase`. La causa judicial es `ius:CourtCase`. El expediente es `ius:CaseFile`. El acto es `ius:Decision` y su texto es `ius:DecisionText`.
+3. Enlazar la norma citada con un IRI de [AR-LEKO](https://w3id.org/arleko). La persona, si hace falta la ficha, se alinea con [AR-LEKO-PER](https://w3id.org/arleko/per) cargando [`alignments/arleko-ius-alignments.ttl`](alignments/arleko-ius-alignments.ttl) junto con el núcleo.
+4. Si el fuero es de Buenos Aires, de la Ciudad, de Córdoba o de un tribunal supranacional, cargar también el módulo de `modules/` y su archivo de formas.
+5. Validar el grafo de datos con `shapes/arleko-ius-shapes.ttl` y pySHACL, sin inferencia OWL. El grafo de datos incluye el núcleo para que las subclases estén visibles.
+6. Publicar cada individuo con `https://w3id.org/arleko/ius/id/{recurso}/{ISO-3166-2}/{año}/{clave}`. `recurso` es `case`, `file`, `decision`, `text`, `organ` o `person`. Esta versión no aloja esos individuos. Los ejemplos usan `https://example.org/arleko-ius/id/`.
+
+Un grafo mínimo, con los datos que las formas exigen:
+
+```turtle
+@prefix ius:  <https://w3id.org/arleko/ius#> .
+@prefix iusv: <https://w3id.org/arleko/ius/vocab#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <https://example.org/arleko-ius/id/> .
+
+ex:juzgado a ius:SingleJudgeCourt , ius:ResolvingBody ;
+    ius:bodyName "Juzgado de ejemplo" ;
+    ius:governmentLevel iusv:level_Provincial ;
+    ius:belongsToOrder iusv:order_Provincial ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial .
+
+ex:causa a ius:CourtCase ;
+    ius:caseCaption "A. c/ B. s/ daños" ;
+    ius:hasNature iusv:nature_CivilLitigation ;
+    ius:hasFile ex:exp .
+
+ex:exp a ius:CaseFile ;
+    ius:inCase ex:causa ;
+    ius:handledBy ex:juzgado .
+
+ex:sentencia a ius:Decision ;
+    ius:inFile ex:exp ;
+    ius:issuedBy ex:juzgado ;
+    ius:decisionDate "2024-06-15"^^xsd:date ;
+    ius:hasText ex:texto ;
+    ius:hasLegalBasis ex:cita .
+
+ex:texto a ius:DecisionText ;
+    ius:isTextOf ex:sentencia ;
+    ius:isAnonymized false ;
+    ius:fullText "Texto de ejemplo." .
+
+ex:cita a ius:LegalBasisCitation ;
+    ius:citingDecision ex:sentencia ;
+    ius:citationFunction iusv:cite_Applies ;
+    ius:citedNorm <https://example.org/arleko/norma/codigo-civil-y-comercial> ;
+    ius:citedVersion <https://example.org/arleko/version/codigo-civil-y-comercial/2024> .
+```
+
+La cadena completa, con caso del ministerio público, participación y texto anonimizado, está en [`tests/data/cadena.ttl`](tests/data/cadena.ttl). Cinco fueros de ejemplo están en [`tests/data/cinco-fueros.ttl`](tests/data/cinco-fueros.ttl).
+
 ---
 
 ## 1. Qué es AR-LEKO-IUS
@@ -87,14 +143,29 @@ AR-LEKO-IUS es un esquema, no un corpus de sentencias. El texto, la fecha y el e
 | `ius:TerritorialUnit` | Provincia, ciudad autónoma, departamento, partido, municipio, comuna o localidad. |
 | `ius:CourtDependency` | Dependencia interna: secretaría, mesa u oficina. Se enlaza con `dependencyOf`. |
 
-`ius:ProsecutionCase` y `ius:CourtCase` son subclases disjuntas de `ius:Case`. `ius:Caso` y `ius:Causa` siguen como IRI equivalentes y en desuso. `ius:Case` y `ius:CaseFile` son subclases de `prov:Entity`. La persona humana es `ius:NaturalPerson`, la misma de AR-LEKO-PER. El rol no es una clase de persona: vive en `ius:Participation` o en `ius:Appointment`. Esa participación no es la ficha. El órgano es subclase de `org:Organization`. La secretaría es dependencia y órgano del sistema de justicia.
+`ius:ProsecutionCase` y `ius:CourtCase` son subclases disjuntas de `ius:Case`. `ius:Caso` y `ius:Causa` siguen como IRI equivalentes y en desuso. `ius:Case` y `ius:CaseFile` son subclases de `prov:Entity`. La persona humana es `ius:NaturalPerson`, la misma de AR-LEKO-PER. El rol no es una clase de persona: vive en `ius:Participation` o en `ius:Appointment`. Esa participación no es la ficha. El órgano que resuelve es subclase de `org:Organization`. La secretaría es dependencia y unidad del sistema de justicia: no es `ius:ResolvingBody`. Quien adjudica en el sistema de justicia es `ius:AdjudicativeBody`.
+
+```mermaid
+flowchart LR
+  caso[ProsecutionCase] -->|originatingProsecutionCase| causa[CourtCase]
+  causa -->|hasFile| exp[CaseFile]
+  exp -->|handledBy| organo[ResolvingBody]
+  causa -->|hasParticipation| part[Participation]
+  exp -->|inFile| acto[Decision]
+  acto -->|hasText| texto[DecisionText]
+  acto -->|hasLegalBasis| cita[LegalBasisCitation]
+  cita -->|citedNorm| norma[arleko:Norma]
+  cita -->|citedVersion| version[arleko:Version]
+```
+
+Una acordada (`ius:CourtAdministrativeRule`) puede existir sin expediente. El resto de las resoluciones señala el expediente con `inFile`.
 
 ### 2.2. Propiedades principales
 
 **Órgano y territorio**
 - `belongsToOrder`, `hasSubjectMatterJurisdiction`, `instanceLevel`
 - `partOfBody`, `reviewsBody`, `locatedIn`, `judicialDistrict`
-- `bodyName`, `ecliCourtCode`
+- `bodyName`, `localCourtCode`
 
 **Caso, causa y expediente**
 - `originatingProsecutionCase` enlaza la causa judicial con el caso del ministerio público
@@ -155,7 +226,7 @@ El primer orden territorial está instanciado: `terr:AR-B` es la provincia de Bu
 
 Los tres ejes de un órgano no se sustituyen. `governmentLevel` dice el piso: supranacional, nacional, provincial, Ciudad o municipal. `adjudicativeFunction` dice si adjudica como tribunal, como administración, como medio alternativo o como ministerio público. `belongsToOrder` dice el sistema de tribunales: federal, nacional ordinario, provincial, interamericano o del Mercosur. La justicia de la Ciudad y la municipal no tienen orden. Una forma SHACL rechaza el cruce imposible: orden federal con nivel provincial, función judicial con poder ejecutivo, función administrativa con poder judicial, ministerio público con cualquiera de los tres poderes.
 
-`ecliIdentifier` copia la sintaxis `ECLI:AR:[código de tribunal]:[año]:[id]` y es subpropiedad de `dcterms:identifier`. El código de tribunal va en `ecliCourtCode`. ECLI es un esquema de la Unión Europea y AR no es un código de país registrado: el literal es una convención local, no un ECLI.
+`localEcliIdentifier` copia la sintaxis `ECLI:AR:[código de tribunal]:[año]:[id]`. El código de tribunal va en `localCourtCode`. `ecliIdentifier` y `ecliCourtCode` quedan en desuso. ECLI es un esquema de la Unión Europea y AR no es un código de país registrado: el literal es una convención local, no un ECLI.
 
 ### 2.4. Núcleo y módulos
 
@@ -170,23 +241,45 @@ El núcleo (`ius:`, `iusv:`) no absorbe el nombre de cada provincia. Un fuero fu
 
 Cada módulo declara `owl:imports` del núcleo. El núcleo no importa los módulos. Los IRI son `https://w3id.org/arleko/ius/module/ar-b`, `ar-c`, `ar-x` y `supranacional`. Las formas de cada uno están al lado del Turtle. Una provincia que todavía no tiene módulo se agrega del mismo modo: no se abre una clase nueva en el núcleo.
 
-## 3. Dublin Core y compatibilidad
+## 3. Estándares de compatibilidad
 
-La ontología, como recurso, lleva `dcterms:title`, `description`, `creator`, `publisher`, `created`, `modified`, `issued`, `license`, `rights`, `language`, `subject`, `identifier`, `hasVersion`, `bibliographicCitation`, `conformsTo` y `relation`. El idioma está en Library of Congress (ISO 639-1) y en Lexvo (ISO 639-3).
+`dcterms:conformsTo` nombra solo los vocabularios que la ontología usa. `dcterms:requires` nombra las referencias externas. Esas referencias están declaradas para que el archivo entre en OWL 2 DL, y no se importan: no entran sus axiomas.
 
-En los datos, Dublin Core se usa cuando el rango coincide:
+| Estándar | Uso en AR-LEKO-IUS |
+| :--- | :--- |
+| OWL 2 DL | Perfil del archivo. ROBOT `validate-profile --profile DL` lo acepta. HermiT no encuentra contradicción. |
+| RDF 1.1 y Turtle | Serialización canónica. También hay JSON-LD, RDF/XML y N-Triples. |
+| Dublin Core Terms | Metadatos de la ontología. En los datos, el mismo valor puede repetirse con la propiedad DC de la tabla de abajo. |
+| SKOS | 39 esquemas y 326 conceptos, con `prefLabel`, `definition` e `inScheme`. |
+| ORG, PROV-O, FOAF, ADMS | El órgano, el expediente, el acto, el agente y el identificador reutilizan esas clases. |
+| SHACL | Validación de instancias en `shapes/`. pySHACL se ejecuta sin inferencia OWL. |
+| AR-LEKO | Normas, unidades normativas y versiones citadas. |
+| AR-LEKO-PER | La persona humana y la persona jurídica, en el archivo de alineaciones. |
+| AR-LEKO-JUR | Misma distinción entre caso del ministerio público y causa judicial, como `rdfs:seeAlso`. |
+| ISO 3166-2:AR | Provincia y Ciudad Autónoma, en `ius:isoCode`. |
+| ISO 4217 | Moneda de una pretensión o de una sanción: tres letras, por ejemplo `ARS`. |
+| ISO 639 | Etiquetas en castellano, inglés y portugués. Los comentarios largos pueden estar solo en castellano. |
+| ELI | `citesELI` e `interpretsProvision` toman clases ELI como rango cuando la norma ya tiene IRI ELI. |
+| ECLI | `localEcliIdentifier` copia la forma `ECLI:AR:[tribunal]:[año]:[id]`. AR no es un código de país ECLI. |
+| Akoma Ntoso 3.0 | `aknElement` guarda un nombre de elemento que existe en ese esquema: `judgment`, `doc`, `motivation`, `judgmentSummary`, `opinion`. |
+| Wikidata, INDEC, tesauro SAIJ | `rdfs:seeAlso` del territorio y de las materias. |
+| URN:LEX, LexML, tablas del CNJ | `rdfs:seeAlso` para el portugués jurídico. |
 
-| Dato | Propiedad | Dublin Core |
+La ontología, como recurso, lleva `dcterms:title`, `description`, `creator`, `publisher`, `created`, `modified`, `issued`, `license`, `rights`, `language`, `subject`, `identifier`, `hasVersion`, `bibliographicCitation`, `conformsTo`, `relation` y `requires`. El idioma está en Library of Congress (ISO 639-1) y en Lexvo (ISO 639-3).
+
+En los datos, el valor puede repetirse con Dublin Core. No es una subpropiedad: Dublin Core y SKOS declaran propiedades de anotación, y OWL 2 DL no permite que una propiedad de datos o de objeto las especialice.
+
+| Dato | Propiedad | Se puede repetir como |
 | :--- | :--- | :--- |
 | Carátula | `caseCaption` | `dcterms:title` |
 | Fechas de acto, inicio, hechos, resolución, notificación, firmeza y publicación | `eventDate` y las fechas que la especializan | `dcterms:date` |
 | Cita legible | `preferredCitation` | `dcterms:bibliographicCitation` |
-| Identificador de forma ECLI, y el valor del identificador | `ecliIdentifier`, `identifierValue` | `dcterms:identifier` |
+| Identificador local de forma ECLI, y el valor del identificador | `localEcliIdentifier`, `identifierValue` | `dcterms:identifier` |
 | Materia como concepto | `hasSubject` | `dcterms:subject` |
 | Idioma como recurso | `expressedIn` | `dcterms:language` |
 | Fuente como recurso | `derivedFromSource` | `dcterms:source` |
 
-`decisionLanguage`, `keyword` y `sourceURL` son atajos literales. No se declaran subpropiedades de Dublin Core porque el rango no coincide: `dcterms:language` espera un recurso de lengua, no una etiqueta.
+`localEcliIdentifier` es el nombre vigente. `ecliIdentifier` queda en desuso. `decisionLanguage`, `keyword` y `sourceURL` son atajos literales. `dcterms:requires` nombra AR-LEKO, AR-LEKO-PER, AR-LEKO-JUR y la ontología ELI como referencias externas. No hay `owl:imports`.
 
 La compatibilidad con los otros proyectos está en [`alignments/arleko-ius-alignments.ttl`](alignments/arleko-ius-alignments.ttl). No hay `owl:imports`. Cargar ese archivo activa las subclases.
 
@@ -196,8 +289,6 @@ La compatibilidad con los otros proyectos está en [`alignments/arleko-ius-align
 | AR-LEKO-PER | En las alineaciones, `NaturalPerson` es subclase de `arper:NaturalPerson` y `LegalEntity` de `arper:LegalPerson`. `ResolvingBody` es subclase de `arper:Organization`. `taxId` remite a `fiscal:hasTaxIdentifier` sin afirmar el identificador. | `Participation` y el cargo no son la ficha. Participar en el expediente no crea otra persona ni asigna el rol. |
 | AR-LEKO-JUR | `ProsecutionCase` se ve con `arlekojur:Caso` y `CourtCase` con `arlekojur:Causa`. `originatingProsecutionCase` se ve con `casoOrigen`. Los IRI en desuso conservan el mismo `seeAlso`. `CaseFile` se ve con `Expediente`. | No hay `owl:equivalentClass` ni subclase. La estadística de JUR es anónima. La jurisprudencia puede identificar el expediente. |
 
-`dcterms:conformsTo` nombra OWL 2, Dublin Core, SKOS, ORG, PROV-O, FOAF, ADMS y AR-LEKO. El territorio de primer orden usa ISO 3166-2:AR. `citesELI` e `interpretsProvision` toman clases ELI como rango cuando la norma ya tiene un IRI ELI; eso no es conformidad con la ontología ELI. `aknElement` guarda solo un nombre que existe en Akoma Ntoso 3.0 (`judgment`, `doc`, `motivation`, `judgmentSummary`, `opinion`) y no serializa el documento. No hay reglas LegalRuleML.
-
 ## 4. Validación
 
 Las formas SHACL de datos están en `shapes/arleko-ius-shapes.ttl`, aparte de la ontología. Cada módulo trae la suya. Comprueban instancias, no el archivo de la ontología. Ahí van las restricciones de negocio: una resolución sin órgano o sin fecha, un identificador sin esquema, una moneda que no es ISO 4217, un fuero o una materia de la clase equivocada. La ontología no las declara como `owl:Restriction`.
@@ -206,7 +297,7 @@ En OWL quedan los axiomas de estructura. La persona humana, la persona jurídica
 
 El grafo de datos debe incluir `ontology/arleko-ius-0.5.0.ttl`. pySHACL se ejecuta sin inferencia OWL: la instancia se tipea con la clase que exige la forma. Una advertencia no invalida el informe; un incumplimiento sí.
 
-El archivo de la ontología, sin instancias de caso ni de causa, es conforme. También lo es `tests/data/valido.ttl`, un amparo ante la Corte tipado como `CourtCase`, con nivel nacional, orden federal y función judicial. La batería `tests/test_shapes.py` tiene 19 pruebas y terminó sin fallos. Incluye los cuatro módulos. `tests/test_competency.py` agrega las preguntas sobre los cinco fueros.
+El archivo de la ontología, sin instancias de caso ni de causa, es conforme. También lo es `tests/data/valido.ttl`, un amparo ante la Corte tipado como `CourtCase`, con nivel nacional, orden federal y función judicial. La batería `tests/test_shapes.py` tiene 22 pruebas y terminó sin fallos. Incluye los cuatro módulos. `tests/test_competency.py` agrega las preguntas sobre los cinco fueros y sobre la cadena caso, causa, expediente, resolución, texto y cita.
 
 Para repetirla:
 
@@ -220,7 +311,7 @@ El perfil cubre estas comprobaciones:
 
 - `Case`, `ProsecutionCase`, `CourtCase` y los IRI en desuso `Caso` y `Causa`: `hasNature` obligatoria y única; al menos un `hasFile`. Si `hasFile` e `inCase` están afirmados, no pueden contradecirse.
 - `CaseFile`: `inCase` y `handledBy` obligatorios y únicos. `caseYear` es `xsd:gYear` y `filingDate` es `xsd:date`.
-- `Decision`: `inFile`, `issuedBy` y `decisionDate` obligatorios y únicos. `decisionDate` es `xsd:date`.
+- `Decision`: `issuedBy` y `decisionDate` obligatorios y únicos. `inFile` es obligatorio, salvo en una acordada (`CourtAdministrativeRule`). `decisionDate` es `xsd:date`. Una resolución no la dicta una secretaría.
 - `DecisionText`: `isTextOf` obligatorio y único. `isAnonymized` es booleano y `decisionLanguage` es `xsd:language`.
 - `LegalBasisCitation`: `citationFunction` obligatoria. `citedNorm` y `citedVersion`, si están, son IRI.
 - `Participation`: `participant` es un `Agent` y `participantRole` es un `ParticipantRole`.
@@ -228,14 +319,14 @@ El perfil cubre estas comprobaciones:
 - `Claim` y `Sanction`: la moneda, si está, es un código alfabético ISO 4217 de tres letras.
 - `ResolvingBody`: si el orden y el nivel están los dos, tienen que coincidir. Si la función y el poder están los dos, no pueden contradecirse. Un fuero de módulo sin `skos:broadMatch` no pasa la forma de ese módulo.
 
-El Turtle vigente se parseó con RDFLib: 4.630 tripletas, 145 clases, 127 propiedades de objeto, 65 propiedades de datos, 2 propiedades de anotación, 326 conceptos SKOS, 39 esquemas y 24 unidades de primer orden. Las clases de vocabulario tienen individuos. Esa comprobación confirma que el archivo es Turtle válido. Las alineaciones suman 49 tripletas y también parsean. Las 26 pruebas de `tests/test_shapes.py` y `tests/test_competency.py` pasan. El ejemplo válido es una causa judicial, no un caso del ministerio público.
+El Turtle vigente se parseó con RDFLib: 5.852 tripletas, 147 clases, 132 propiedades de objeto, 71 propiedades de datos, 2 propiedades de anotación, 326 conceptos SKOS, 39 esquemas y 24 unidades de primer orden. Cada concepto tiene esquema, etiqueta y definición. ROBOT `validate-profile --profile DL` acepta el archivo, y HermiT no encuentra contradicción. Las clases de vocabulario tienen individuos. Las alineaciones suman 49 tripletas y también parsean. Las 34 pruebas de `tests/test_shapes.py` y `tests/test_competency.py` pasan. El ejemplo válido es una causa judicial, no un caso del ministerio público.
 
 ## 5. Límites del modelo
 
 - La materia es una lista nacional de dos niveles, no el catálogo de cada tipo penal. Un valor más fino se cuelga con `skos:broader`.
 - El padrón de localidades no está cargado. `geographicCode` guarda el indicador del INDEC o de otro estándar geográfico argentino. Las 23 provincias y la Ciudad Autónoma usan ISO 3166-2.
 - El núcleo no instancia juzgados ni fiscalías. Los módulos de Buenos Aires, de la Ciudad, de Córdoba y el supranacional traen el tribunal de cierre de cada uno, no el padrón. El resto de las provincias todavía no tiene módulo.
-- `CourtRegistry` es órgano del sistema de justicia y también dependencia. Una secretaría no sentencia por ser secretaría.
+- `CourtRegistry` es unidad del sistema de justicia y también dependencia. No es `ResolvingBody`: una secretaría no sentencia por ser secretaría.
 - Esta versión no decide si un precedente obliga, ni si una norma está vigente. Eso lo anota quien carga el grafo, con `ius:bindingEffect` y con AR-LEKO.
 - Los nombres locales están en inglés. Las etiquetas están en castellano.
 - El perfil SHACL cubre el núcleo de causa, expediente, resolución, identificador y moneda. Cada módulo añade el suyo. Una fuente puede añadir otro perfil.
@@ -281,16 +372,20 @@ Las preguntas de competencia están en `tests/test_competency.py` y corren sobre
 
 ## English summary
 
-**AR-LEKO-IUS (Ontology of Argentine Case Law), version 0.5.0**, is an OWL 2 ontology serialized in RDF 1.1 Turtle. It describes Argentine case law: a prosecution case (`ProsecutionCase`) and a court case (`CourtCase`), case files, decisions and their texts, resolving bodies, and a national list of subject-matter jurisdictions. Cited legislation points to [AR-LEKO](https://w3id.org/arleko) (`arleko:Norma`, `arleko:UnidadNormativa`, `arleko:Version`) and is not redefined here. Spanish is the primary language. Local names of classes and properties stay in English, with Spanish, English and Portuguese labels. The 23 provinces and the Autonomous City of Buenos Aires are ISO 3166-2:AR individuals (`terr:`). A locality or municipality carries `geographicCode`, an INDEC gazetteer indicator or another Argentine geographic standard. The gazetteer itself is not loaded. The person is an AR-LEKO-PER person in the alignments file. The participation and the role are not.
+**AR-LEKO-IUS 0.5.0** is an OWL 2 ontology of Argentine case law. Request `https://w3id.org/arleko/ius` with `Accept: text/turtle`. The prefix `ius:` is `https://w3id.org/arleko/ius#`.
 
-Canonical IRI: <https://w3id.org/arleko/ius>. Version IRI: <https://w3id.org/arleko/ius/0.5.0>. Prefixes: `ius:` = `https://w3id.org/arleko/ius#`, `iusv:` = `https://w3id.org/arleko/ius/vocab#`. Current Turtle: <https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.ttl>. HTML documentation: <https://ar-leko.github.io/ar-leko-ius-ontology/>. Language-model summaries: <https://ar-leko.github.io/ar-leko-ius-ontology/llms.txt> and <https://ar-leko.github.io/ar-leko-ius-ontology/llms-full.txt>.
+A graph uses `ProsecutionCase` for a public-prosecution investigation and `CourtCase` for a judicial proceeding. `CaseFile` is the docket of one body. `Decision` is the act and `DecisionText` is its wording. A court registry is a justice-system unit and is not the body that decides. Cite a statute with `citedNorm` and `citedVersion`, pointing at [AR-LEKO](https://w3id.org/arleko). Load [`alignments/arleko-ius-alignments.ttl`](alignments/arleko-ius-alignments.ttl) when the person should also be an [AR-LEKO-PER](https://w3id.org/arleko/per) person. Validate instance data with `shapes/arleko-ius-shapes.ttl` and pySHACL, with OWL inference off.
 
-The current Turtle file parses with RDFLib: **4,630 triples, 145 named classes, 127 object properties, 65 datatype properties, 326 SKOS concepts in 39 schemes, and 24 first-order territories**. Provincial fueros, organs and proceedings live in modules and map to the core with `skos:broadMatch`. `dcterms:conformsTo` lists only vocabularies the ontology uses. The ECLI-shaped identifier is a local convention, and `aknElement` names only elements that exist in Akoma Ntoso 3.0. Alignments are a separate file and are not imported. SHACL validation is implemented in `shapes/arleko-ius-shapes.ttl` and was run with pySHACL, without OWL inference. The ontology file alone conforms, and so does `tests/data/valido.ttl`. The suites `tests/test_shapes.py` and `tests/test_competency.py` have 26 tests and passed.
+The file conforms to OWL 2 DL, Dublin Core, SKOS, ORG, PROV-O, FOAF and ADMS. Provinces use ISO 3166-2:AR. Money uses an ISO 4217 alphabetic code. Two properties take ELI classes as their range. `localEcliIdentifier` copies ECLI syntax; AR is not a registered ECLI country code. `aknElement` names an Akoma Ntoso 3.0 element and does not serialize the decision. [AR-LEKO-JUR](https://w3id.org/arleko-jur) shares the prosecution-case / court-case distinction as a `seeAlso` link.
+
+Cite this version: ar-leko. AR-LEKO-IUS 0.5.0. Ontology of Argentine Case Law. https://w3id.org/arleko/ius/0.5.0
 
 ## Resumo em português
 
-**AR-LEKO-IUS (Ontologia da jurisprudência argentina), versão 0.5.0**, é uma ontologia OWL 2 serializada em RDF 1.1 Turtle. Descreve a jurisprudência argentina: o caso do Ministério Público e a causa judicial, os autos, as decisões e a sua anatomia, os órgãos que decidem e a lista nacional de competências materiais. As normas citadas apontam para a [AR-LEKO](https://w3id.org/arleko) e não são redefinidas aqui. O castelhano é o idioma principal.
+A **AR-LEKO-IUS 0.5.0** é uma ontologia OWL 2 da jurisprudência argentina. Peça `https://w3id.org/arleko/ius` com `Accept: text/turtle`. O prefixo `ius:` é `https://w3id.org/arleko/ius#`.
 
-IRI canônico: <https://w3id.org/arleko/ius>. IRI da versão: <https://w3id.org/arleko/ius/0.5.0>. Prefixos: `ius:` = `https://w3id.org/arleko/ius#`, `iusv:` = `https://w3id.org/arleko/ius/vocab#`. Turtle vigente: <https://ar-leko.github.io/ar-leko-ius-ontology/ontology/arleko-ius.ttl>. Documentação HTML: <https://ar-leko.github.io/ar-leko-ius-ontology/>. Resumos para modelos: <https://ar-leko.github.io/ar-leko-ius-ontology/llms.txt> e <https://ar-leko.github.io/ar-leko-ius-ontology/llms-full.txt>.
+O grafo usa `ProsecutionCase` para a investigação do Ministério Público e `CourtCase` para o processo judicial. `CaseFile` são os autos de um órgão. `Decision` é o ato e `DecisionText` é o seu texto. A secretaria é uma unidade do sistema de justiça e não é o órgão que decide. A norma citada liga-se à [AR-LEKO](https://w3id.org/arleko) com `citedNorm` e `citedVersion`. O arquivo de alinhamentos faz da pessoa uma pessoa de [AR-LEKO-PER](https://w3id.org/arleko/per). Os dados validam-se com `shapes/arleko-ius-shapes.ttl` e pySHACL, sem inferência OWL.
 
-O Turtle vigente foi analisado com RDFLib: **4.630 triplas, 145 classes, 127 propriedades de objeto, 65 propriedades de dados, 326 conceitos SKOS em 39 esquemas e 24 unidades territoriais de primeiro nível**. Os alinhamentos estão num arquivo separado e não são importados. A validação SHACL está em `shapes/arleko-ius-shapes.ttl` e foi executada com pySHACL, sem inferência OWL. O arquivo da ontologia, sozinho, está conforme, tal como `tests/data/valido.ttl`. As suítes `tests/test_shapes.py` e `tests/test_competency.py` têm 26 testes e passaram.
+O arquivo está conforme a OWL 2 DL, Dublin Core, SKOS, ORG, PROV-O, FOAF e ADMS. As províncias usam ISO 3166-2:AR. A moeda é um código alfabético ISO 4217. Duas propriedades tomam classes ELI como alcance. `localEcliIdentifier` copia a forma do ECLI; AR não é um código de país ECLI. `aknElement` nomeia um elemento de Akoma Ntoso 3.0 e não serializa a decisão. A [AR-LEKO-JUR](https://w3id.org/arleko-jur) partilha a distinção entre caso e causa por `seeAlso`.
+
+Citação: ar-leko. AR-LEKO-IUS 0.5.0. Ontologia da jurisprudência argentina. https://w3id.org/arleko/ius/0.5.0

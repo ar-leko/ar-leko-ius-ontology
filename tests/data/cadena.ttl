@@ -1,0 +1,81 @@
+@prefix ex:   <https://example.org/arleko-ius/id/> .
+@prefix ius:  <https://w3id.org/arleko/ius#> .
+@prefix iusv: <https://w3id.org/arleko/ius/vocab#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Caso del ministerio público, causa judicial, expediente, resolución,
+# texto original y anonimizado, participación del fiscal y cita con versión.
+
+ex:fiscalia-cadena a ius:PublicProsecutionOffice , ius:ResolvingBody ;
+    ius:bodyName "Fiscalía de ejemplo" ;
+    ius:governmentLevel iusv:level_Provincial ;
+    ius:adjudicativeFunction iusv:function_Fiscal .
+
+ex:juzgado-cadena a ius:SingleJudgeCourt , ius:ResolvingBody ;
+    ius:bodyName "Juzgado de ejemplo" ;
+    ius:governmentLevel iusv:level_Provincial ;
+    ius:belongsToOrder iusv:order_Provincial ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    ius:localCourtCode "EJ" .
+
+ex:caso-cadena a ius:ProsecutionCase ;
+    ius:caseCaption "Investigación de ejemplo" ;
+    ius:hasNature iusv:nature_CriminalProsecution ;
+    ius:hasFile ex:legajo-cadena ;
+    ius:hasParticipation ex:part-fiscal-cadena .
+
+ex:legajo-cadena a ius:CaseFile ;
+    ius:inCase ex:caso-cadena ;
+    ius:handledBy ex:fiscalia-cadena .
+
+ex:causa-cadena a ius:CourtCase ;
+    ius:caseCaption "Causa de ejemplo" ;
+    ius:hasNature iusv:nature_CriminalProsecution ;
+    ius:originatingProsecutionCase ex:caso-cadena ;
+    ius:hasFile ex:exp-cadena ;
+    ius:hasParticipation ex:part-fiscal-cadena .
+
+ex:exp-cadena a ius:CaseFile ;
+    ius:inCase ex:causa-cadena ;
+    ius:handledBy ex:juzgado-cadena .
+
+ex:persona-cadena a ius:NaturalPerson ;
+    ius:personDisplayName "Fiscal de ejemplo" .
+
+ex:part-fiscal-cadena a ius:Participation ;
+    ius:participationIn ex:causa-cadena ;
+    ius:participant ex:persona-cadena ;
+    ius:participantRole iusv:role_PublicProsecutor ;
+    ius:anonymizedLabel "la fiscalía" .
+
+ex:res-cadena a ius:Decision ;
+    ius:inFile ex:exp-cadena ;
+    ius:issuedBy ex:juzgado-cadena ;
+    ius:decisionDate "2024-08-01"^^xsd:date ;
+    ius:hasText ex:texto-original-cadena , ex:texto-anonimo-cadena ;
+    ius:hasLegalBasis ex:cita-cadena ;
+    ius:localEcliIdentifier "ECLI:AR:EJ:2024:1" ;
+    ius:hasDecisionParticipation ex:voto-cadena .
+
+ex:texto-original-cadena a ius:DecisionText ;
+    ius:isTextOf ex:res-cadena ;
+    ius:isAnonymized false ;
+    ius:fullText "Texto original de ejemplo." .
+
+ex:texto-anonimo-cadena a ius:DecisionText ;
+    ius:isTextOf ex:res-cadena ;
+    ius:isAnonymized true ;
+    ius:fullText "Texto anonimizado de ejemplo." .
+
+ex:cita-cadena a ius:LegalBasisCitation ;
+    ius:citingDecision ex:res-cadena ;
+    ius:citationFunction iusv:cite_Applies ;
+    ius:citedNorm <https://example.org/arleko/norma/codigo-penal> ;
+    ius:citedVersion <https://example.org/arleko/version/codigo-penal/2024> .
+
+ex:voto-cadena a ius:DecisionParticipation ;
+    ius:participant ex:persona-cadena ;
+    ius:participantRole iusv:role_PublicProsecutor ;
+    ius:participationInDecision ex:res-cadena ;
+    ius:decisionRole iusv:drole_Single .

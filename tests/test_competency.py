@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ONTO = ROOT / "ontology" / "arleko-ius-0.5.0.ttl"
 SHAPES = ROOT / "shapes" / "arleko-ius-shapes.ttl"
 CASOS = ROOT / "tests" / "data" / "cinco-fueros.ttl"
+CADENA = ROOT / "tests" / "data" / "cadena.ttl"
 
 
 def grafo() -> Graph:
@@ -126,6 +127,68 @@ class CompetencyTests(unittest.TestCase):
         )
         self.assertFalse(conforms, text)
         self.assertIn("no lleva taxId", text)
+
+    def test_cadena_conforme(self):
+        datos = Graph()
+        datos.parse(ONTO, format="turtle")
+        datos.parse(CADENA, format="turtle")
+        conforms, _, text = validate(
+            datos,
+            shacl_graph=self.formas,
+            inference="none",
+            abort_on_first=False,
+            allow_warnings=True,
+        )
+        self.assertTrue(conforms, text)
+        self.cadena = datos
+
+    def test_organo_que_resolvio(self):
+        datos = Graph()
+        datos.parse(ONTO, format="turtle")
+        datos.parse(CADENA, format="turtle")
+        filas = list(datos.query("""
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            SELECT ?organo
+            WHERE { ?decision ius:issuedBy ?organo }
+        """))
+        self.assertEqual(len(filas), 1)
+
+    def test_texto_anonimizado(self):
+        datos = Graph()
+        datos.parse(ONTO, format="turtle")
+        datos.parse(CADENA, format="turtle")
+        filas = list(datos.query("""
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            SELECT ?texto
+            WHERE { ?texto ius:isAnonymized true }
+        """))
+        self.assertEqual(len(filas), 1)
+
+    def test_norma_y_version_citadas(self):
+        datos = Graph()
+        datos.parse(ONTO, format="turtle")
+        datos.parse(CADENA, format="turtle")
+        filas = list(datos.query("""
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            SELECT ?norma ?version
+            WHERE {
+                ?cita ius:citedNorm ?norma ;
+                    ius:citedVersion ?version .
+            }
+        """))
+        self.assertEqual(len(filas), 1)
+
+    def test_participacion_fiscal(self):
+        datos = Graph()
+        datos.parse(ONTO, format="turtle")
+        datos.parse(CADENA, format="turtle")
+        filas = list(datos.query("""
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            PREFIX iusv: <https://w3id.org/arleko/ius/vocab#>
+            SELECT ?part
+            WHERE { ?part ius:participantRole iusv:role_PublicProsecutor }
+        """))
+        self.assertEqual(len(filas), 2)
 
 
 if __name__ == "__main__":

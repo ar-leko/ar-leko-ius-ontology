@@ -7,6 +7,7 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix org:    <http://www.w3.org/ns/org#> .
 
 # Formas para datos de jurisprudencia, no para el archivo de la ontología.
 # El grafo de datos tiene que incluir ontology/arleko-ius-0.5.0.ttl para que
@@ -106,6 +107,11 @@ shape:CaseFile a sh:NodeShape ;
         sh:message "Expediente: hasIdentifier debe ser un Identifier."@es ;
     ] ;
     sh:property [
+        sh:path ius:hasSubject ;
+        sh:class ius:SubjectMatter ;
+        sh:message "Expediente: hasSubject debe ser una materia."@es ;
+    ] ;
+    sh:property [
         sh:path ius:derivedFromSource ;
         sh:class prov:Entity ;
         sh:message "Expediente: derivedFromSource debe ser un prov:Entity."@es ;
@@ -115,9 +121,31 @@ shape:Decision a sh:NodeShape ;
     sh:targetClass ius:Decision ;
     sh:property [
         sh:path ius:inFile ;
-        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:maxCount 1 ;
         sh:class ius:CaseFile ;
         sh:message "Resolución: inFile es obligatorio, único y debe ser un CaseFile."@es ;
+    ] ;
+    sh:sparql [
+        sh:message "Resolución: inFile es obligatorio, único y debe ser un CaseFile."@es ;
+        sh:select """
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            SELECT $this
+            WHERE {
+                FILTER NOT EXISTS { $this a ius:CourtAdministrativeRule }
+                FILTER NOT EXISTS { $this ius:inFile ?expediente }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Resolución: la secretaría no es el órgano que la dicta."@es ;
+        sh:select """
+            PREFIX ius: <https://w3id.org/arleko/ius#>
+            SELECT $this
+            WHERE {
+                $this ius:issuedBy ?organo .
+                ?organo a ius:CourtRegistry .
+            }
+        """ ;
     ] ;
     sh:property [
         sh:path ius:issuedBy ;
@@ -213,6 +241,11 @@ shape:Identifier a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:class ius:IdentifierScheme ;
         sh:message "Identificador: identifierScheme es obligatorio, único y debe ser un IdentifierScheme."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:identifierIssuer ;
+        sh:class org:Organization ;
+        sh:message "Identificador: identifierIssuer debe ser una org:Organization."@es ;
     ] .
 
 shape:ResolvingBodyAxes a sh:NodeShape ;
@@ -221,6 +254,11 @@ shape:ResolvingBodyAxes a sh:NodeShape ;
         sh:path ius:hasIdentifier ;
         sh:class ius:Identifier ;
         sh:message "Órgano: hasIdentifier debe ser un Identifier."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:locatedIn ;
+        sh:class ius:TerritorialUnit ;
+        sh:message "Órgano: locatedIn debe ser una TerritorialUnit."@es ;
     ] ;
     sh:property [
         sh:path ius:hasSubjectMatterJurisdiction ;
@@ -312,7 +350,9 @@ shape:ParticipationPublica a sh:NodeShape ;
             WHERE {
                 $this ius:isAnonymized true .
                 $this ius:participant ?persona .
-                ?persona ius:taxId ?cuit .
+                { ?persona ius:taxId ?cuit }
+                UNION
+                { ?persona ius:personTaxId ?cuit }
             }
         """ ;
     ] .
@@ -335,4 +375,66 @@ shape:ProfessionalRegistration a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:class ius:ProfessionalCollege ;
         sh:message "Matrícula: issuedByCollege es obligatorio y debe ser un colegio."@es ;
+    ] .
+
+shape:Confidencialidad a sh:NodeShape ;
+    sh:targetClass ius:Case , ius:ProsecutionCase , ius:CourtCase , ius:Caso , ius:Causa ,
+        ius:CaseFile , ius:Decision , ius:DecisionText , ius:Participation ;
+    sh:property [
+        sh:path ius:hasConfidentiality ;
+        sh:class ius:ConfidentialityLevel ;
+        sh:message "hasConfidentiality debe ser un ConfidentialityLevel."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:isAnonymized ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+        sh:message "isAnonymized admite un solo valor y debe ser xsd:boolean."@es ;
+    ] .
+
+shape:Proteccion a sh:NodeShape ;
+    sh:targetClass ius:Case , ius:ProsecutionCase , ius:CourtCase , ius:Caso , ius:Causa , ius:Participation ;
+    sh:property [
+        sh:path ius:hasProtection ;
+        sh:class ius:ProtectionCategory ;
+        sh:message "hasProtection debe ser una ProtectionCategory."@es ;
+    ] .
+
+shape:EnProvincia a sh:NodeShape ;
+    sh:targetClass ius:Locality , ius:JudicialDistrict , ius:LocalDivision , ius:Municipality ;
+    sh:property [
+        sh:path ius:inProvince ;
+        sh:or (
+            [ sh:class ius:Province ]
+            [ sh:class ius:AutonomousCity ]
+        ) ;
+        sh:message "inProvince debe ser una Province o una AutonomousCity."@es ;
+    ] .
+
+shape:Plazo a sh:NodeShape ;
+    sh:targetClass ius:ProceduralDeadline ;
+    sh:property [
+        sh:path ius:deadlineOf ;
+        sh:or (
+            [ sh:class ius:Case ]
+            [ sh:class ius:CaseFile ]
+        ) ;
+        sh:message "deadlineOf debe ser un Case o un CaseFile."@es ;
+    ] .
+
+shape:Dictamen a sh:NodeShape ;
+    sh:targetClass ius:ProsecutorialOpinion ;
+    sh:property [
+        sh:path ius:issuedBy ;
+        sh:class ius:ResolvingBody ;
+        sh:message "Dictamen: issuedBy debe ser un ResolvingBody."@es ;
+    ] .
+
+shape:Montos a sh:NodeShape ;
+    sh:targetClass ius:Claim , ius:Sanction ;
+    sh:property [
+        sh:path ius:amountReferenceDate ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "amountReferenceDate admite un solo valor y debe ser xsd:date."@es ;
     ] .

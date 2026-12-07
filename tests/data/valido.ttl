@@ -9,7 +9,7 @@ ex:csjn a ius:SupremeCourt , ius:ResolvingBody ;
     ius:belongsToOrder iusv:order_Federal ;
     ius:adjudicativeFunction iusv:function_Judicial ;
     ius:belongsToBranch iusv:branch_Judicial ;
-    ius:ecliCourtCode "CSJN" .
+    ius:localCourtCode "CSJN" .
 
 ex:causa a ius:CourtCase ;
     ius:caseCaption "Pérez c/ Estado Nacional s/ amparo" ;

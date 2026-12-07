@@ -53,7 +53,7 @@ Tesauro SAIJ, CUIJ de la Ciudad Autónoma, Wikidata, INDEC, URN:LEX, LexML y las
 
 ELI: ius:citesELI e ius:interpretsProvision toman clases de la ontología ELI como rango cuando la norma ya tiene IRI ELI. Eso no es conformidad con la ontología ELI.
 
-ECLI: ius:ecliIdentifier copia la forma ECLI:AR:[órgano]:[año]:[id]. AR no es un código de país registrado en el European Case Law Identifier.
+ECLI: ius:localEcliIdentifier copia la forma ECLI:AR:[órgano]:[año]:[id]. ius:ecliIdentifier es el nombre en desuso. AR no es un código de país registrado en el European Case Law Identifier. La secretaría es unidad del sistema de justicia y no es un órgano que resuelve. El tribunal administrativo no es un órgano judicial.
 
 Akoma Ntoso: ius:aknElement guarda el nombre de un elemento que existe en Akoma Ntoso 3.0. No serializa la resolución.
 

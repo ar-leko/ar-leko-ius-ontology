@@ -1,0 +1,55 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ontology:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install rdflib pyshacl
+
+      - name: Download ROBOT
+        run: |
+          curl -sL -o /tmp/robot.jar \
+            https://github.com/ontodev/robot/releases/download/v1.9.8/robot.jar
+
+      - name: OWL 2 DL profile
+        run: |
+          java -jar /tmp/robot.jar validate-profile \
+            --profile DL \
+            --input ontology/arleko-ius-0.5.0.ttl
+
+      - name: Reason with ELK
+        run: |
+          java -jar /tmp/robot.jar reason \
+            --reasoner ELK \
+            --input ontology/arleko-ius-0.5.0.ttl \
+            --output /tmp/arleko-ius-elk.owl
+
+      - name: Reason with HermiT
+        run: |
+          java -jar /tmp/robot.jar reason \
+            --reasoner HermiT \
+            --input ontology/arleko-ius-0.5.0.ttl \
+            --output /tmp/arleko-ius-hermit.owl
+
+      - name: pySHACL unit tests
+        run: python -m unittest tests.test_shapes tests.test_competency tests.test_examples

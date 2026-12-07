@@ -137,8 +137,10 @@ ex:file-AR-B-2024-familia a ius:CaseFile ;
 ex:id-AR-B-2024-familia a ius:Identifier ;
     ius:identifierValue "F-3/2024" ;
     ius:identifierScheme iusv:scheme_Expediente .
+ex:person-AR-B-2024-familia a ius:NaturalPerson .
 ex:part-AR-B-2024-familia a ius:Participation ;
     ius:participationIn ex:case-AR-B-2024-familia ;
+    ius:participant ex:person-AR-B-2024-familia ;
     ius:participantRole iusv:role_Plaintiff ;
     ius:hasProtection iusv:prot_Minor ;
     ius:isAnonymized true ;

@@ -8,6 +8,7 @@
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix org:    <http://www.w3.org/ns/org#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 
 # Formas para datos de jurisprudencia, no para el archivo de la ontología.
 # El grafo de datos tiene que incluir ontology/arleko-ius-0.5.0.ttl para que
@@ -15,10 +16,12 @@
 # inferencia OWL: la instancia se tipea con la clase que exige la forma.
 #
 # Las restricciones de negocio están aquí y en la forma de cada módulo.
-# La ontología no las declara como owl:Restriction.
+# El núcleo también declara owl:Restriction mínimas en Decision, Identifier
+# y CaseFile; SHACL sigue siendo la validación cerrada de carga.
 #
 # Alcance de esta versión: caso, causa, expediente, resolución, texto,
-# cita normativa, participación, identificador, moneda y los ejes del órgano.
+# cita normativa, participación, identificador, moneda, ejes del órgano,
+# aknElement, geographicCode y anclaje concepto→scheme.
 # El nivel, el orden y la función se pueden omitir.
 # Si se afirman juntos y se contradicen, el informe falla.
 # El módulo de cada jurisdicción tiene sus propias formas.
@@ -206,26 +209,46 @@ shape:LegalBasisCitation a sh:NodeShape ;
     ] ;
     sh:property [
         sh:path ius:citedNorm ;
+        sh:minCount 1 ;
         sh:nodeKind sh:IRI ;
-        sh:message "Cita: citedNorm debe ser el IRI de una arleko:Norma."@es ;
+        sh:message "Cita: citedNorm es obligatorio y debe ser el IRI de una arleko:Norma."@es ;
     ] ;
     sh:property [
         sh:path ius:citedVersion ;
         sh:nodeKind sh:IRI ;
-        sh:message "Cita: citedVersion debe ser el IRI de una arleko:Version."@es ;
+        sh:message "Cita: citedVersion debe ser el IRI de una arleko:Version vigente a los hechos o a la sentencia."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:citedVersionAt ;
+        sh:class ius:VersionTimepoint ;
+        sh:message "Cita: citedVersionAt debe ser un VersionTimepoint."@es ;
     ] .
 
 shape:Participation a sh:NodeShape ;
     sh:targetClass ius:Participation ;
     sh:property [
         sh:path ius:participant ;
+        sh:minCount 1 ; sh:maxCount 1 ;
         sh:class ius:Agent ;
-        sh:message "Participación: participant debe ser un Agent."@es ;
+        sh:message "Participación: participant es obligatorio, único y debe ser un Agent."@es ;
     ] ;
     sh:property [
         sh:path ius:participantRole ;
+        sh:minCount 1 ; sh:maxCount 1 ;
         sh:class ius:ParticipantRole ;
-        sh:message "Participación: participantRole debe ser un ParticipantRole."@es ;
+        sh:message "Participación: participantRole es obligatorio, único y debe ser un ParticipantRole."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:participationStart ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "Participación: participationStart admite un solo valor xsd:date."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:participationEnd ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "Participación: participationEnd admite un solo valor xsd:date."@es ;
     ] .
 
 shape:Identifier a sh:NodeShape ;
@@ -437,4 +460,136 @@ shape:Montos a sh:NodeShape ;
         sh:maxCount 1 ;
         sh:datatype xsd:date ;
         sh:message "amountReferenceDate admite un solo valor y debe ser xsd:date."@es ;
+    ] .
+
+shape:Sentencia a sh:NodeShape ;
+    sh:targetClass ius:FinalJudgment , ius:InterlocutoryDecision , ius:PlenaryDecision , ius:HomologationDecision ;
+    sh:property [
+        sh:path ius:issuedBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ius:AdjudicativeBody ;
+        sh:message "Sentencia: issuedBy debe ser un AdjudicativeBody."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:resolvesCase ;
+        sh:minCount 1 ;
+        sh:class ius:Case ;
+        sh:message "Sentencia: resolvesCase es obligatorio y debe ser un Case."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:hasText ;
+        sh:minCount 1 ;
+        sh:class ius:DecisionText ;
+        sh:message "Sentencia: hasText exige al menos un DecisionText."@es ;
+    ] .
+
+shape:AknElement a sh:NodeShape ;
+    sh:targetSubjectsOf ius:aknElement ;
+    sh:property [
+        sh:path ius:aknElement ;
+        sh:datatype xsd:string ;
+        sh:pattern "^(judgment|doc|opinion|motivation|judgmentBody|judgmentSummary|preface|preamble|body|conclusions|attachments|meta|coverPage|portion)$" ;
+        sh:message "aknElement debe ser un nombre de elemento de Akoma Ntoso 3.0 admitido por esta ontología."@es ;
+    ] .
+
+shape:GeographicCode a sh:NodeShape ;
+    sh:targetSubjectsOf ius:geographicCode ;
+    sh:property [
+        sh:path ius:geographicCode ;
+        sh:datatype xsd:string ;
+        sh:pattern "^([0-9]{2}|[0-9]{5}|[0-9]{8}|[A-Za-z0-9._-]{2,32})$" ;
+        sh:message "geographicCode debe ser un código INDEC de 2, 5 u 8 dígitos, u otro estándar geográfico argentino compacto."@es ;
+    ] .
+
+shape:ConceptoEnScheme a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:sparql [
+        sh:message "Concepto: todo skos:Concept del espacio iusv debe declarar skos:inScheme."@es ;
+        sh:select """
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this a skos:Concept .
+                FILTER (STRSTARTS(STR($this), "https://w3id.org/arleko/ius/vocab#"))
+                FILTER NOT EXISTS { $this skos:inScheme ?scheme }
+            }
+        """ ;
+    ] .
+
+shape:CaseFileIdentificado a sh:NodeShape ;
+    sh:targetClass ius:CaseFile ;
+    sh:property [
+        sh:path ius:hasIdentifier ;
+        sh:minCount 1 ;
+        sh:class ius:Identifier ;
+        sh:message "Expediente: hasIdentifier es obligatorio y debe ser un Identifier."@es ;
+    ] .
+
+shape:Firmeza a sh:NodeShape ;
+    sh:targetClass ius:Decision ;
+    sh:property [
+        sh:path ius:becameFinalDate ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "Resolución: becameFinalDate / firmnessDate admite un solo valor xsd:date."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:isFinal ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+        sh:message "Resolución: isFinal admite un solo valor xsd:boolean."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:imposesSanction ;
+        sh:class ius:Sanction ;
+        sh:message "Resolución: imposesSanction / hasSanction debe ser un Sanction."@es ;
+    ] .
+
+shape:Pretension a sh:NodeShape ;
+    sh:targetClass ius:Claim ;
+    sh:property [
+        sh:path ius:claimOf ;
+        sh:class ius:Case ;
+        sh:message "Pretensión: claimOf debe ser un Case."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:claimCurrency ;
+        sh:maxCount 1 ;
+        sh:pattern "^[A-Z]{3}$" ;
+        sh:message "Pretensión: claimCurrency debe ser un código ISO 4217 de tres letras."@es ;
+    ] .
+
+shape:SecretariaUnidad a sh:NodeShape ;
+    sh:targetClass ius:CourtRegistry ;
+    sh:property [
+        sh:path ius:hasJusticeSystemStanding ;
+        sh:class ius:JusticeBody ;
+        sh:message "Secretaría: hasJusticeSystemStanding debe apuntar a un JusticeBody."@es ;
+    ] ;
+    sh:property [
+        sh:path ius:dependencyOf ;
+        sh:class ius:ResolvingBody ;
+        sh:message "Secretaría: dependencyOf debe ser un ResolvingBody."@es ;
+    ] .
+
+shape:IriIndividuoPublico a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            SELECT ?this
+            WHERE {
+                ?this ?p ?o .
+                FILTER (STRSTARTS(STR(?this), "https://w3id.org/arleko/ius/id/"))
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "IRI de individuo: debe seguir https://w3id.org/arleko/ius/id/{case|file|decision|text|organ|person}/{ISO-3166-2}/{año}/{clave}."@es ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                FILTER (!REGEX(STR($this), "^https://w3id\\\\.org/arleko/ius/id/(case|file|decision|text|organ|person)/[A-Z]{2}-[A-Z0-9]+/[0-9]{4}/[A-Za-z0-9._~-]+$"))
+            }
+        """ ;
     ] .

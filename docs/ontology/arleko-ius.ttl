@@ -126,9 +126,14 @@ xsd:duration a rdfs:Datatype .
         <https://w3id.org/arleko/per> ,
         <https://w3id.org/arleko-jur> ;
     dcterms:requires <https://w3id.org/arleko> ,
+        <https://w3id.org/arleko/1.3.0> ,
         <https://w3id.org/arleko/per> ,
+        <https://w3id.org/arleko/per/0.2.0> ,
         <https://w3id.org/arleko-jur> ,
+        <https://w3id.org/arleko-jur/1.0.1> ,
         <http://data.europa.eu/eli/ontology> ;
+    ius:compatibilityNote "Compatible con AR-LEKO 1.3.0 (normas y versiones citadas), AR-LEKO-PER 0.2.0 (persona y organización, vía alineaciones) y AR-LEKO-JUR 1.0.1 (distinción caso/causa para estadística, sin equivalencia de clases). El núcleo no hace owl:imports; el módulo opcional ontology/ius-core-imports.ttl sí importa esas ontologías para quien quiera cerrar el mundo."@es ,
+        "Compatible with AR-LEKO 1.3.0 (cited norms and versions), AR-LEKO-PER 0.2.0 (person and organization via alignments) and AR-LEKO-JUR 1.0.1 (prosecution/court case distinction for statistics, without class equivalence). The core has no owl:imports; the optional module ontology/ius-core-imports.ttl imports those ontologies for consumers who want a closed world."@en ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/es> ,
                     <http://id.loc.gov/vocabulary/iso639-1/en> ,
                     <http://id.loc.gov/vocabulary/iso639-1/pt> ,
@@ -202,6 +207,11 @@ CAMBIOS v0.5.0:
 - Las propiedades de datos y de objeto no especializan propiedades de anotación de Dublin Core ni de SKOS. El perfil es OWL 2 DL.
 - AR-LEKO, AR-LEKO-PER, AR-LEKO-JUR y la ontología ELI se requieren como referencias externas. No se importan.
 - La acordada puede no tener expediente. El nombre de la persona humana y su identificación tributaria van en propiedades propias de la capa personal. El nombre y el CUIT de la persona jurídica no.
+- Doce propiedades de carga ganan dominio o rango explícito: issuedBy, hasOutcome, resolvedBy, filedBy, appointedBy, isoCode, inProvince, derivedFromSource, hasIdentifier, previousIdentifier, casoOrigen y hasFuero. hasIdentifier cuelga de ius:Identifiable.
+- Restricciones OWL mínimas en Decision, Identifier y CaseFile. La sentencia exige AdjudicativeBody y resolvesCase. heldAt, hasDate, hasScheme y hasValue son sinónimos de handledBy, decisionDate, identifierScheme e identifierValue.
+- Capa relacional: firmnessDate/isFinal, participationStart/End, claimOf, hasSanction/sanctionOf, successorOf/predecessorOf, hasJusticeSystemStanding. CourtRegistry hereda solo de CourtDependency.
+- Disyunciones AdjudicativeBody/JusticeBody con AdministrativeAuthority y entre GovernmentLevel, JurisdictionalOrder, AdjudicativeFunction y GovernmentBranch.
+- dcterms:requires apunta también a las IRI de versión (AR-LEKO 1.3.0, PER 0.2.0, JUR 1.0.1). ius:compatibilityNote documenta el alcance.
 """@es .
 
 # Anotaciones de marcado
@@ -213,6 +223,10 @@ ius:aknElement a owl:AnnotationProperty ;
         "Name of an element that exists in Akoma Ntoso 3.0, the OASIS Akoma Ntoso Version 1.0 schema. It is a markup hint, not a serialization, and it does not state conformance. A name the schema does not define is not invented: the open document is doc and the reasoning section of a judgment is motivation."@en ;
     rdfs:range xsd:string ;
     rdfs:seeAlso <http://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/schemas/akomantoso30.xsd> .
+ius:compatibilityNote a owl:AnnotationProperty ;
+    rdfs:label "compatibility note"@en , "nota de compatibilidad"@es , "nota de compatibilidade"@pt ;
+    rdfs:comment "Dependencia de versión de una ontología hermana o de un vocabulario externo. Complementa dcterms:requires."@es ;
+    rdfs:range xsd:string .
 ius:disclosureLayer a owl:AnnotationProperty ;
     rdfs:label "disclosure layer"@en , "capa de circulación"@es , "camada de circulação"@pt ;
     rdfs:comment "Dice si el dato viaja en la capa pública, la que circula entre organismos, o en la capa personal. La capa pública se anonimiza según la Ley 25.326 y las Reglas de Heredia. No es una declaración de conformidad con esa ley."@es ;
@@ -223,19 +237,26 @@ ius:disclosureLayer a owl:AnnotationProperty ;
 # Judicial structure and territory
 #################################################################
 
+ius:Identifiable a owl:Class ;
+    rdfs:label "Identifiable"@en , "Identificable"@es , "Identificável"@pt ;
+    rdfs:comment "Entidad que puede llevar ius:hasIdentifier: caso, causa, expediente, resolución, órgano o publicación."@es .
+
 ius:ResolvingBody a owl:Class ;
+    rdfs:subClassOf ius:Identifiable ;
     rdfs:label "Resolving body"@en , "Órgano que resuelve"@es , "Órgão resolutor"@pt ;
     rdfs:subClassOf org:Organization ;
     rdfs:comment "Órgano que dicta resoluciones sobre un caso o una materia, en cualquier instancia: tribunal, fiscalía, defensoría, mediación, arbitraje o autoridad administrativa."@es .
 ius:JusticeBody a owl:Class ;
     rdfs:label "Justice body"@en , "Órgano del sistema de justicia"@es , "Órgão do sistema de justiça"@pt ;
     rdfs:subClassOf org:Organization ;
-    rdfs:comment "Unidad del sistema de justicia: tribunal, ministerio público, defensa o secretaría. No dicta resoluciones por el solo hecho de pertenecer al sistema. Quien adjudica es ius:AdjudicativeBody."@es .
+    rdfs:comment "Unidad del sistema de justicia: tribunal, ministerio público o defensa. No dicta resoluciones por el solo hecho de pertenecer al sistema. Quien adjudica es ius:AdjudicativeBody. La secretaría es ius:CourtDependency y se ancla con ius:hasJusticeSystemStanding."@es  ;
+    owl:disjointWith ius:AdministrativeAuthority .
 ius:AdjudicativeBody a owl:Class ;
     rdfs:label "Adjudicative body"@en , "Órgano que adjudica"@es , "Órgão que adjudica"@pt ;
     rdfs:subClassOf ius:ResolvingBody ;
     rdfs:subClassOf ius:JusticeBody ;
-    rdfs:comment "Órgano del sistema de justicia que dicta una decisión vinculante en una causa. La secretaría no es esta clase."@es .
+    rdfs:comment "Órgano del sistema de justicia que dicta una decisión vinculante en una causa. La secretaría no es esta clase."@es ;
+    owl:disjointWith ius:AdministrativeAuthority .
 ius:JudicialBody a owl:Class ;
     rdfs:label "Judicial body"@en , "Órgano jurisdiccional"@es , "Órgão judicial"@pt ;
     rdfs:subClassOf ius:AdjudicativeBody ;
@@ -278,12 +299,14 @@ ius:PublicProsecutionOffice a owl:Class ;
     rdfs:label "Public prosecution office"@en , "Ministerio Público Fiscal"@es , "Ministério Público (acusação)"@pt ;
     rdfs:subClassOf ius:JusticeBody ;
     rdfs:subClassOf ius:ResolvingBody ;
-    rdfs:comment "Fiscalía que dicta disposiciones. Es órgano del sistema de justicia y órgano que resuelve. No adjudica una causa como un tribunal."@es .
+    rdfs:comment "Fiscalía que dicta disposiciones. Es órgano del sistema de justicia y órgano que resuelve. No adjudica una causa como un tribunal."@es ;
+    owl:disjointWith ius:AdjudicativeBody .
 ius:PublicDefenseOffice a owl:Class ;
     rdfs:label "Public defense office"@en , "Ministerio Público de la Defensa"@es , "Defensoria pública"@pt ;
     rdfs:subClassOf ius:JusticeBody ;
     rdfs:subClassOf ius:ResolvingBody ;
-    rdfs:comment "Defensoría que dicta resoluciones propias. No es un tribunal."@es .
+    rdfs:comment "Defensoría que dicta resoluciones propias. No es un tribunal."@es ;
+    owl:disjointWith ius:AdjudicativeBody .
 ius:CourtDependency a owl:Class ;
     rdfs:label "Court dependency"@en , "Dependencia"@es , "Dependência"@pt ;
     rdfs:subClassOf org:OrganizationalUnit ;
@@ -291,13 +314,12 @@ ius:CourtDependency a owl:Class ;
 ius:CourtRegistry a owl:Class ;
     rdfs:label "Court registry (secretariat)"@en , "Secretaría"@es , "Secretaria ou cartório"@pt ;
     rdfs:subClassOf ius:CourtDependency ;
-    rdfs:subClassOf ius:JusticeBody ;
-    rdfs:subClassOf org:OrganizationalUnit ;
-    rdfs:comment "Secretaría del juzgado o del tribunal. Es dependencia y unidad del sistema de justicia. No es ius:ResolvingBody: no dicta la sentencia por ser secretaría."@es .
+    rdfs:comment "Secretaría del juzgado o del tribunal. Hereda solo de ius:CourtDependency. Que sea unidad del sistema de justicia se afirma con ius:hasJusticeSystemStanding hacia el órgano, no con herencia múltiple. No es ius:ResolvingBody: no dicta la sentencia por ser secretaría."@es .
 ius:AdministrativeAuthority a owl:Class ;
     rdfs:label "Administrative authority"@en , "Autoridad administrativa"@es , "Autoridade administrativa"@pt ;
     rdfs:subClassOf ius:ResolvingBody ;
-    rdfs:comment "Autoridad del poder administrador que dicta actos y sanciones, en el nivel nacional, provincial o municipal."@es .
+    rdfs:comment "Autoridad del poder administrador que dicta actos y sanciones, en el nivel nacional, provincial o municipal."@es ;
+    owl:disjointWith ius:AdjudicativeBody .
 ius:TaxAuthority a owl:Class ;
     rdfs:label "Tax authority (fisco)"@en , "Fisco (organismo recaudador)"@es , "Autoridade tributária (fisco)"@pt ;
     rdfs:subClassOf ius:AdministrativeAuthority .
@@ -356,11 +378,18 @@ ius:AdjudicativeFunction a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:comment "Cómo el órgano adjudica: función judicial, administrativa, alternativa o del ministerio público. No es el poder ni el orden."@es .
 
+
+# Disyunciones entre clases de control SKOS (anchura por scheme).
+ius:GovernmentLevel owl:disjointWith ius:JurisdictionalOrder , ius:AdjudicativeFunction , ius:GovernmentBranch .
+ius:JurisdictionalOrder owl:disjointWith ius:AdjudicativeFunction , ius:GovernmentBranch .
+ius:AdjudicativeFunction owl:disjointWith ius:GovernmentBranch .
+
 #################################################################
 # Case, case file and identifiers
 #################################################################
 
 ius:Case a owl:Class ;
+    rdfs:subClassOf ius:Identifiable ;
     rdfs:label "Case"@en , "Caso o causa"@es , "Caso ou causa"@pt ;
     rdfs:subClassOf prov:Entity ;
     rdfs:comment "Superclase de la investigación del ministerio público y del proceso judicial, en el mismo sentido que el protocolo de datos abiertos de justicia. No es el expediente de un órgano: ese es ius:CaseFile."@es ;
@@ -377,25 +406,45 @@ ius:CourtCase a owl:Class ;
     owl:disjointWith ius:ProsecutionCase .
 ius:Caso a owl:Class ;
     owl:equivalentClass ius:ProsecutionCase ;
-    owl:disjointWith ius:Causa ;
     owl:deprecated true ;
     rdfs:label "Prosecution case"@en , "Caso"@es , "Caso"@pt ;
-    rdfs:subClassOf ius:Case ;
-    rdfs:comment "IRI en desuso. El nombre vigente es ius:ProsecutionCase. Sigue siendo la misma clase."@es .
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:ProsecutionCase. Sigue siendo la misma clase. La subclase de Case y la disyunción con Causa las aporta la equivalencia con ProsecutionCase."@es .
 ius:Causa a owl:Class ;
     owl:equivalentClass ius:CourtCase ;
     owl:deprecated true ;
     rdfs:label "Court case"@en , "Causa"@es , "Causa"@pt ;
-    rdfs:subClassOf ius:Case ;
-    rdfs:comment "IRI en desuso. El nombre vigente es ius:CourtCase. Sigue siendo la misma clase."@es .
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:CourtCase. Sigue siendo la misma clase. La subclase de Case la aporta la equivalencia con CourtCase."@es .
 ius:CaseFile a owl:Class ;
+    rdfs:subClassOf ius:Identifiable ;
     rdfs:label "Case file"@en , "Expediente"@es , "Autos ou expediente"@pt ;
     rdfs:subClassOf prov:Entity ;
-    rdfs:comment "Expediente de un caso o de una causa en un órgano y una instancia. Suele tener número propio."@es .
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:handledBy ;
+        owl:someValuesFrom ius:ResolvingBody
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:hasIdentifier ;
+        owl:someValuesFrom ius:Identifier
+    ] ;
+    rdfs:comment "Expediente de un caso o de una causa en un órgano y una instancia. Suele tener número propio. Restricciones OWL: handledBy (heldAt) some ResolvingBody, hasIdentifier some Identifier."@es .
 ius:Identifier a owl:Class ;
     rdfs:label "Identifier"@en , "Identificador"@es , "Identificador"@pt ;
     rdfs:subClassOf adms:Identifier ;
-    rdfs:comment "Número o código de un caso, un expediente, una resolución, un órgano o una publicación. Pueden convivir varios."@es .
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:identifierScheme ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass ius:IdentifierScheme
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:identifierValue ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] ;
+    rdfs:comment "Número o código de un caso, un expediente, una resolución, un órgano o una publicación. Pueden convivir varios. Restricciones OWL: identifierScheme (hasScheme) y identifierValue (hasValue) exactamente 1."@es .
 ius:IdentifierScheme a owl:Class ;
     rdfs:label "Identifier scheme"@en , "Esquema de identificador"@es , "Esquema de identificador"@pt ;
     rdfs:subClassOf skos:Concept .
@@ -423,7 +472,6 @@ ius:Fuero a owl:Class ;
     owl:equivalentClass ius:SubjectMatterJurisdiction ;
     owl:deprecated true ;
     rdfs:label "Subject-matter jurisdiction"@en , "Fuero"@es , "Competência material"@pt ;
-    rdfs:subClassOf skos:Concept ;
     rdfs:comment "IRI en desuso. El nombre vigente es ius:SubjectMatterJurisdiction."@es .
 ius:InstanceLevel a owl:Class ;
     rdfs:label "Instance level"@en , "Nivel de instancia"@es , "Nível de instância"@pt ;
@@ -476,7 +524,9 @@ ius:AdministrativeClaim a owl:Class ;
     rdfs:label "Administrative claim or complaint"@en , "Reclamo o denuncia administrativa"@es , "Reclamação ou denúncia administrativa"@pt ;
     rdfs:subClassOf ius:InitiatingAct .
 ius:Claim a owl:Class ;
-    rdfs:label "Claim (pretensión)"@en , "Pretensión"@es , "Pedido ou pretensão"@pt .
+    rdfs:label "Claim (pretensión)"@en , "Pretensión"@es , "Pedido ou pretensão"@pt ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Pretensión de una parte en el caso o la causa. Se enlaza con ius:hasClaim / ius:claimOf. El objeto, el monto y la moneda van en claimObject, claimAmount y claimCurrency."@es .
 ius:Charge a owl:Class ;
     rdfs:label "Charge (imputación)"@en , "Imputación"@es , "Imputação"@pt ;
     rdfs:subClassOf prov:Entity ;
@@ -518,9 +568,27 @@ ius:Anonymizable a owl:Class ;
     rdfs:label "Anonymizable resource"@en , "Recurso anonimizable"@es , "Recurso anonimizável"@pt ;
     rdfs:comment "Recurso cuya circulación puede omitir el nombre. Lo son la participación y el texto de la resolución. ius:isAnonymized se afirma en esta clase, no en el acto de resolver."@es .
 ius:Decision a owl:Class ;
+    rdfs:subClassOf ius:Identifiable ;
     rdfs:label "Decision (resolution)"@en , "Resolución"@es , "Decisão (resolução)"@pt ;
     rdfs:subClassOf ius:ProceduralEvent ;
-    rdfs:comment "Acto de resolver: quién decide, cuándo y con qué resultado. No es el texto. El original, el anonimizado y cada idioma o formato son ius:DecisionText. No toda resolución es una sentencia: ius:aknElement judgment queda en la sentencia, la interlocutoria, el plenario y la homologación. El identificador local de forma ECLI identifica el acto, no cada texto. Una acordada puede no tener expediente."@es ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:issuedBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass ius:ResolvingBody
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:decisionDate ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:date
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:hasText ;
+        owl:someValuesFrom ius:DecisionText
+    ] ;
+    rdfs:comment "Acto de resolver: quién decide, cuándo y con qué resultado. No es el texto. El original, el anonimizado y cada idioma o formato son ius:DecisionText. No toda resolución es una sentencia: ius:aknElement judgment queda en la sentencia, la interlocutoria, el plenario y la homologación. El identificador local de forma ECLI identifica el acto, no cada texto. Una acordada puede no tener expediente. Restricciones OWL: issuedBy exactamente 1 ResolvingBody, decisionDate exactamente 1 xsd:date, hasText some DecisionText. La sentencia añade resolvesCase y AdjudicativeBody."@es ;
     owl:disjointWith ius:DecisionText .
 ius:DecisionText a owl:Class ;
     rdfs:label "Decision text"@en , "Texto de la resolución"@es , "Texto da decisão"@pt ;
@@ -531,15 +599,51 @@ ius:DecisionText a owl:Class ;
 ius:FinalJudgment a owl:Class ;
     rdfs:label "Final judgment"@en , "Sentencia definitiva"@es , "Sentença ou acórdão definitivo"@pt ;
     rdfs:subClassOf ius:Decision ;
+
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:issuedBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass ius:AdjudicativeBody
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:resolvesCase ;
+        owl:someValuesFrom ius:Case
+    ] ;
     ius:aknElement "judgment" .
 ius:InterlocutoryDecision a owl:Class ;
     rdfs:label "Interlocutory decision"@en , "Resolución interlocutoria"@es , "Decisão interlocutória"@pt ;
     rdfs:subClassOf ius:Decision ;
+
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:issuedBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass ius:AdjudicativeBody
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:resolvesCase ;
+        owl:someValuesFrom ius:Case
+    ] ;
     ius:aknElement "judgment" ;
     rdfs:comment "Akoma Ntoso 3 no tiene un elemento interlocutoryJudgment. Una resolución interlocutoria, si se marca como documento AKN, sigue siendo judgment."@es .
 ius:PlenaryDecision a owl:Class ;
     rdfs:label "Plenary decision (binding doctrine)"@en , "Fallo plenario"@es , "Decisão plenária (uniformização de jurisprudência)"@pt ;
     rdfs:subClassOf ius:Decision ;
+
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:issuedBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass ius:AdjudicativeBody
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:resolvesCase ;
+        owl:someValuesFrom ius:Case
+    ] ;
     ius:aknElement "judgment" .
 ius:CourtAdministrativeRule a owl:Class ;
     rdfs:label "Administrative resolution of a court (acordada)"@en , "Acordada"@es , "Resolução administrativa do tribunal"@pt ;
@@ -575,6 +679,18 @@ ius:OmbudsmanResolution a owl:Class ;
 ius:HomologationDecision a owl:Class ;
     rdfs:label "Homologation decision"@en , "Resolución homologatoria"@es , "Decisão de homologação"@pt ;
     rdfs:subClassOf ius:Decision ;
+
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:issuedBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass ius:AdjudicativeBody
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ius:resolvesCase ;
+        owl:someValuesFrom ius:Case
+    ] ;
     ius:aknElement "judgment" .
 ius:ArbitralAward a owl:Class ;
     rdfs:label "Arbitral award"@en , "Laudo arbitral"@es , "Sentença arbitral"@pt ;
@@ -653,7 +769,6 @@ ius:Considerando a owl:Class ;
     owl:equivalentClass ius:ReasoningParagraph ;
     owl:deprecated true ;
     rdfs:label "Reasoning paragraph"@en , "Considerando"@es , "Considerando"@pt ;
-    rdfs:subClassOf prov:Entity ;
     rdfs:comment "IRI en desuso. El nombre vigente es ius:ReasoningParagraph."@es .
 ius:Headnote a owl:Class ;
     rdfs:label "Headnote"@en , "Sumario"@es , "Sumário"@pt ;
@@ -664,7 +779,6 @@ ius:Sumario a owl:Class ;
     owl:equivalentClass ius:Headnote ;
     owl:deprecated true ;
     rdfs:label "Headnote"@en , "Sumario"@es , "Sumário"@pt ;
-    rdfs:subClassOf prov:Entity ;
     rdfs:comment "IRI en desuso. El nombre vigente es ius:Headnote."@es .
 ius:DecisionType a owl:Class ;
     rdfs:label "Decision type"@en , "Tipo de resolución"@es , "Tipo de decisão"@pt ;
@@ -820,6 +934,7 @@ ius:HoldingType a owl:Class ;
     rdfs:label "Holding type"@en , "Tipo de doctrina"@es , "Tipo de tese"@pt ;
     rdfs:subClassOf skos:Concept .
 ius:Publication a owl:Class ;
+    rdfs:subClassOf ius:Identifiable ;
     rdfs:label "Publication of a decision"@en , "Publicación de la resolución"@es , "Publicação da decisão"@pt ;
     rdfs:subClassOf prov:Entity .
 
@@ -834,13 +949,14 @@ ius:belongsToOrder a owl:ObjectProperty ;
     rdfs:range ius:JurisdictionalOrder .
 ius:hasSubjectMatterJurisdiction a owl:ObjectProperty ;
     rdfs:label "has subject-matter jurisdiction"@en , "tiene fuero"@es , "tem competência material"@pt ;
-    rdfs:comment "Fuero de un órgano, de un caso, de una causa o de un expediente. Un mismo juzgado puede tramitar una causa de otro fuero, por ejemplo un amparo. El sujeto no se cierra con una unión OWL."@es ;
+    rdfs:comment "Fuero de un órgano, de un caso, de una causa o de un expediente. Un mismo juzgado puede tramitar una causa de otro fuero, por ejemplo un amparo. El sujeto no se cierra con una unión OWL: el dominio queda abierto y la forma enumera las clases."@es ;
     rdfs:range ius:SubjectMatterJurisdiction .
 ius:hasFuero a owl:ObjectProperty ;
     owl:equivalentProperty ius:hasSubjectMatterJurisdiction ;
     owl:deprecated true ;
     rdfs:label "has subject-matter jurisdiction"@en , "tiene fuero"@es , "tem competência material"@pt ;
-    rdfs:comment "IRI en desuso. El nombre vigente es ius:hasSubjectMatterJurisdiction."@es .
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:hasSubjectMatterJurisdiction."@es ;
+    rdfs:range ius:SubjectMatterJurisdiction .
 ius:instanceLevel a owl:ObjectProperty ;
     rdfs:label "instance level"@en , "nivel de instancia"@es , "nível de instância"@pt ;
     rdfs:domain ius:ResolvingBody ;
@@ -872,7 +988,9 @@ ius:judicialDistrict a owl:ObjectProperty ;
     rdfs:range ius:JudicialDistrict .
 ius:inProvince a owl:ObjectProperty ;
     rdfs:label "in province or autonomous city"@en , "en la provincia o ciudad autónoma"@es , "na província ou cidade autônoma"@pt ;
-    rdfs:comment "La localidad, el departamento judicial, la división local o el municipio señalan su provincia o la Ciudad Autónoma. El objeto es ius:Province o ius:AutonomousCity. Esas clases no se imponen con una unión OWL."@es .
+    rdfs:comment "La localidad, el departamento judicial, la división local o el municipio señalan su provincia o la Ciudad Autónoma. El objeto es ius:Province o ius:AutonomousCity. El rango OWL es TerritorialUnit; la forma exige Province o AutonomousCity."@es ;
+    rdfs:domain ius:TerritorialUnit ;
+    rdfs:range ius:TerritorialUnit .
 ius:divisionType a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "division type"@en , "tipo de división"@es , "tipo de divisão"@pt ;
     rdfs:comment "Nombre local de la división: departamento, partido o comuna. El partido es una especie de departamento, no otra clase."@es ;
@@ -904,6 +1022,7 @@ ius:ISO4217Code a rdfs:Datatype ;
 ius:isoCode a owl:DatatypeProperty ;
     rdfs:label "ISO 3166-2 code"@en , "código ISO 3166-2"@es , "código ISO 3166-2"@pt ;
     rdfs:comment "Código ISO 3166-2:AR de una provincia o de la Ciudad Autónoma, por ejemplo AR-B o AR-C."@es ;
+    rdfs:domain ius:TerritorialUnit ;
     rdfs:range xsd:string ;
     rdfs:seeAlso <https://www.iso.org/iso-3166-country-codes.html> .
 ius:geographicCode a owl:DatatypeProperty ;
@@ -941,8 +1060,20 @@ ius:inCase a owl:ObjectProperty ;
     rdfs:range ius:Case .
 ius:handledBy a owl:ObjectProperty ;
     rdfs:label "handled by body"@en , "tramitado por"@es , "tramitado por"@pt ;
+    rdfs:comment "Órgano ante el cual tramita el expediente. El rango es ResolvingBody. ius:heldAt es el mismo vínculo con nombre de anclaje."@es ;
     rdfs:domain ius:CaseFile ;
     rdfs:range ius:ResolvingBody .
+ius:heldAt a owl:ObjectProperty ;
+    owl:equivalentProperty ius:handledBy ;
+    rdfs:label "held at"@en , "radicado en"@es , "tramitado em"@pt ;
+    rdfs:comment "Sinónimo de ius:handledBy. El expediente está radicado en un órgano del sistema de justicia que resuelve."@es ;
+    rdfs:domain ius:CaseFile ;
+    rdfs:range ius:ResolvingBody .
+ius:resolvesCase a owl:ObjectProperty ;
+    rdfs:label "resolves case"@en , "resuelve el caso o la causa"@es , "resolve o caso ou a causa"@pt ;
+    rdfs:comment "Atajo de la resolución al caso o a la causa que decide. La vía canónica sigue siendo inFile e inCase. Una acordada puede omitirlo."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Case .
 ius:atInstance a owl:ObjectProperty ;
     rdfs:label "at instance"@en , "en la instancia"@es , "na instância"@pt ;
     rdfs:domain ius:CaseFile ;
@@ -1006,7 +1137,9 @@ ius:casoOrigen a owl:ObjectProperty ;
     owl:equivalentProperty ius:originatingProsecutionCase ;
     owl:deprecated true ;
     rdfs:label "originating prosecution case"@en , "caso de origen"@es , "caso de origem"@pt ;
-    rdfs:comment "IRI en desuso. El nombre vigente es ius:originatingProsecutionCase."@es .
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:originatingProsecutionCase."@es ;
+    rdfs:domain ius:CourtCase ;
+    rdfs:range ius:ProsecutionCase .
 ius:hasConfidentiality a owl:ObjectProperty ;
     rdfs:label "confidentiality level"@en , "nivel de confidencialidad"@es , "nível de sigilo"@pt ;
     rdfs:comment "Nivel de reserva de un caso, una causa, un expediente, una resolución, un texto o una participación. No tiene dominio único: la forma enumera esas clases."@es ;
@@ -1051,15 +1184,23 @@ ius:keyword a owl:DatatypeProperty ;
 
 ius:hasIdentifier a owl:ObjectProperty ;
     rdfs:label "has identifier"@en , "tiene identificador"@es , "tem identificador"@pt ;
-    rdfs:comment "Identificador de un caso, una causa, un expediente, una resolución, un órgano o una publicación."@es ;
+    rdfs:comment "Identificador de un caso, una causa, un expediente, una resolución, un órgano o una publicación. El dominio es ius:Identifiable."@es ;
+    rdfs:domain ius:Identifiable ;
     rdfs:range ius:Identifier .
 ius:previousIdentifier a owl:ObjectProperty ;
     rdfs:label "has previous identifier"@en , "tiene identificador previo"@es , "tem identificador anterior"@pt ;
     rdfs:comment "Otro número que tuvo el mismo caso, la misma causa o el mismo expediente. No dice que un identificador haya sido reemplazado por otro: eso es ius:supersedesIdentifier."@es ;
+    rdfs:domain ius:Identifiable ;
     rdfs:range ius:Identifier ;
     rdfs:subPropertyOf ius:hasIdentifier .
 ius:identifierScheme a owl:ObjectProperty ;
     rdfs:label "identifier scheme"@en , "esquema del identificador"@es , "esquema do identificador"@pt ;
+    rdfs:domain ius:Identifier ;
+    rdfs:range ius:IdentifierScheme .
+ius:hasScheme a owl:ObjectProperty ;
+    owl:equivalentProperty ius:identifierScheme ;
+    rdfs:label "has scheme"@en , "tiene esquema"@es , "tem esquema"@pt ;
+    rdfs:comment "Sinónimo de ius:identifierScheme."@es ;
     rdfs:domain ius:Identifier ;
     rdfs:range ius:IdentifierScheme .
 ius:identifierStatus a owl:ObjectProperty ;
@@ -1094,6 +1235,12 @@ ius:identifierValue a owl:DatatypeProperty ;
     rdfs:domain ius:Identifier ;
     rdfs:range xsd:string ;
     rdfs:seeAlso skos:notation , dcterms:identifier .
+ius:hasValue a owl:DatatypeProperty ;
+    owl:equivalentProperty ius:identifierValue ;
+    rdfs:label "has value"@en , "tiene valor"@es , "tem valor"@pt ;
+    rdfs:comment "Sinónimo de ius:identifierValue."@es ;
+    rdfs:domain ius:Identifier ;
+    rdfs:range xsd:string .
 ius:validFrom a owl:DatatypeProperty ;
     rdfs:label "valid from"@en , "válido desde"@es , "válido desde"@pt ;
     rdfs:comment "Inicio de vigencia de un identificador, una designación, una participación, un órgano o una denominación del órgano."@es ;
@@ -1142,11 +1289,13 @@ ius:inFile a owl:ObjectProperty ;
     rdfs:range ius:CaseFile .
 ius:issuedBy a owl:ObjectProperty ;
     rdfs:label "issued by"@en , "emitido por"@es , "emitido por"@pt ;
-    rdfs:comment "Órgano que emite una resolución o un dictamen del ministerio público. La forma de la resolución lo exige."@es ;
+    rdfs:comment "Órgano que emite una resolución o un dictamen del ministerio público. El dominio es ius:ProceduralEvent. La forma de la resolución lo exige."@es ;
+    rdfs:domain ius:ProceduralEvent ;
     rdfs:range ius:ResolvingBody .
 ius:hasOutcome a owl:ObjectProperty ;
     rdfs:label "has outcome"@en , "tiene resultado"@es , "tem resultado"@pt ;
     rdfs:comment "Resultado de una resolución o de una audiencia de mediación."@es ;
+    rdfs:domain ius:ProceduralEvent ;
     rdfs:range ius:Outcome .
 ius:reviewsDecision a owl:ObjectProperty ;
     rdfs:label "reviews decision"@en , "revisa la resolución"@es , "revê a decisão"@pt ;
@@ -1159,10 +1308,12 @@ ius:appealAgainst a owl:ObjectProperty ;
 ius:resolvedBy a owl:ObjectProperty ;
     rdfs:label "resolved by decision"@en , "resuelto por la resolución"@es , "resolvido pela decisão"@pt ;
     rdfs:comment "Resolución que resuelve un recurso o un planteo."@es ;
+    rdfs:domain ius:ProceduralEvent ;
     rdfs:range ius:Decision .
 ius:filedBy a owl:ObjectProperty ;
     rdfs:label "filed by"@en , "presentado por"@es , "apresentado por"@pt ;
     rdfs:comment "Participación que presenta un recurso, un planteo o un acto de inicio."@es ;
+    rdfs:domain ius:ProceduralEvent ;
     rdfs:range ius:Participation .
 ius:hasOpinion a owl:ObjectProperty ;
     rdfs:label "has opinion (vote)"@en , "tiene voto"@es , "tem voto"@pt ;
@@ -1224,6 +1375,13 @@ ius:decisionDate a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:domain ius:Decision ;
     rdfs:range xsd:date ;
     rdfs:subPropertyOf ius:eventDate .
+ius:hasDate a owl:DatatypeProperty ;
+    owl:equivalentProperty ius:decisionDate ;
+    rdfs:label "has date"@en , "tiene fecha"@es , "tem data"@pt ;
+    rdfs:comment "Sinónimo de ius:decisionDate."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:date .
+
 ius:eventDate a owl:DatatypeProperty ;
     rdfs:label "event date"@en , "fecha del acto"@es , "data do ato"@pt ;
     rdfs:domain ius:ProceduralEvent ;
@@ -1236,6 +1394,7 @@ ius:notificationDate a owl:DatatypeProperty ;
     rdfs:seeAlso dcterms:date .
 ius:becameFinalDate a owl:DatatypeProperty ;
     rdfs:label "date became final"@en , "fecha de firmeza"@es , "data do trânsito em julgado"@pt ;
+    rdfs:comment "Fecha en que la resolución queda firme (tránsito en juzgado). ius:firmnessDate es sinónimo. El booleano ius:isFinal puede afirmarse sin fecha."@es ;
     rdfs:domain ius:Decision ;
     rdfs:range xsd:date ;
     rdfs:seeAlso dcterms:date .
@@ -1397,7 +1556,8 @@ ius:onBehalfOf a owl:ObjectProperty ;
 ius:appointedBy a owl:ObjectProperty ;
     rdfs:label "appointed by"@en , "designado por"@es , "nomeado por"@pt ;
     rdfs:comment "Quien designa es un agente o un órgano."@es ;
-    rdfs:domain ius:Participation .
+    rdfs:domain ius:Participation ;
+    rdfs:range ius:Agent .
 ius:appointmentMode a owl:ObjectProperty ;
     rdfs:label "appointment mode"@en , "modo de designación"@es , "modo de nomeação"@pt ;
     rdfs:domain ius:Participation ;
@@ -1716,6 +1876,7 @@ ius:textPublishedAs a owl:ObjectProperty ;
 ius:derivedFromSource a owl:ObjectProperty ;
     rdfs:label "derived from source"@en , "derivado de la fuente"@es , "derivado da fonte"@pt ;
     rdfs:comment "Fuente de la que se toma una resolución o un expediente. El objeto es un prov:Entity. Si esa fuente es una publicación de esta ontología, se tipa además ius:Publication. No es subpropiedad de dcterms:source."@es ;
+    rdfs:domain ius:Identifiable ;
     rdfs:range prov:Entity ;
     rdfs:subPropertyOf prov:wasDerivedFrom ;
     rdfs:seeAlso dcterms:source .
@@ -1819,6 +1980,70 @@ ius:amountReferenceDate a owl:DatatypeProperty ;
     rdfs:label "amount reference date"@en , "fecha de referencia del monto"@es , "data de referência do valor"@pt ;
     rdfs:comment "Fecha de referencia del monto de una sanción o de una pretensión."@es ;
     rdfs:range xsd:date .
+
+
+#################################################################
+# Relational layer: firmness, participation period, claim/sanction,
+# citation version, organ succession shortcut
+#################################################################
+
+ius:firmnessDate a owl:DatatypeProperty ;
+    owl:equivalentProperty ius:becameFinalDate ;
+    rdfs:label "firmness date"@en , "fecha de firmeza"@es , "data do trânsito em julgado"@pt ;
+    rdfs:comment "Sinónimo de ius:becameFinalDate. Fecha en que la resolución queda firme."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:date .
+ius:isFinal a owl:DatatypeProperty ;
+    rdfs:label "is final"@en , "está firme"@es , "está transitada em julgado"@pt ;
+    rdfs:comment "La resolución está firme. La fecha concreta, si se conoce, es ius:becameFinalDate / ius:firmnessDate."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range xsd:boolean .
+ius:participationStart a owl:DatatypeProperty ;
+    rdfs:label "participation start"@en , "inicio de la participación"@es , "início da participação"@pt ;
+    rdfs:comment "Inicio del período en que el rol y la persona intervienen. Especializa ius:validFrom."@es ;
+    rdfs:domain ius:Participation ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf ius:validFrom .
+ius:participationEnd a owl:DatatypeProperty ;
+    rdfs:label "participation end"@en , "fin de la participación"@es , "fim da participação"@pt ;
+    rdfs:comment "Fin del período de la participación. Especializa ius:validTo."@es ;
+    rdfs:domain ius:Participation ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf ius:validTo .
+ius:claimOf a owl:ObjectProperty ;
+    rdfs:label "claim of case"@en , "pretensión de la causa"@es , "pedido da causa"@pt ;
+    rdfs:comment "Inversa de ius:hasClaim. La pretensión pertenece al caso o a la causa."@es ;
+    rdfs:domain ius:Claim ;
+    rdfs:range ius:Case ;
+    owl:inverseOf ius:hasClaim .
+ius:hasSanction a owl:ObjectProperty ;
+    owl:equivalentProperty ius:imposesSanction ;
+    rdfs:label "has sanction"@en , "tiene sanción"@es , "tem sanção"@pt ;
+    rdfs:comment "Sinónimo de ius:imposesSanction. La resolución impone la sanción."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Sanction .
+ius:sanctionOf a owl:ObjectProperty ;
+    rdfs:label "sanction of decision"@en , "sanción de la resolución"@es , "sanção da decisão"@pt ;
+    rdfs:comment "Inversa de ius:imposesSanction."@es ;
+    rdfs:domain ius:Sanction ;
+    rdfs:range ius:Decision ;
+    owl:inverseOf ius:imposesSanction .
+ius:successorOf a owl:ObjectProperty ;
+    rdfs:label "successor of"@en , "sucesor de"@es , "sucessor de"@pt ;
+    rdfs:comment "Atajo entre órganos: este órgano sucede a otro. El cambio documentado sigue en ius:OrganChange con predecessorOrgan y successorOrgan."@es ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:ResolvingBody .
+ius:predecessorOf a owl:ObjectProperty ;
+    rdfs:label "predecessor of"@en , "predecesor de"@es , "predecessor de"@pt ;
+    rdfs:comment "Inversa de ius:successorOf."@es ;
+    rdfs:domain ius:ResolvingBody ;
+    rdfs:range ius:ResolvingBody ;
+    owl:inverseOf ius:successorOf .
+ius:hasJusticeSystemStanding a owl:ObjectProperty ;
+    rdfs:label "has justice-system standing"@en , "unidad del sistema de justicia respecto de"@es , "unidade do sistema de justiça perante"@pt ;
+    rdfs:comment "Una dependencia, en especial la secretaría, actúa como unidad del sistema de justicia respecto de este órgano. Reemplaza la herencia múltiple de CourtRegistry hacia JusticeBody."@es ;
+    rdfs:domain ius:CourtDependency ;
+    rdfs:range ius:JusticeBody .
 
 #################################################################
 # Controlled vocabularies (SKOS concept schemes)
@@ -4946,3 +5171,222 @@ iusv:time_Decision rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
 iusv:time_Facts rdfs:isDefinedBy <https://w3id.org/arleko/ius> ;
     skos:definition "Término controlado de Fechas de la versión citada: Vigente a la fecha de los hechos."@es .
 
+
+ius:Identifiable rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:heldAt rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:resolvesCase rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasScheme rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasValue rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+
+#################################################################
+# skos:definition for core classes with rdfs:comment
+#################################################################
+
+ius:AdjudicativeBody
+    skos:definition """Órgano del sistema de justicia que dicta una decisión vinculante en una causa. La secretaría no es esta clase."""@es ;
+    skos:definition """Adjudicative body. Órgano del sistema de justicia que dicta una decisión vinculante en una causa."""@en .
+
+ius:AdjudicativeFunction
+    skos:definition """Cómo el órgano adjudica: función judicial, administrativa, alternativa o del ministerio público. No es el poder ni el orden."""@es ;
+    skos:definition """Adjudicative function. Cómo el órgano adjudica: función judicial, administrativa, alternativa o del ministerio público."""@en .
+
+ius:AdministrativeAuthority
+    skos:definition """Autoridad del poder administrador que dicta actos y sanciones, en el nivel nacional, provincial o municipal."""@es ;
+    skos:definition """Administrative authority. Autoridad del poder administrador que dicta actos y sanciones, en el nivel nacional, provincial o municipal."""@en .
+
+ius:AdministrativeResolution
+    skos:definition """Akoma Ntoso 3 no tiene un elemento administrativeAct. El acto que no es una sentencia es doc, no act: act está reservado a la ley."""@es ;
+    skos:definition """Administrative resolution or act. Akoma Ntoso 3 no tiene un elemento administrativeAct."""@en .
+
+ius:AdministrativeTribunal
+    skos:definition """Tribunal que adjudica en sede administrativa, por ejemplo un tribunal fiscal. No es un órgano judicial. El fuero contencioso administrativo de un poder judicial sigue siendo ius:JudicialBody."""@es ;
+    skos:definition """Administrative adjudicative tribunal. Tribunal que adjudica en sede administrativa, por ejemplo un tribunal fiscal."""@en .
+
+ius:AggravatingFactor
+    skos:definition """Circunstancia agravante de la imputación. No es el catálogo de cada tipo penal."""@es ;
+    skos:definition """Aggravating factor. Circunstancia agravante de la imputación."""@en .
+
+ius:Anonymizable
+    skos:definition """Recurso cuya circulación puede omitir el nombre. Lo son la participación y el texto de la resolución. ius:isAnonymized se afirma en esta clase, no en el acto de resolver."""@es ;
+    skos:definition """Anonymizable resource. Recurso cuya circulación puede omitir el nombre."""@en .
+
+ius:Appointment
+    skos:definition """Designación de una persona, la de AR-LEKO-PER, en un cargo de un órgano, con vigencia. No es la intervención en un expediente: esa es ius:Participation."""@es ;
+    skos:definition """Appointment to an office. Designación de una persona, la de AR-LEKO-PER, en un cargo de un órgano, con vigencia."""@en .
+
+ius:ArbitralAward
+    skos:definition """Akoma Ntoso 3 no tiene un elemento award. El laudo no se anota como judgment: ese elemento es la sentencia. El documento abierto es doc."""@es ;
+    skos:definition """Arbitral award. Akoma Ntoso 3 no tiene un elemento award."""@en .
+
+ius:AutonomousCity
+    skos:definition """Ciudad Autónoma de Buenos Aires. Tiene el mismo nivel de primer orden que una provincia (art. 129 de la Constitución) y no es una provincia."""@es ;
+    skos:definition """Autonomous city. Ciudad Autónoma de Buenos Aires."""@en .
+
+ius:Case
+    skos:definition """Superclase de la investigación del ministerio público y del proceso judicial, en el mismo sentido que el protocolo de datos abiertos de justicia. No es el expediente de un órgano: ese es ius:CaseFile."""@es ;
+    skos:definition """Case. Superclase de la investigación del ministerio público y del proceso judicial, en el mismo sentido que el protocolo de datos abiertos de justicia."""@en .
+
+ius:CaseFile
+    skos:definition """Expediente de un caso o de una causa en un órgano y una instancia. Suele tener número propio. Restricciones OWL: handledBy (heldAt) some ResolvingBody, hasIdentifier some Identifier."""@es ;
+    skos:definition """Case file. Expediente de un caso o de una causa en un órgano y una instancia."""@en .
+
+ius:Charge
+    skos:definition """Imputación contra una persona: infracción, categoría, fundamento, grado de participación, forma de consumación y agravantes. Abarca delitos, contravenciones y faltas."""@es ;
+    skos:definition """Charge (imputación). Imputación contra una persona: infracción, categoría, fundamento, grado de participación, forma de consumación y agravantes."""@en .
+
+ius:Claim
+    skos:definition """Pretensión de una parte en el caso o la causa. Se enlaza con ius:hasClaim / ius:claimOf. El objeto, el monto y la moneda van en claimObject, claimAmount y claimCurrency."""@es ;
+    skos:definition """Claim (pretensión). Pretensión de una parte en el caso o la causa."""@en .
+
+ius:CourtAdministrativeRule
+    skos:definition """Acordada del tribunal. Puede existir sin un expediente de causa. Akoma Ntoso 3 no tiene un elemento para ella: el documento que no es act, bill ni judgment es doc."""@es ;
+    skos:definition """Administrative resolution of a court (acordada). Acordada del tribunal."""@en .
+
+ius:CourtCase
+    skos:definition """Proceso judicial, en cualquier fuero e instancia. Puede señalar el caso de origen del ministerio público con ius:originatingProsecutionCase."""@es ;
+    skos:definition """Court case. Proceso judicial, en cualquier fuero e instancia."""@en .
+
+ius:CourtDependency
+    skos:definition """Unidad interna de un órgano: secretaría, mesa, oficina o fiscalía de turno. No dicta la resolución por el solo hecho de ser dependencia. Se enlaza con ius:dependencyOf."""@es ;
+    skos:definition """Court dependency. Unidad interna de un órgano: secretaría, mesa, oficina o fiscalía de turno."""@en .
+
+ius:CourtRegistry
+    skos:definition """Secretaría del juzgado o del tribunal. Hereda solo de ius:CourtDependency. Que sea unidad del sistema de justicia se afirma con ius:hasJusticeSystemStanding hacia el órgano, no con herencia múltiple. No es ius:ResolvingBody: no dicta la sentencia por ser secretaría."""@es ;
+    skos:definition """Court registry (secretariat). Secretaría del juzgado o del tribunal."""@en .
+
+ius:Decision
+    skos:definition """Acto de resolver: quién decide, cuándo y con qué resultado. No es el texto. El original, el anonimizado y cada idioma o formato son ius:DecisionText. No toda resolución es una sentencia: ius:aknElement judgment queda en la sentencia, la interlocutoria, el plenario y la homologación. El identificador local de forma ECLI identifica el acto, no cada texto. Una acordada puede no tener expediente. Restricciones OWL: issuedBy exactamente 1 ResolvingBody, decisionDate exactamente 1 xsd:date, hasText some DecisionText. La sentencia añade resolvesCase y AdjudicativeBody."""@es ;
+    skos:definition """Decision (resolution). Acto de resolver: quién decide, cuándo y con qué resultado."""@en .
+
+ius:DecisionParticipation
+    skos:definition """Participación limitada a una resolución. No es otro mecanismo distinto de ius:Participation: es esa misma intervención, con el rol del acuerdo en ius:decisionRole. La persona no se tipa como juez."""@es ;
+    skos:definition """Participation in a decision. Participación limitada a una resolución."""@en .
+
+ius:DecisionText
+    skos:definition """Expresión del acto, en la lógica FRBR que usan Akoma Ntoso para la expresión y ELI para LegalExpression. Una resolución puede tener el texto original y el anonimizado, en más de un idioma, versión o formato. No es una descripción ELI ni una serialización AKN. Su publicación es ius:textPublishedAs."""@es ;
+    skos:definition """Decision text. Expresión del acto, en la lógica FRBR que usan Akoma Ntoso para la expresión y ELI para LegalExpression."""@en .
+
+ius:DisclosureLayer
+    skos:definition """Capa pública, la que puede circular entre organismos, o capa personal, la que queda reservada."""@es ;
+    skos:definition """Disclosure layer. Capa pública, la que puede circular entre organismos, o capa personal, la que queda reservada."""@en .
+
+ius:Evidence
+    skos:definition """Elemento de prueba del expediente. La declaración y la pericia, como actos, siguen siendo ius:Testimony e ius:ExpertReport."""@es ;
+    skos:definition """Evidence. Elemento de prueba del expediente."""@en .
+
+ius:GovernmentBranch
+    skos:definition """Poder ejecutivo, legislativo o judicial. No es la función adjudicativa y no incluye al ministerio público."""@es ;
+    skos:definition """Branch of government. Poder ejecutivo, legislativo o judicial."""@en .
+
+ius:GovernmentLevel
+    skos:definition """Piso del órgano en la organización del Estado: supranacional, nacional, provincial, Ciudad Autónoma o municipal. No dice el orden jurisdiccional ni la función con la que adjudica."""@es ;
+    skos:definition """Government level. Piso del órgano en la organización del Estado: supranacional, nacional, provincial, Ciudad Autónoma o municipal."""@en .
+
+ius:Headnote
+    skos:definition """Sumario o extracto de doctrina. Akoma Ntoso 3 no tiene un elemento summary. judgmentSummary es un documento aparte, para un resumen cuyo autor no es el juez. La pista sirve cuando el sumario es editorial. No serializa el sumario."""@es ;
+    skos:definition """Headnote. Sumario o extracto de doctrina."""@en .
+
+ius:Holding
+    skos:definition """Akoma Ntoso 3 no tiene un elemento holding. La motivación de la sentencia es motivation, ya anotada en ius:ReasoningParagraph. Esta clase no declara ius:aknElement."""@es ;
+    skos:definition """Holding (legal doctrine). Akoma Ntoso 3 no tiene un elemento holding."""@en .
+
+ius:Identifiable
+    skos:definition """Entidad que puede llevar ius:hasIdentifier: caso, causa, expediente, resolución, órgano o publicación."""@es ;
+    skos:definition """Identifiable. Entidad que puede llevar ius:hasIdentifier: caso, causa, expediente, resolución, órgano o publicación."""@en .
+
+ius:Identifier
+    skos:definition """Número o código de un caso, un expediente, una resolución, un órgano o una publicación. Pueden convivir varios. Restricciones OWL: identifierScheme (hasScheme) y identifierValue (hasValue) exactamente 1."""@es ;
+    skos:definition """Identifier. Número o código de un caso, un expediente, una resolución, un órgano o una publicación."""@en .
+
+ius:InterlocutoryDecision
+    skos:definition """Akoma Ntoso 3 no tiene un elemento interlocutoryJudgment. Una resolución interlocutoria, si se marca como documento AKN, sigue siendo judgment."""@es ;
+    skos:definition """Interlocutory decision. Akoma Ntoso 3 no tiene un elemento interlocutoryJudgment."""@en .
+
+ius:JudicialBody
+    skos:definition """Órgano del poder judicial que dicta una decisión vinculante en una causa. Un tribunal en sede administrativa no es esta clase."""@es ;
+    skos:definition """Judicial body. Órgano del poder judicial que dicta una decisión vinculante en una causa."""@en .
+
+ius:JudicialOpinion
+    skos:definition """opinion existe en Akoma Ntoso 3, pero es un elemento en línea, con tipo dissenting o agreeing. Nombra una opinión dentro del texto. No es el contenedor del voto. La anotación no serializa el voto."""@es ;
+    skos:definition """Opinion (vote). opinion existe en Akoma Ntoso 3, pero es un elemento en línea, con tipo dissenting o agreeing."""@en .
+
+ius:JurisdictionalOrder
+    skos:definition """Sistema de tribunales: federal, nacional ordinario, provincial, interamericano o del Mercosur. No repite el nivel de gobierno ni la función adjudicativa. La justicia de la Ciudad y la justicia municipal no son un orden: se dicen con el nivel."""@es ;
+    skos:definition """Jurisdictional order. Sistema de tribunales: federal, nacional ordinario, provincial, interamericano o del Mercosur."""@en .
+
+ius:JusticeBody
+    skos:definition """Unidad del sistema de justicia: tribunal, ministerio público o defensa. No dicta resoluciones por el solo hecho de pertenecer al sistema. Quien adjudica es ius:AdjudicativeBody. La secretaría es ius:CourtDependency y se ancla con ius:hasJusticeSystemStanding."""@es ;
+    skos:definition """Justice body. Unidad del sistema de justicia: tribunal, ministerio público o defensa."""@en .
+
+ius:LegalBasisCitation
+    skos:definition """Norma o disposición citada en una resolución, con la función de esa cita y, si importa, la versión vigente a los hechos o a la sentencia."""@es ;
+    skos:definition """Legal basis citation. Norma o disposición citada en una resolución, con la función de esa cita y, si importa, la versión vigente a los hechos o a la sentencia."""@en .
+
+ius:LegalEntity
+    skos:definition """La persona jurídica es la de AR-LEKO-PER. En las alineaciones, esta clase es subclase de arper:LegalPerson. La participación en el expediente no es esa ficha."""@es ;
+    skos:definition """Legal entity. La persona jurídica es la de AR-LEKO-PER."""@en .
+
+ius:LocalDivision
+    skos:definition """Una sola clase para la división territorial de segundo orden. El nombre local no es una clase: va en ius:divisionType. Departamento, partido y comuna son valores de ese vocabulario."""@es ;
+    skos:definition """Local division. Una sola clase para la división territorial de segundo orden."""@en .
+
+ius:MediationAgreement
+    skos:definition """Acuerdo de las partes en una mediación. Puede requerir homologación judicial."""@es ;
+    skos:definition """Mediation agreement. Acuerdo de las partes en una mediación."""@en .
+
+ius:MisdemeanorCourt
+    skos:definition """Juzgado de faltas o contravencional, municipal o provincial."""@es ;
+    skos:definition """Misdemeanor / minor-offenses court. Juzgado de faltas o contravencional, municipal o provincial."""@en .
+
+ius:Municipality
+    skos:definition """Gobierno local. No es la división territorial: esa es ius:LocalDivision. El padrón de municipios no está cerrado. El individuo se crea en el grafo de datos, o en el módulo de su jurisdicción, y se enlaza con ius:inProvince."""@es ;
+    skos:definition """Municipality. Gobierno local."""@en .
+
+ius:NaturalPerson
+    skos:definition """La persona humana es la de AR-LEKO-PER. En las alineaciones, esta clase es subclase de arper:NaturalPerson. El rol en el expediente no forma parte de esa ficha: va en ius:Participation o en ius:Appointment. Ser abogada en una causa y parte en otra, o pasar de abogada a jueza, no cambia la clase de la persona."""@es ;
+    skos:definition """Natural person. La persona humana es la de AR-LEKO-PER."""@en .
+
+ius:OffenseForm
+    skos:definition """Consumación o tentativa de la imputación. La tentativa es la del artículo 42 del Código Penal."""@es ;
+    skos:definition """Offense form. Consumación o tentativa de la imputación."""@en .
+
+ius:OfficeRole
+    skos:definition """Cargo que una persona tiene en un órgano durante una designación. No es una clase de persona ni el rol de una causa."""@es ;
+    skos:definition """Office role. Cargo que una persona tiene en un órgano durante una designación."""@en .
+
+ius:OrganChange
+    skos:definition """Fusión, escisión, cambio de nombre o transferencia de un órgano. La transferencia de la justicia nacional a la Ciudad Autónoma se anota con este acto, no con una clase nueva."""@es ;
+    skos:definition """Organ change. Fusión, escisión, cambio de nombre o transferencia de un órgano."""@en .
+
+ius:OrganDesignation
+    skos:definition """Nombre con el que un órgano se conoció durante un período. El cambio de nombre no crea otro órgano."""@es ;
+    skos:definition """Organ name in force. Nombre con el que un órgano se conoció durante un período."""@en .
+
+ius:firmnessDate rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:isFinal rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:participationStart rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:participationEnd rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:claimOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasSanction rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:sanctionOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:successorOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:predecessorOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:hasJusticeSystemStanding rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:compatibilityNote rdfs:isDefinedBy <https://w3id.org/arleko/ius> .

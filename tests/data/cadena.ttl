@@ -11,7 +11,7 @@ ex:fiscalia-cadena a ius:PublicProsecutionOffice , ius:ResolvingBody ;
     ius:governmentLevel iusv:level_Provincial ;
     ius:adjudicativeFunction iusv:function_Fiscal .
 
-ex:juzgado-cadena a ius:SingleJudgeCourt , ius:ResolvingBody ;
+ex:juzgado-cadena a ius:SingleJudgeCourt , ius:ResolvingBody , ius:AdjudicativeBody ;
     ius:bodyName "Juzgado de ejemplo" ;
     ius:governmentLevel iusv:level_Provincial ;
     ius:belongsToOrder iusv:order_Provincial ;
@@ -27,7 +27,12 @@ ex:caso-cadena a ius:ProsecutionCase ;
 
 ex:legajo-cadena a ius:CaseFile ;
     ius:inCase ex:caso-cadena ;
-    ius:handledBy ex:fiscalia-cadena .
+    ius:handledBy ex:fiscalia-cadena ;
+    ius:hasIdentifier ex:id-legajo-cadena .
+
+ex:id-legajo-cadena a ius:Identifier ;
+    ius:identifierValue "LEG-1/2024" ;
+    ius:identifierScheme iusv:scheme_Expediente .
 
 ex:causa-cadena a ius:CourtCase ;
     ius:caseCaption "Causa de ejemplo" ;
@@ -38,7 +43,12 @@ ex:causa-cadena a ius:CourtCase ;
 
 ex:exp-cadena a ius:CaseFile ;
     ius:inCase ex:causa-cadena ;
-    ius:handledBy ex:juzgado-cadena .
+    ius:handledBy ex:juzgado-cadena ;
+    ius:hasIdentifier ex:id-exp-cadena .
+
+ex:id-exp-cadena a ius:Identifier ;
+    ius:identifierValue "EXP-1/2024" ;
+    ius:identifierScheme iusv:scheme_Expediente .
 
 ex:persona-cadena a ius:NaturalPerson ;
     ius:personDisplayName "Fiscal de ejemplo" .

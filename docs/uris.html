@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patrón de IRI de individuos — AR-LEKO-IUS</title>
+  <meta name="description" content="Patrón de IRI para individuos de jurisprudencia en AR-LEKO-IUS: case, file, decision, text, organ y person.">
+  <link rel="canonical" href="https://ar-leko.github.io/ar-leko-ius-ontology/uris.html">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <style>
+    :root { color-scheme: light; --ink:#1c1915; --muted:#5c564c; --line:#d9d1c4; --paper:#f7f3eb; --band:#243044; --band-ink:#f4efe6; --accent:#8c3b2a; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; color:var(--ink); background:var(--paper); line-height:1.55; }
+    header { background:var(--band); color:var(--band-ink); padding:2.5rem 1.25rem 2rem; }
+    main, header, footer { max-width:46rem; margin:0 auto; }
+    main, footer { padding-left:1.25rem; padding-right:1.25rem; }
+    h1 { font-weight:600; font-size:1.85rem; margin:0 0 0.35rem; }
+    h2 { font-size:1.2rem; margin:2rem 0 0.6rem; }
+    .kicker { margin:0; letter-spacing:0.08em; text-transform:uppercase; font-size:0.78rem; color:#d7c4a4; }
+    a { color:var(--accent); }
+    header a { color:#f0d7a8; }
+    code, .iri { font-family:"IBM Plex Mono","Source Code Pro",ui-monospace,monospace; font-size:0.92em; }
+    table { width:100%; border-collapse:collapse; margin:0.5rem 0 1rem; }
+    th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem 0.45rem 0; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-weight:600; width:28%; }
+    footer { color:var(--muted); padding-bottom:2.5rem; font-size:0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker"><a href="./">AR-LEKO-IUS</a> · identificadores</p>
+    <h1>Patrón de IRI de individuos</h1>
+    <p>Cómo acuñar recursos de un grafo de jurisprudencia bajo <span class="iri">w3id.org/arleko/ius</span>.</p>
+  </header>
+  <main>
+    <p>Los individuos de un grafo no viven en el documento de la ontología. Quien publica los datos acuña:</p>
+    <p class="iri">https://w3id.org/arleko/ius/id/{recurso}/{ISO-3166-2}/{año}/{clave}</p>
+    <table>
+      <tr><th>recurso</th><td><code>case</code>, <code>file</code>, <code>decision</code>, <code>text</code>, <code>organ</code> o <code>person</code></td></tr>
+      <tr><th>ISO-3166-2</th><td>Territorio de primer orden, por ejemplo <code>AR-B</code> o <code>AR-C</code></td></tr>
+      <tr><th>año</th><td>Cuatro dígitos, año del expediente o del acto</td></tr>
+      <tr><th>clave</th><td>Fragmento local estable, sin espacios (letras, dígitos, <code>.</code>, <code>_</code>, <code>~</code>, <code>-</code>)</td></tr>
+    </table>
+    <h2>Ejemplos</h2>
+    <ul>
+      <li class="iri">https://w3id.org/arleko/ius/id/case/AR-B/2022/lp-12345</li>
+      <li class="iri">https://w3id.org/arleko/ius/id/file/AR-B/2022/lp-12345</li>
+      <li class="iri">https://w3id.org/arleko/ius/id/decision/AR-B/2022/88</li>
+      <li class="iri">https://w3id.org/arleko/ius/id/organ/AR-B/2022/jccc-lp-1</li>
+    </ul>
+    <p>La persona que ya tiene ficha en <a href="https://w3id.org/arleko/per">AR-LEKO-PER</a> reutiliza ese IRI. El redirect de w3id no aloja estos individuos: solo documenta el patrón. La forma SHACL <span class="iri">shape:IriIndividuoPublico</span> comprueba el regex cuando el sujeto empieza por <span class="iri">https://w3id.org/arleko/ius/id/</span>. Los datos de prueba del repositorio usan <span class="iri">https://example.org/arleko-ius/id/</span>.</p>
+    <p lang="en">Instance IRIs follow <span class="iri">https://w3id.org/arleko/ius/id/{resource}/{ISO-3166-2}/{year}/{key}</span>. The ontology document does not host those individuals. SHACL shape <span class="iri">shape:IriIndividuoPublico</span> validates the pattern.</p>
+    <p><a href="./">Volver a la documentación</a> · <a href="https://w3id.org/arleko/ius">IRI de la ontología</a></p>
+  </main>
+  <footer>
+    <p>AR-LEKO-IUS 0.5.0 · CC BY 4.0 · <a href="https://github.com/ar-leko/ar-leko-ius-ontology">repositorio</a></p>
+  </footer>
+</body>
+</html>

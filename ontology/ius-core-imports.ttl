@@ -1,0 +1,27 @@
+# Módulo opcional. No forma parte del núcleo.
+# Quien quiera cerrar el mundo importa este archivo en lugar de (o además de)
+# cargar solo ontology/arleko-ius-0.5.0.ttl. Las alineaciones siguen aparte.
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix ius:     <https://w3id.org/arleko/ius#> .
+
+<https://w3id.org/arleko/ius/imports> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/arleko/ius/imports/0.5.0> ;
+    owl:versionInfo "0.5.0" ;
+    dcterms:title "AR-LEKO-IUS core imports (optional)"@en ,
+        "AR-LEKO-IUS imports del núcleo (opcional)"@es ;
+    dcterms:description "Módulo opcional que importa el núcleo de AR-LEKO-IUS y las ontologías hermanas con IRI de versión. No sustituye al archivo de alineaciones."@es ;
+    dcterms:created "2026-12-07"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator <https://github.com/ar-leko> ;
+    ius:compatibilityNote "Importa AR-LEKO 1.3.0, AR-LEKO-PER 0.2.0, AR-LEKO-JUR 1.0.1 y la ontología ELI junto con AR-LEKO-IUS 0.5.0. Usar solo si el consumidor necesita owl:imports."@es ;
+    owl:imports <https://w3id.org/arleko/ius/0.5.0> ;
+    owl:imports <https://w3id.org/arleko/1.3.0> ;
+    owl:imports <https://w3id.org/arleko/per/0.2.0> ;
+    owl:imports <https://w3id.org/arleko-jur/1.0.1> ;
+    owl:imports <http://data.europa.eu/eli/ontology> ;
+    rdfs:seeAlso <https://w3id.org/arleko/ius> ,
+                 <https://w3id.org/arleko/ius/alignments> .

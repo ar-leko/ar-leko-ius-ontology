@@ -3,7 +3,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:   <https://example.org/arleko-ius-test#> .
 
-ex:csjn a ius:SupremeCourt , ius:ResolvingBody ;
+ex:csjn a ius:SupremeCourt , ius:ResolvingBody , ius:AdjudicativeBody ;
     ius:bodyName "Corte Suprema de Justicia de la Nación" ;
     ius:governmentLevel iusv:level_National ;
     ius:belongsToOrder iusv:order_Federal ;
@@ -33,6 +33,13 @@ ex:numero a ius:Identifier ;
 ex:sentencia a ius:FinalJudgment , ius:Decision ;
     ius:inFile ex:exp ;
     ius:issuedBy ex:csjn ;
+    ius:resolvesCase ex:causa ;
     ius:decisionDate "2024-06-15"^^xsd:date ;
+    ius:hasText ex:texto ;
     ius:isUnanimous true ;
     ius:preferredCitation "CSJ 123/2024" .
+
+ex:texto a ius:DecisionText ;
+    ius:isTextOf ex:sentencia ;
+    ius:isAnonymized false ;
+    ius:decisionLanguage "es"^^xsd:language .

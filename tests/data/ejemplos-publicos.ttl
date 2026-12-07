@@ -1,0 +1,77 @@
+# Individuos de ejemplo para la suite pública de validación.
+# Capa pública: sin taxId ni nombre personal. Fallo de casación anonimizado,
+# expediente, juzgado provincial, texto y causa.
+@prefix ius:  <https://w3id.org/arleko/ius#> .
+@prefix iusv: <https://w3id.org/arleko/ius/vocab#> .
+@prefix terr: <https://w3id.org/arleko/ius/territory#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <https://example.org/arleko-ius/id/> .
+
+ex:organ-AR-B-civil-1 a ius:SingleJudgeCourt , ius:ResolvingBody , ius:AdjudicativeBody ;
+    ius:bodyName "Juzgado de Primera Instancia en lo Civil y Comercial n.º 1 de La Plata" ;
+    ius:governmentLevel iusv:level_Provincial ;
+    ius:belongsToOrder iusv:order_Provincial ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Civil ;
+    ius:locatedIn terr:AR-B ;
+    ius:localCourtCode "JCCCLP1" .
+
+ex:organ-AR-B-camara a ius:AppellateChamber , ius:ResolvingBody , ius:AdjudicativeBody ;
+    ius:bodyName "Cámara de Apelación en lo Civil y Comercial de La Plata" ;
+    ius:governmentLevel iusv:level_Provincial ;
+    ius:belongsToOrder iusv:order_Provincial ;
+    ius:adjudicativeFunction iusv:function_Judicial ;
+    ius:belongsToBranch iusv:branch_Judicial ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Civil ;
+    ius:locatedIn terr:AR-B ;
+    ius:localCourtCode "CACCALP" .
+
+ex:case-AR-B-2022-casacion a ius:CourtCase ;
+    ius:caseCaption "A. B. c/ C. D. s/ daños y perjuicios" ;
+    ius:hasNature iusv:nature_CivilLitigation ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Civil ;
+    ius:hasFile ex:file-AR-B-2022-casacion .
+
+ex:file-AR-B-2022-casacion a ius:CaseFile ;
+    ius:inCase ex:case-AR-B-2022-casacion ;
+    ius:handledBy ex:organ-AR-B-camara ;
+    ius:heldAt ex:organ-AR-B-camara ;
+    ius:atInstance iusv:inst_Cassation ;
+    ius:caseYear "2022"^^xsd:gYear ;
+    ius:filingDate "2022-04-12"^^xsd:date ;
+    ius:hasIdentifier ex:id-exp-AR-B-2022-casacion ;
+    ius:hasSubjectMatterJurisdiction iusv:fuero_Civil .
+
+ex:id-exp-AR-B-2022-casacion a ius:Identifier ;
+    ius:identifierValue "LP-12345/2022" ;
+    ius:hasValue "LP-12345/2022" ;
+    ius:identifierScheme iusv:scheme_Expediente ;
+    ius:hasScheme iusv:scheme_Expediente .
+
+ex:decision-AR-B-2022-casacion a ius:FinalJudgment , ius:Decision ;
+    ius:inFile ex:file-AR-B-2022-casacion ;
+    ius:issuedBy ex:organ-AR-B-camara ;
+    ius:resolvesCase ex:case-AR-B-2022-casacion ;
+    ius:decisionDate "2022-11-03"^^xsd:date ;
+    ius:hasDate "2022-11-03"^^xsd:date ;
+    ius:becameFinalDate "2023-02-15"^^xsd:date ;
+    ius:firmnessDate "2023-02-15"^^xsd:date ;
+    ius:isFinal true ;
+    ius:hasText ex:text-AR-B-2022-casacion-anon ;
+    ius:localEcliIdentifier "ECLI:AR:CACCALP:2022:88" ;
+    ius:preferredCitation "Cám. Civ. y Com. La Plata, sala I, 3/11/2022" .
+
+ex:text-AR-B-2022-casacion-anon a ius:DecisionText ;
+    ius:isTextOf ex:decision-AR-B-2022-casacion ;
+    ius:isAnonymized true ;
+    ius:decisionLanguage "es"^^xsd:language .
+
+ex:part-AR-B-2022-actor a ius:Participation ;
+    ius:participationIn ex:case-AR-B-2022-casacion ;
+    ius:participantRole iusv:role_Plaintiff ;
+    ius:isAnonymized true ;
+    ius:anonymizedLabel "A. B." ;
+    ius:participant ex:person-AR-B-2022-actor .
+
+ex:person-AR-B-2022-actor a ius:NaturalPerson .

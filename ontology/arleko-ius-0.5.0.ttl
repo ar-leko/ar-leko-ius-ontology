@@ -49,28 +49,52 @@ skos:notation a owl:AnnotationProperty .
 skos:Concept a owl:Class .
 skos:ConceptScheme a owl:Class .
 skos:Collection a owl:Class .
-skos:broader a owl:ObjectProperty .
-skos:inScheme a owl:ObjectProperty .
-skos:exactMatch a owl:ObjectProperty .
-skos:related a owl:ObjectProperty .
-skos:member a owl:ObjectProperty .
+skos:broader a owl:ObjectProperty ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept .
+skos:inScheme a owl:ObjectProperty ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:ConceptScheme .
+skos:exactMatch a owl:ObjectProperty ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept .
+skos:related a owl:ObjectProperty ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept .
+skos:member a owl:ObjectProperty ;
+    rdfs:domain skos:Collection ;
+    rdfs:range skos:Concept .
 org:Organization a owl:Class .
 org:OrganizationalUnit a owl:Class .
 org:FormalOrganization a owl:Class .
 org:Role a owl:Class .
 org:Membership a owl:Class .
-org:subOrganizationOf a owl:ObjectProperty .
-org:unitOf a owl:ObjectProperty .
-org:member a owl:ObjectProperty .
-org:organization a owl:ObjectProperty .
-org:role a owl:ObjectProperty .
+org:subOrganizationOf a owl:ObjectProperty ;
+    rdfs:domain org:Organization ;
+    rdfs:range org:Organization .
+org:unitOf a owl:ObjectProperty ;
+    rdfs:domain org:OrganizationalUnit ;
+    rdfs:range org:Organization .
+org:member a owl:ObjectProperty ;
+    rdfs:domain org:Organization ;
+    rdfs:range foaf:Agent .
+org:organization a owl:ObjectProperty ;
+    rdfs:domain org:Membership ;
+    rdfs:range org:Organization .
+org:role a owl:ObjectProperty ;
+    rdfs:domain org:Membership ;
+    rdfs:range org:Role .
 prov:Entity a owl:Class .
 prov:Activity a owl:Class .
 prov:Agent a owl:Class .
-prov:wasDerivedFrom a owl:ObjectProperty .
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:domain prov:Entity ;
+    rdfs:range prov:Entity .
 foaf:Agent a owl:Class .
 foaf:Person a owl:Class .
-foaf:name a owl:DatatypeProperty .
+foaf:name a owl:DatatypeProperty ;
+    rdfs:domain foaf:Agent ;
+    rdfs:range xsd:string .
 adms:Identifier a owl:Class .
 eli:LegalResource a owl:Class .
 eli:LegalResourceSubdivision a owl:Class .
@@ -212,6 +236,7 @@ CAMBIOS v0.5.0:
 - Capa relacional: firmnessDate/isFinal, participationStart/End, claimOf, hasSanction/sanctionOf, successorOf/predecessorOf, hasJusticeSystemStanding. CourtRegistry hereda solo de CourtDependency.
 - Disyunciones AdjudicativeBody/JusticeBody con AdministrativeAuthority y entre GovernmentLevel, JurisdictionalOrder, AdjudicativeFunction y GovernmentBranch.
 - dcterms:requires apunta también a las IRI de versión (AR-LEKO 1.3.0, PER 0.2.0, JUR 1.0.1). ius:compatibilityNote documenta el alcance.
+- Dominios con clases portadoras (SubjectCarrier, JurisdictionCarrier, AccessControlled, ProtectionSubject, TemporalValidity, AmountBearing, DeadlineScope) para cerrar P11 de OOPS! sin uniones anónimas.
 """@es .
 
 # Anotaciones de marcado
@@ -241,7 +266,38 @@ ius:Identifiable a owl:Class ;
     rdfs:label "Identifiable"@en , "Identificable"@es , "Identificável"@pt ;
     rdfs:comment "Entidad que puede llevar ius:hasIdentifier: caso, causa, expediente, resolución, órgano o publicación."@es .
 
+
+ius:SubjectCarrier a owl:Class ;
+    rdfs:label "Subject carrier"@en , "Portador de materia"@es , "Portador de matéria"@pt ;
+    rdfs:comment "Entidad que puede llevar ius:hasSubject o ius:keyword: caso, causa, expediente o resolución."@es .
+
+ius:JurisdictionCarrier a owl:Class ;
+    rdfs:label "Jurisdiction carrier"@en , "Portador de fuero"@es , "Portador de competência material"@pt ;
+    rdfs:comment "Entidad que puede llevar ius:hasSubjectMatterJurisdiction: órgano, caso, causa o expediente."@es .
+
+ius:AccessControlled a owl:Class ;
+    rdfs:label "Access-controlled resource"@en , "Recurso con control de acceso"@es , "Recurso com controle de acesso"@pt ;
+    rdfs:comment "Entidad que puede llevar ius:hasConfidentiality: caso, causa, expediente, resolución, texto o participación."@es .
+
+ius:ProtectionSubject a owl:Class ;
+    rdfs:label "Protection subject"@en , "Sujeto de protección"@es , "Sujeito de proteção"@pt ;
+    rdfs:comment "Entidad que puede llevar ius:hasProtection: caso, causa o participación."@es .
+
+ius:TemporalValidity a owl:Class ;
+    rdfs:label "Temporal validity"@en , "Vigencia temporal"@es , "Vigência temporal"@pt ;
+    rdfs:comment "Entidad con ius:validFrom o ius:validTo: identificador, designación, participación, órgano o denominación."@es .
+
+ius:AmountBearing a owl:Class ;
+    rdfs:label "Amount-bearing entity"@en , "Entidad con monto"@es , "Entidade com valor"@pt ;
+    rdfs:comment "Entidad con ius:amountReferenceDate: pretensión o sanción."@es .
+
+ius:DeadlineScope a owl:Class ;
+    rdfs:label "Deadline scope"@en , "Ámbito del plazo"@es , "Âmbito do prazo"@pt ;
+    rdfs:comment "Ámbito de un plazo procesal: caso, causa o expediente. ius:Case e ius:CaseFile son disjuntos y ambas especializan esta clase."@es .
+
 ius:ResolvingBody a owl:Class ;
+    rdfs:subClassOf ius:TemporalValidity ;
+    rdfs:subClassOf ius:JurisdictionCarrier ;
     rdfs:subClassOf ius:Identifiable ;
     rdfs:label "Resolving body"@en , "Órgano que resuelve"@es , "Órgão resolutor"@pt ;
     rdfs:subClassOf org:Organization ;
@@ -389,6 +445,11 @@ ius:AdjudicativeFunction owl:disjointWith ius:GovernmentBranch .
 #################################################################
 
 ius:Case a owl:Class ;
+    rdfs:subClassOf ius:DeadlineScope ;
+    rdfs:subClassOf ius:ProtectionSubject ;
+    rdfs:subClassOf ius:AccessControlled ;
+    rdfs:subClassOf ius:JurisdictionCarrier ;
+    rdfs:subClassOf ius:SubjectCarrier ;
     rdfs:subClassOf ius:Identifiable ;
     rdfs:label "Case"@en , "Caso o causa"@es , "Caso ou causa"@pt ;
     rdfs:subClassOf prov:Entity ;
@@ -415,6 +476,10 @@ ius:Causa a owl:Class ;
     rdfs:label "Court case"@en , "Causa"@es , "Causa"@pt ;
     rdfs:comment "IRI en desuso. El nombre vigente es ius:CourtCase. Sigue siendo la misma clase. La subclase de Case la aporta la equivalencia con CourtCase."@es .
 ius:CaseFile a owl:Class ;
+    rdfs:subClassOf ius:DeadlineScope ;
+    rdfs:subClassOf ius:AccessControlled ;
+    rdfs:subClassOf ius:JurisdictionCarrier ;
+    rdfs:subClassOf ius:SubjectCarrier ;
     rdfs:subClassOf ius:Identifiable ;
     rdfs:label "Case file"@en , "Expediente"@es , "Autos ou expediente"@pt ;
     rdfs:subClassOf prov:Entity ;
@@ -430,6 +495,7 @@ ius:CaseFile a owl:Class ;
     ] ;
     rdfs:comment "Expediente de un caso o de una causa en un órgano y una instancia. Suele tener número propio. Restricciones OWL: handledBy (heldAt) some ResolvingBody, hasIdentifier some Identifier."@es .
 ius:Identifier a owl:Class ;
+    rdfs:subClassOf ius:TemporalValidity ;
     rdfs:label "Identifier"@en , "Identificador"@es , "Identificador"@pt ;
     rdfs:subClassOf adms:Identifier ;
     rdfs:subClassOf [
@@ -524,6 +590,7 @@ ius:AdministrativeClaim a owl:Class ;
     rdfs:label "Administrative claim or complaint"@en , "Reclamo o denuncia administrativa"@es , "Reclamação ou denúncia administrativa"@pt ;
     rdfs:subClassOf ius:InitiatingAct .
 ius:Claim a owl:Class ;
+    rdfs:subClassOf ius:AmountBearing ;
     rdfs:label "Claim (pretensión)"@en , "Pretensión"@es , "Pedido ou pretensão"@pt ;
     rdfs:subClassOf prov:Entity ;
     rdfs:comment "Pretensión de una parte en el caso o la causa. Se enlaza con ius:hasClaim / ius:claimOf. El objeto, el monto y la moneda van en claimObject, claimAmount y claimCurrency."@es .
@@ -532,6 +599,7 @@ ius:Charge a owl:Class ;
     rdfs:subClassOf prov:Entity ;
     rdfs:comment "Imputación contra una persona: infracción, categoría, fundamento, grado de participación, forma de consumación y agravantes. Abarca delitos, contravenciones y faltas."@es .
 ius:Sanction a owl:Class ;
+    rdfs:subClassOf ius:AmountBearing ;
     rdfs:label "Sanction"@en , "Sanción"@es , "Sanção"@pt ;
     rdfs:subClassOf prov:Entity ;
     rdfs:comment "Pena o consecuencia que impone una resolución: prisión, multa, daño, cese o clausura."@es .
@@ -568,6 +636,8 @@ ius:Anonymizable a owl:Class ;
     rdfs:label "Anonymizable resource"@en , "Recurso anonimizable"@es , "Recurso anonimizável"@pt ;
     rdfs:comment "Recurso cuya circulación puede omitir el nombre. Lo son la participación y el texto de la resolución. ius:isAnonymized se afirma en esta clase, no en el acto de resolver."@es .
 ius:Decision a owl:Class ;
+    rdfs:subClassOf ius:AccessControlled ;
+    rdfs:subClassOf ius:SubjectCarrier ;
     rdfs:subClassOf ius:Identifiable ;
     rdfs:label "Decision (resolution)"@en , "Resolución"@es , "Decisão (resolução)"@pt ;
     rdfs:subClassOf ius:ProceduralEvent ;
@@ -591,6 +661,7 @@ ius:Decision a owl:Class ;
     rdfs:comment "Acto de resolver: quién decide, cuándo y con qué resultado. No es el texto. El original, el anonimizado y cada idioma o formato son ius:DecisionText. No toda resolución es una sentencia: ius:aknElement judgment queda en la sentencia, la interlocutoria, el plenario y la homologación. El identificador local de forma ECLI identifica el acto, no cada texto. Una acordada puede no tener expediente. Restricciones OWL: issuedBy exactamente 1 ResolvingBody, decisionDate exactamente 1 xsd:date, hasText some DecisionText. La sentencia añade resolvesCase y AdjudicativeBody."@es ;
     owl:disjointWith ius:DecisionText .
 ius:DecisionText a owl:Class ;
+    rdfs:subClassOf ius:AccessControlled ;
     rdfs:label "Decision text"@en , "Texto de la resolución"@es , "Texto da decisão"@pt ;
     rdfs:subClassOf prov:Entity ;
     rdfs:subClassOf ius:Anonymizable ;
@@ -890,15 +961,20 @@ ius:OfficeRole a owl:Class ;
     rdfs:subClassOf org:Role , skos:Concept ;
     rdfs:comment "Cargo que una persona tiene en un órgano durante una designación. No es una clase de persona ni el rol de una causa."@es .
 ius:Appointment a owl:Class ;
+    rdfs:subClassOf ius:TemporalValidity ;
     rdfs:label "Appointment to an office"@en , "Designación en un cargo"@es , "Investidura em cargo"@pt ;
     rdfs:subClassOf org:Membership ;
     rdfs:comment "Designación de una persona, la de AR-LEKO-PER, en un cargo de un órgano, con vigencia. No es la intervención en un expediente: esa es ius:Participation."@es .
 ius:Participation a owl:Class ;
+    rdfs:subClassOf ius:TemporalValidity ;
+    rdfs:subClassOf ius:ProtectionSubject ;
+    rdfs:subClassOf ius:AccessControlled ;
     rdfs:label "Case participation"@en , "Participación en la causa"@es , "Participação no processo"@pt ;
     rdfs:subClassOf prov:Entity ;
     rdfs:subClassOf ius:Anonymizable ;
     rdfs:comment "Intervención en un caso o en una causa. El rol está en ius:participantRole. La persona es ius:NaturalPerson o ius:LegalEntity, la misma de AR-LEKO-PER. Esta intervención no es esa ficha y no la crea. Si está anonimizada, ius:isAnonymized se afirma aquí y no en la persona."@es .
 ius:OrganDesignation a owl:Class ;
+    rdfs:subClassOf ius:TemporalValidity ;
     rdfs:label "Organ name in force"@en , "Denominación del órgano"@es , "Denominação do órgão"@pt ;
     rdfs:comment "Nombre con el que un órgano se conoció durante un período. El cambio de nombre no crea otro órgano."@es .
 ius:OrganChange a owl:Class ;
@@ -949,13 +1025,15 @@ ius:belongsToOrder a owl:ObjectProperty ;
     rdfs:range ius:JurisdictionalOrder .
 ius:hasSubjectMatterJurisdiction a owl:ObjectProperty ;
     rdfs:label "has subject-matter jurisdiction"@en , "tiene fuero"@es , "tem competência material"@pt ;
-    rdfs:comment "Fuero de un órgano, de un caso, de una causa o de un expediente. Un mismo juzgado puede tramitar una causa de otro fuero, por ejemplo un amparo. El sujeto no se cierra con una unión OWL: el dominio queda abierto y la forma enumera las clases."@es ;
+    rdfs:comment "Fuero de un órgano, de un caso, de una causa o de un expediente. Un mismo juzgado puede tramitar una causa de otro fuero, por ejemplo un amparo. El dominio es ius:JurisdictionCarrier."@es ;
+    rdfs:domain ius:JurisdictionCarrier ;
     rdfs:range ius:SubjectMatterJurisdiction .
 ius:hasFuero a owl:ObjectProperty ;
     owl:equivalentProperty ius:hasSubjectMatterJurisdiction ;
     owl:deprecated true ;
     rdfs:label "has subject-matter jurisdiction"@en , "tiene fuero"@es , "tem competência material"@pt ;
     rdfs:comment "IRI en desuso. El nombre vigente es ius:hasSubjectMatterJurisdiction."@es ;
+    rdfs:domain ius:JurisdictionCarrier ;
     rdfs:range ius:SubjectMatterJurisdiction .
 ius:instanceLevel a owl:ObjectProperty ;
     rdfs:label "instance level"@en , "nivel de instancia"@es , "nível de instância"@pt ;
@@ -1142,15 +1220,18 @@ ius:casoOrigen a owl:ObjectProperty ;
     rdfs:range ius:ProsecutionCase .
 ius:hasConfidentiality a owl:ObjectProperty ;
     rdfs:label "confidentiality level"@en , "nivel de confidencialidad"@es , "nível de sigilo"@pt ;
-    rdfs:comment "Nivel de reserva de un caso, una causa, un expediente, una resolución, un texto o una participación. No tiene dominio único: la forma enumera esas clases."@es ;
+    rdfs:comment "Nivel de reserva de un caso, una causa, un expediente, una resolución, un texto o una participación. El dominio es ius:AccessControlled."@es ;
+    rdfs:domain ius:AccessControlled ;
     rdfs:range ius:ConfidentialityLevel .
 ius:hasProtection a owl:ObjectProperty ;
     rdfs:label "has protection category"@en , "tiene categoría de protección"@es , "tem categoria de proteção"@pt ;
-    rdfs:comment "Categoría de protección de un caso, una causa o una participación. La forma admite el caso, la causa y la participación."@es ;
+    rdfs:comment "Categoría de protección de un caso, una causa o una participación. El dominio es ius:ProtectionSubject."@es ;
+    rdfs:domain ius:ProtectionSubject ;
     rdfs:range ius:ProtectionCategory .
 ius:hasSubject a owl:ObjectProperty ;
     rdfs:label "has subject matter"@en , "tiene materia"@es , "tem assunto"@pt ;
-    rdfs:comment "Materia de un caso, una causa, un expediente o una resolución. No es subpropiedad de dcterms:subject."@es ;
+    rdfs:comment "Materia de un caso, una causa, un expediente o una resolución. El dominio es ius:SubjectCarrier. No es subpropiedad de dcterms:subject."@es ;
+    rdfs:domain ius:SubjectCarrier ;
     rdfs:range ius:SubjectMatter ;
     rdfs:seeAlso dcterms:subject .
 ius:caseCaption a owl:DatatypeProperty ;
@@ -1174,7 +1255,8 @@ ius:factsDate a owl:DatatypeProperty ;
     rdfs:seeAlso dcterms:date .
 ius:keyword a owl:DatatypeProperty ;
     rdfs:label "keyword"@en , "voz o palabra clave"@es , "palavra-chave"@pt ;
-    rdfs:comment "Atajo literal de la materia de un caso, una causa o una resolución. La forma Dublin Core con concepto es ius:hasSubject."@es ;
+    rdfs:comment "Atajo literal de la materia de un caso, una causa o una resolución. El dominio es ius:SubjectCarrier. La forma Dublin Core con concepto es ius:hasSubject."@es ;
+    rdfs:domain ius:SubjectCarrier ;
     rdfs:range xsd:string ;
     rdfs:seeAlso dcterms:subject .
 
@@ -1243,11 +1325,13 @@ ius:hasValue a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 ius:validFrom a owl:DatatypeProperty ;
     rdfs:label "valid from"@en , "válido desde"@es , "válido desde"@pt ;
-    rdfs:comment "Inicio de vigencia de un identificador, una designación, una participación, un órgano o una denominación del órgano."@es ;
+    rdfs:comment "Inicio de vigencia de un identificador, una designación, una participación, un órgano o una denominación del órgano. El dominio es ius:TemporalValidity."@es ;
+    rdfs:domain ius:TemporalValidity ;
     rdfs:range xsd:date .
 ius:validTo a owl:DatatypeProperty ;
     rdfs:label "valid to"@en , "válido hasta"@es , "válido até"@pt ;
-    rdfs:comment "Fin de vigencia de un identificador, una designación, una participación, un órgano o una denominación del órgano. El órgano que se transfiere no se borra: se cierra este período y se anota ius:OrganChange."@es ;
+    rdfs:comment "Fin de vigencia de un identificador, una designación, una participación, un órgano o una denominación del órgano. El órgano que se transfiere no se borra: se cierra este período y se anota ius:OrganChange. El dominio es ius:TemporalValidity."@es ;
+    rdfs:domain ius:TemporalValidity ;
     rdfs:range xsd:date .
 ius:hasDesignation a owl:ObjectProperty ;
     rdfs:label "has designation"@en , "tiene denominación"@es , "tem denominação"@pt ;
@@ -1468,7 +1552,9 @@ ius:hasConsiderando a owl:ObjectProperty ;
     owl:equivalentProperty ius:hasReasoningParagraph ;
     owl:deprecated true ;
     rdfs:label "has reasoning paragraph"@en , "tiene considerando"@es , "tem considerando"@pt ;
-    rdfs:comment "IRI en desuso. El nombre vigente es ius:hasReasoningParagraph."@es .
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:hasReasoningParagraph."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:ReasoningParagraph .
 ius:reasoningText a owl:DatatypeProperty ;
     rdfs:label "reasoning text"@en , "texto del considerando"@es , "texto do considerando"@pt ;
     rdfs:domain ius:ReasoningParagraph ;
@@ -1477,7 +1563,9 @@ ius:considerandoText a owl:DatatypeProperty ;
     owl:equivalentProperty ius:reasoningText ;
     owl:deprecated true ;
     rdfs:label "reasoning text"@en , "texto del considerando"@es , "texto do considerando"@pt ;
-    rdfs:comment "IRI en desuso. El nombre vigente es ius:reasoningText."@es .
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:reasoningText."@es ;
+    rdfs:domain ius:ReasoningParagraph ;
+    rdfs:range xsd:string .
 ius:reasoningOrder a owl:DatatypeProperty ;
     rdfs:label "reasoning order"@en , "orden del considerando"@es , "ordem do considerando"@pt ;
     rdfs:domain ius:ReasoningParagraph ;
@@ -1486,7 +1574,9 @@ ius:considerandoOrder a owl:DatatypeProperty ;
     owl:equivalentProperty ius:reasoningOrder ;
     owl:deprecated true ;
     rdfs:label "reasoning order"@en , "orden del considerando"@es , "ordem do considerando"@pt ;
-    rdfs:comment "IRI en desuso. El nombre vigente es ius:reasoningOrder."@es .
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:reasoningOrder."@es ;
+    rdfs:domain ius:ReasoningParagraph ;
+    rdfs:range xsd:integer .
 ius:hasHeadnote a owl:ObjectProperty ;
     rdfs:label "has headnote"@en , "tiene sumario"@es , "tem sumário"@pt ;
     rdfs:domain ius:Decision ;
@@ -1495,12 +1585,16 @@ ius:hasSumario a owl:ObjectProperty ;
     owl:equivalentProperty ius:hasHeadnote ;
     owl:deprecated true ;
     rdfs:label "has headnote"@en , "tiene sumario"@es , "tem sumário"@pt ;
-    rdfs:comment "IRI en desuso. El nombre vigente es ius:hasHeadnote."@es .
+    rdfs:comment "IRI en desuso. El nombre vigente es ius:hasHeadnote."@es ;
+    rdfs:domain ius:Decision ;
+    rdfs:range ius:Headnote .
 ius:headnoteText a owl:DatatypeProperty ;
     rdfs:label "headnote text"@en , "texto del sumario"@es , "texto do sumário"@pt ;
     rdfs:domain ius:Headnote ;
     rdfs:range xsd:string .
 ius:sumarioText a owl:DatatypeProperty ;
+    rdfs:domain ius:Headnote ;
+    rdfs:range xsd:string ;
     owl:equivalentProperty ius:headnoteText ;
     owl:deprecated true ;
     rdfs:label "headnote text"@en , "texto del sumario"@es , "texto do sumário"@pt ;
@@ -1761,8 +1855,9 @@ ius:evidenceOfParticipation a owl:ObjectProperty ;
     rdfs:range ius:Participation .
 ius:deadlineOf a owl:ObjectProperty ;
     rdfs:label "deadline of"@en , "plazo de"@es , "prazo de"@pt ;
-    rdfs:comment "El plazo es de un caso, de una causa o de un expediente. La forma admite ius:Case o ius:CaseFile."@es ;
-    rdfs:domain ius:ProceduralDeadline .
+    rdfs:comment "El plazo es de un caso, de una causa o de un expediente. El rango es ius:DeadlineScope."@es ;
+    rdfs:domain ius:ProceduralDeadline ;
+    rdfs:range ius:DeadlineScope .
 ius:deadlineType a owl:ObjectProperty ;
     rdfs:label "deadline type"@en , "tipo de plazo"@es , "tipo de prazo"@pt ;
     rdfs:domain ius:ProceduralDeadline ;
@@ -1978,7 +2073,8 @@ ius:folios a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 ius:amountReferenceDate a owl:DatatypeProperty ;
     rdfs:label "amount reference date"@en , "fecha de referencia del monto"@es , "data de referência do valor"@pt ;
-    rdfs:comment "Fecha de referencia del monto de una sanción o de una pretensión."@es ;
+    rdfs:comment "Fecha de referencia del monto de una sanción o de una pretensión. El dominio es ius:AmountBearing."@es ;
+    rdfs:domain ius:AmountBearing ;
     rdfs:range xsd:date .
 
 
@@ -5390,3 +5486,17 @@ ius:predecessorOf rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
 ius:hasJusticeSystemStanding rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
 
 ius:compatibilityNote rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:SubjectCarrier rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:JurisdictionCarrier rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AccessControlled rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:ProtectionSubject rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:TemporalValidity rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:AmountBearing rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
+
+ius:DeadlineScope rdfs:isDefinedBy <https://w3id.org/arleko/ius> .
